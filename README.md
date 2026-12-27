@@ -4,9 +4,13 @@
 
 西南交通大学公共思政课刷题工具
 
-[![Online](https://img.shields.io/badge/在线访问-study.b1ank.cn-18181b?style=flat-square)](https://study.b1ank.cn/quiz/)
+<br />
+
+[![在线访问](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E8%AE%BF%E9%97%AE_%C2%B7_study.b1ank.cn-18181b?style=for-the-badge)](https://study.b1ank.cn/quiz/)
 
 </div>
+
+---
 
 ## 题库
 
