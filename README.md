@@ -1,16 +1,16 @@
 <div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/title-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/title-light.svg" />
+    <img alt="StudyQuiz" src="assets/title-light.svg" width="200" />
+  </picture>
 
-# StudyQuiz
+  <p>西南交通大学公共思政课刷题工具</p>
 
-西南交通大学公共思政课刷题工具
-
-<br />
-
-[![在线访问](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E8%AE%BF%E9%97%AE_%C2%B7_study.b1ank.cn-18181b?style=for-the-badge)](https://study.b1ank.cn/quiz/)
-
+  <a href="https://study.b1ank.cn/quiz/">
+    <img alt="在线访问" src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E8%AE%BF%E9%97%AE_%C2%B7_study.b1ank.cn-18181b?style=for-the-badge" />
+  </a>
 </div>
-
----
 
 ## 题库
 
