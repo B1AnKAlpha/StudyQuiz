@@ -1,14 +1,16 @@
-# studyQuiz
+<div align="center">
 
-西南交通大学大学公共思政课刷题工具。
+# StudyQuiz
 
-在线访问：https://study.b1ank.cn/quiz/
+西南交通大学公共思政课刷题工具
 
+[![Online](https://img.shields.io/badge/在线访问-study.b1ank.cn-18181b?style=flat-square)](https://study.b1ank.cn/quiz/)
 
+</div>
 
 ## 题库
 
-所有题库位于 `data/` 目录（仅包含整理后的 JSON，不含原始 PDF），共 5 门课 4,080 题：
+位于 `data/` 目录，共 5 门课 4,080 题：
 
 | 文件 | 科目 | 章节 | 题数 | 题型 |
 | --- | --- | ---: | ---: | --- |
@@ -20,19 +22,17 @@
 
 ## 本地运行
 
-页面需通过本地 HTTP 服务访问：
-
 ```bash
-git clone https://github.com/B1AnKAlpha/studyQuiz.git
-cd studyQuiz
+git clone https://github.com/B1AnKAlpha/StudyQuiz.git
+cd StudyQuiz
 python -m http.server 8000
 ```
 
-浏览器打开 `http://localhost:8000` 即可。部署到 GitHub Pages、Cloudflare Pages 或 Nginx 时直接托管仓库根目录即可。
+浏览器打开 `http://localhost:8000`。静态托管（GitHub Pages / Cloudflare Pages / Nginx）直接指向仓库根目录即可。
 
 ## 题库格式
 
-每个科目对应 `data/` 下的一个 JSON 文件：
+每个科目对应一个 JSON 文件，结构如下：
 
 ```json
 {
@@ -53,11 +53,7 @@ python -m http.server 8000
 }
 ```
 
-- `type` 支持 `single`（单选）、`multi`（多选）、`judge`（判断）、`fill`（填空）
-- `judge` 与 `fill` 不需要 `options` 字段；判断题 `answers` 为 `["正确"]` 或 `["错误"]`，填空题按空位顺序填入 `answers` 数组
-- 如需增删科目，修改 `index.html` 顶部的 `SUBJECTS` 对象并放入对应 JSON 即可
-
-
+`type` 支持 `single`、`multi`、`judge`、`fill`（后两者无 `options`）。增删科目修改 `index.html` 顶部的 `SUBJECTS` 即可。
 
 ## License
 
