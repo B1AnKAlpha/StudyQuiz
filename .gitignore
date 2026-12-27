@@ -1,0 +1,13 @@
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Raw materials (not tracked)
+*.pdf
+*.doc
+*.docx
+*.zip
+*.rar
+*.7z
