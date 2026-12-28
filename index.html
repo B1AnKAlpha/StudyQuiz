@@ -3478,13 +3478,10 @@ function renderWrongBook() {
 
 function renderWrongBookList(list) {
     const listArea = document.getElementById('wbListArea');
-    const typeMap = { single: '单选', multi: '多选', judge: '判断', fill: '填空' };
-    listArea.innerHTML = list.map((q, idx) => {
+    listArea.innerHTML = list.map((q) => {
         const info = state.wrongBook[q.id] || { count: 1, lastWrong: '' };
         const ansText = formatCorrectAnswer(q);
         const lastWrong = info.lastWrong || '';
-        const numStr = String(idx + 1).padStart(2, '0');
-        const tagText = (info.manual && !info.count) ? '手动标记' : `错 ${info.count || 1} 次`;
 
         let optsHtml = '';
         if (q.type === 'judge') {
@@ -3511,12 +3508,8 @@ function renderWrongBookList(list) {
         return `
             <div class="wb-item">
                 <div class="wb-item-top">
-                    <span><span class="wb-idx">${numStr}</span> · ${typeMap[q.type] || ''} · ${escapeHtml(shortChapterName(q.chapter))}</span>
-                    <div class="wb-item-top-r">
-                        <span class="wrong-count-tag">${tagText}</span>
-                        <span>·</span>
-                        <button type="button" class="wb-link-btn danger" style="font-size:12px;" onclick="removeWrongFromList('${q.id}')">移出</button>
-                    </div>
+                    <span>${escapeHtml(shortChapterName(q.chapter))}</span>
+                    <button type="button" class="wb-link-btn danger" style="font-size:12px;" onclick="removeWrongFromList('${q.id}')">移出</button>
                 </div>
                 <div class="wb-stem">${escapeHtml(q.question)}</div>
                 <div class="wb-opts">${optsHtml}</div>
