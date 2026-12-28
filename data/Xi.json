@@ -1,5 +1,6 @@
 {
   "chapters": [
+    "智慧树练习题",
     "导论",
     "第一章 新时代坚持和发展中国特色社会主义",
     "第二章 以中国式现代化全面推进中华民族伟大复兴",
@@ -21,6 +22,6081 @@
     "习概选择题补充"
   ],
   "questions": [
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "中国共产党工作的最高裁决者和最终评判者是：",
+      "options": [
+        {
+          "label": "A",
+          "text": "上级党组织"
+        },
+        {
+          "label": "B",
+          "text": "国家领导人"
+        },
+        {
+          "label": "C",
+          "text": "人民群众"
+        },
+        {
+          "label": "D",
+          "text": "国际组织"
+        }
+      ],
+      "answers": [
+        "C"
+      ],
+      "id": "zhs001"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "党的领导是全面的、系统的、整体的，主要体现在（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "只限于经济领域"
+        },
+        {
+          "label": "B",
+          "text": "覆盖党和国家各领域、各方面、各环节"
+        },
+        {
+          "label": "C",
+          "text": "仅限于政府部门"
+        },
+        {
+          "label": "D",
+          "text": "只侧重文化建设"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs002"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "维护党中央权威和集中统一领导的最关键在于（）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "制度创新"
+        },
+        {
+          "label": "B",
+          "text": "增强全党政治意识、大局意识、核心意识、看齐意识"
+        },
+        {
+          "label": "C",
+          "text": "经济增长"
+        },
+        {
+          "label": "D",
+          "text": "科技进步"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs003"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "关于实现中华民族伟大复兴的中国梦，下列说法正确的是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "中国梦的实现仅依赖于经济发展"
+        },
+        {
+          "label": "B",
+          "text": "中国梦的实现必须坚持党的领导和人民的团结奋斗"
+        },
+        {
+          "label": "C",
+          "text": "中国梦只关乎少数精英的利益"
+        },
+        {
+          "label": "D",
+          "text": "中国梦不涉及社会制度的完善"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs004"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "下列关于实现中华民族伟大复兴中国梦的途径，表述最为准确的是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "依靠少数精英阶层推动社会进步"
+        },
+        {
+          "label": "B",
+          "text": "坚持中国共产党领导，走中国特色社会主义道路"
+        },
+        {
+          "label": "C",
+          "text": "照搬西方现代化模式"
+        },
+        {
+          "label": "D",
+          "text": "以经济建设为唯一目标"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs005"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "“把为人民造福的事情真正办好办实”要求各级干部应如何履职？",
+      "options": [
+        {
+          "label": "A",
+          "text": "主要关注经济数据"
+        },
+        {
+          "label": "B",
+          "text": "深入群众、了解民情、解决实际问题"
+        },
+        {
+          "label": "C",
+          "text": "优先推进形式主义工作"
+        },
+        {
+          "label": "D",
+          "text": "以个人利益为主"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs006"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "下列哪一项最能体现“改革开放是我们前进的重要法宝”？",
+      "options": [
+        {
+          "label": "A",
+          "text": "坚持封闭自守"
+        },
+        {
+          "label": "B",
+          "text": "坚持改革创新和扩大开放，激发社会活力和创造力"
+        },
+        {
+          "label": "C",
+          "text": "主要依靠外部输入"
+        },
+        {
+          "label": "D",
+          "text": "只注重经济建设"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs007"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "中国式现代化能够区别于西方现代化模式的根本特征在于（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "以经济为唯一发展目标"
+        },
+        {
+          "label": "B",
+          "text": "坚持中国共产党领导和社会主义方向"
+        },
+        {
+          "label": "C",
+          "text": "强调个人主义"
+        },
+        {
+          "label": "D",
+          "text": "完全照搬他国经验"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs008"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "坚持和贯彻党的群众路线的根本目的是：",
+      "options": [
+        {
+          "label": "A",
+          "text": "实现干部利益最大化"
+        },
+        {
+          "label": "B",
+          "text": "把党的正确主张转化为群众的自觉行动"
+        },
+        {
+          "label": "C",
+          "text": "提升工作效率"
+        },
+        {
+          "label": "D",
+          "text": "加强党内集中统一"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs009"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "“健全党的全面领导制度”对于国家治理现代化的意义在于：",
+      "options": [
+        {
+          "label": "A",
+          "text": "加强个人集权"
+        },
+        {
+          "label": "B",
+          "text": "保障党的领导在国家治理中的核心地位和有效运作"
+        },
+        {
+          "label": "C",
+          "text": "推进官僚主义"
+        },
+        {
+          "label": "D",
+          "text": "弱化党的作用"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs010"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "下列关于“人民是历史的创造者，是真正的英雄”的理解正确的是：",
+      "options": [
+        {
+          "label": "A",
+          "text": "历史的发展主要依靠少数伟人推动"
+        },
+        {
+          "label": "B",
+          "text": "社会进步源于科技进步"
+        },
+        {
+          "label": "C",
+          "text": "广大人民群众是推动历史发展的决定性力量"
+        },
+        {
+          "label": "D",
+          "text": "历史的发展不需要群众参与"
+        }
+      ],
+      "answers": [
+        "C"
+      ],
+      "id": "zhs011"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "中国最大的国情是（）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "经济总量大"
+        },
+        {
+          "label": "B",
+          "text": "人口众多"
+        },
+        {
+          "label": "C",
+          "text": "中国共产党的领导"
+        },
+        {
+          "label": "D",
+          "text": "地理面积广阔"
+        }
+      ],
+      "answers": [
+        "C"
+      ],
+      "id": "zhs012"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "推进中国式现代化需要牢牢把握的首要重大原则是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "坚持党的全面领导"
+        },
+        {
+          "label": "B",
+          "text": "优先发展私有经济"
+        },
+        {
+          "label": "C",
+          "text": "引进全部西方管理模式"
+        },
+        {
+          "label": "D",
+          "text": "强调个人利益最大化"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs013"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "“坚定不移把全面深化改革引向深入”要求我们在改革过程中要：",
+      "options": [
+        {
+          "label": "A",
+          "text": "固步自封、避免创新"
+        },
+        {
+          "label": "B",
+          "text": "坚持正确方向和方法论，不断突破体制机制障碍"
+        },
+        {
+          "label": "C",
+          "text": "只重经济，不顾社会公正"
+        },
+        {
+          "label": "D",
+          "text": "优先国际经验"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs014"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "中国式现代化的根本方向和最大优势在于：",
+      "options": [
+        {
+          "label": "A",
+          "text": "西方制度的借鉴"
+        },
+        {
+          "label": "B",
+          "text": "中国共产党领导"
+        },
+        {
+          "label": "C",
+          "text": "市场机制完全主导"
+        },
+        {
+          "label": "D",
+          "text": "技术优先"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs015"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "“人民对美好生活的向往就是党的奋斗目标”主要体现了哪项党的执政理念？",
+      "options": [
+        {
+          "label": "A",
+          "text": "以经济建设为中心"
+        },
+        {
+          "label": "B",
+          "text": "以人民为中心"
+        },
+        {
+          "label": "C",
+          "text": "以效率为先"
+        },
+        {
+          "label": "D",
+          "text": "以科技为核心"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs016"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "下列关于中国共产党根本政治立场的表述，正确的是：",
+      "options": [
+        {
+          "label": "A",
+          "text": "国家利益高于一切"
+        },
+        {
+          "label": "B",
+          "text": "人民立场是党的根本政治立场"
+        },
+        {
+          "label": "C",
+          "text": "领导干部利益优先"
+        },
+        {
+          "label": "D",
+          "text": "效率优先于公平"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs017"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "中国最大的国情体现在（）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "人口众多"
+        },
+        {
+          "label": "B",
+          "text": "自然资源丰富"
+        },
+        {
+          "label": "C",
+          "text": "中国共产党的领导"
+        },
+        {
+          "label": "D",
+          "text": "地理面积广阔"
+        }
+      ],
+      "answers": [
+        "C"
+      ],
+      "id": "zhs018"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "中国特色社会主义制度的最大优势是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "多党合作"
+        },
+        {
+          "label": "B",
+          "text": "党的领导"
+        },
+        {
+          "label": "C",
+          "text": "市场调节"
+        },
+        {
+          "label": "D",
+          "text": "计划经济"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs019"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "全面建成社会主义现代化强国的“两步走”战略第二步的目标是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "共同富裕基本实现，基本实现现代化"
+        },
+        {
+          "label": "B",
+          "text": "建成富强民主文明和谐美丽的社会主义现代化强国"
+        },
+        {
+          "label": "C",
+          "text": "实现农业现代化"
+        },
+        {
+          "label": "D",
+          "text": "完成工业化"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs020"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "党的领导制度在我国制度体系中的地位是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "次要制度"
+        },
+        {
+          "label": "B",
+          "text": "根本领导制度"
+        },
+        {
+          "label": "C",
+          "text": "普通管理制度"
+        },
+        {
+          "label": "D",
+          "text": "经济制度"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs021"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "共同富裕的实现路径强调：",
+      "options": [
+        {
+          "label": "A",
+          "text": "一部分人先富永远先富"
+        },
+        {
+          "label": "B",
+          "text": "在高质量发展中促进全体人民共同富裕"
+        },
+        {
+          "label": "C",
+          "text": "只关注经济总量增长"
+        },
+        {
+          "label": "D",
+          "text": "缩减社会保障"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs022"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "推进中国式现代化进程中必须坚持的首要原则是：",
+      "options": [
+        {
+          "label": "A",
+          "text": "以经济建设为唯一目标"
+        },
+        {
+          "label": "B",
+          "text": "坚持和加强党的全面领导"
+        },
+        {
+          "label": "C",
+          "text": "全盘引进西方制度"
+        },
+        {
+          "label": "D",
+          "text": "以市场为唯一调节手段"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs023"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "党的领导制度之所以是我国的根本领导制度，是因为：",
+      "options": [
+        {
+          "label": "A",
+          "text": "它可以任意变更"
+        },
+        {
+          "label": "B",
+          "text": "它保证了中国特色社会主义制度体系的稳定和优越性"
+        },
+        {
+          "label": "C",
+          "text": "仅限党内管理"
+        },
+        {
+          "label": "D",
+          "text": "依赖于国外经验"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs024"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "文化事业和文化产业繁荣发展的根本目的在于（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "追求经济效益最大化"
+        },
+        {
+          "label": "B",
+          "text": "满足人民群众日益增长的精神文化需求"
+        },
+        {
+          "label": "C",
+          "text": "只服务高端群体"
+        },
+        {
+          "label": "D",
+          "text": "扩大国际市场占有率"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs025"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "推进健康中国建设的核心任务是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "只关注疾病治疗"
+        },
+        {
+          "label": "B",
+          "text": "以人民健康为中心，全面提升国民健康素养和健康服务水平"
+        },
+        {
+          "label": "C",
+          "text": "忽视健康教育"
+        },
+        {
+          "label": "D",
+          "text": "单一依赖医疗机构"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs026"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "经过不懈努力，党找到了（ ）这一跳出治乱兴衰历史周期率的第二个答案，确保党永远不变质、不变色、不变味。",
+      "options": [
+        {
+          "label": "A",
+          "text": "新发展理念"
+        },
+        {
+          "label": "B",
+          "text": "自我革命"
+        },
+        {
+          "label": "C",
+          "text": "自我完善"
+        },
+        {
+          "label": "D",
+          "text": "总体国家安全观"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs027"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "（）是我们党区别于其他政党的显著标志。",
+      "options": [
+        {
+          "label": "A",
+          "text": "勇于自我革命"
+        },
+        {
+          "label": "B",
+          "text": "勇于创新"
+        },
+        {
+          "label": "C",
+          "text": "勇于挑战"
+        },
+        {
+          "label": "D",
+          "text": "勇于突破"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs028"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "健全社会保障体系的根本目的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "促进经济发展"
+        },
+        {
+          "label": "B",
+          "text": "确保人民基本生活保障"
+        },
+        {
+          "label": "C",
+          "text": "推动社会创新"
+        },
+        {
+          "label": "D",
+          "text": "加强社会管理"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs029"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "实施就业优先战略的关键在于（）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "加强职业培训"
+        },
+        {
+          "label": "B",
+          "text": "扩大就业岗位"
+        },
+        {
+          "label": "C",
+          "text": "完善就业服务体系"
+        },
+        {
+          "label": "D",
+          "text": "提升劳动者素质"
+        }
+      ],
+      "answers": [
+        "C"
+      ],
+      "id": "zhs030"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "加强和创新社会治理的核心在于（）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "依赖行政命令"
+        },
+        {
+          "label": "B",
+          "text": "以人民为中心，创新治理体制和方式"
+        },
+        {
+          "label": "C",
+          "text": "减少社会参与"
+        },
+        {
+          "label": "D",
+          "text": "只关注法律手段"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs031"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "积极塑造主流舆论新格局的关键举措是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "发展娱乐产业"
+        },
+        {
+          "label": "B",
+          "text": "加强思想引领和价值观建设"
+        },
+        {
+          "label": "C",
+          "text": "引进外国媒体"
+        },
+        {
+          "label": "D",
+          "text": "鼓励网络言论自由"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs032"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "中国特色社会主义文化发展道路的根本特征是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "开放包容"
+        },
+        {
+          "label": "B",
+          "text": "以人民为中心"
+        },
+        {
+          "label": "C",
+          "text": "自主创新"
+        },
+        {
+          "label": "D",
+          "text": "市场化运作"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs033"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "实施就业优先战略的关键在于（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "增加就业岗位"
+        },
+        {
+          "label": "B",
+          "text": "完善职业教育"
+        },
+        {
+          "label": "C",
+          "text": "保障和改善民生"
+        },
+        {
+          "label": "D",
+          "text": "推动企业创新"
+        }
+      ],
+      "answers": [
+        "C"
+      ],
+      "id": "zhs034"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "中国特色社会主义文化发展道路的根本特征是（）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "以市场为导向"
+        },
+        {
+          "label": "B",
+          "text": "以人民为中心，坚持文化自信"
+        },
+        {
+          "label": "C",
+          "text": "融合西方文化"
+        },
+        {
+          "label": "D",
+          "text": "注重技术创新"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs035"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "中华优秀传统文化的传承和发展，对于新时代中国特色社会主义最根本的意义在于（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "丰富中华民族的历史记忆"
+        },
+        {
+          "label": "B",
+          "text": "提供实现中华民族伟大复兴的精神支撑"
+        },
+        {
+          "label": "C",
+          "text": "发展经济基础"
+        },
+        {
+          "label": "D",
+          "text": "巩固传统礼仪制度"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs036"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "坚定中国特色社会主义文化自信的根本体现是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "坚守民族特色"
+        },
+        {
+          "label": "B",
+          "text": "推动文化创新"
+        },
+        {
+          "label": "C",
+          "text": "坚持中国特色社会主义文化发展道路"
+        },
+        {
+          "label": "D",
+          "text": "加强文化交流"
+        }
+      ],
+      "answers": [
+        "C"
+      ],
+      "id": "zhs037"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "健全社会保障体系的根本目的是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "实现社会稳定"
+        },
+        {
+          "label": "B",
+          "text": "保障和改善民生，促进社会公平正义"
+        },
+        {
+          "label": "C",
+          "text": "提高经济发展水平"
+        },
+        {
+          "label": "D",
+          "text": "推动社会多元化"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs038"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "中国共产党人精神谱系的源头是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "雷锋精神"
+        },
+        {
+          "label": "B",
+          "text": "抗战精神"
+        },
+        {
+          "label": "C",
+          "text": "伟大建党精神"
+        },
+        {
+          "label": "D",
+          "text": "改革开放精神"
+        }
+      ],
+      "answers": [
+        "C"
+      ],
+      "id": "zhs039"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "提升国家文化软实力和中华文化影响力的有效路径是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "加大对外宣传"
+        },
+        {
+          "label": "B",
+          "text": "弘扬中华优秀传统文化，创新发展当代文化"
+        },
+        {
+          "label": "C",
+          "text": "提高科技创新能力"
+        },
+        {
+          "label": "D",
+          "text": "完善基础设施建设"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs040"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "坚持教育发展、科技创新、人才培养一体推进的根本目的是为了实现哪一目标？",
+      "options": [
+        {
+          "label": "A",
+          "text": "提高全民科学素养"
+        },
+        {
+          "label": "B",
+          "text": "实现中华民族伟大复兴"
+        },
+        {
+          "label": "C",
+          "text": "推动经济高速增长"
+        },
+        {
+          "label": "D",
+          "text": "优化产业结构"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs041"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "坚持依宪治国、依宪执政，就必须（）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "只重视民法"
+        },
+        {
+          "label": "B",
+          "text": "维护宪法权威"
+        },
+        {
+          "label": "C",
+          "text": "忽略宪法与其他法律关系"
+        },
+        {
+          "label": "D",
+          "text": "弱化宪法地位"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs042"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "加强人民当家作主制度保障的核心在于（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "完善人民代表大会制度"
+        },
+        {
+          "label": "B",
+          "text": "依赖行政命令"
+        },
+        {
+          "label": "C",
+          "text": "仅靠经济发展"
+        },
+        {
+          "label": "D",
+          "text": "淡化群众参与"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs043"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "在统筹处理全面依法治国的重大关系中，正确的是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "坚持依法治国和以德治国相结合"
+        },
+        {
+          "label": "B",
+          "text": "忽视道德建设"
+        },
+        {
+          "label": "C",
+          "text": "只重视法律强制"
+        },
+        {
+          "label": "D",
+          "text": "淡化党的领导"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs044"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "中国特色社会主义政治制度的显著优势在于（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "能够集中力量办大事，体现制度自信和效能"
+        },
+        {
+          "label": "B",
+          "text": "完全等同于西方民主制度"
+        },
+        {
+          "label": "C",
+          "text": "只注重形式民主"
+        },
+        {
+          "label": "D",
+          "text": "排斥协商机制"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs045"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "关于促进区域协调发展的必要性，下列说法正确的是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "有利于资源优化配置，推动高质量发展"
+        },
+        {
+          "label": "B",
+          "text": "会导致地区发展差距扩大"
+        },
+        {
+          "label": "C",
+          "text": "主要关注发达地区发展"
+        },
+        {
+          "label": "D",
+          "text": "只针对农村区域"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs046"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "全面推进依法治国的总抓手是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "建设中国特色社会主义法治体系"
+        },
+        {
+          "label": "B",
+          "text": "完善市场经济体制"
+        },
+        {
+          "label": "C",
+          "text": "强化行政权力"
+        },
+        {
+          "label": "D",
+          "text": "实施区域试点"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs047"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "加强和促进海内外中华儿女大团结的核心任务是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "凝聚实现中华民族伟大复兴的磅礴力量"
+        },
+        {
+          "label": "B",
+          "text": "只关注国内团结"
+        },
+        {
+          "label": "C",
+          "text": "忽视海外华人作用"
+        },
+        {
+          "label": "D",
+          "text": "淡化民族感情"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs048"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "下列关于全过程人民民主“全链条、全方位、全覆盖”特征的理解，正确的是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "涵盖决策、管理、服务、监督等各环节"
+        },
+        {
+          "label": "B",
+          "text": "只体现在决策阶段"
+        },
+        {
+          "label": "C",
+          "text": "仅限少数人参与"
+        },
+        {
+          "label": "D",
+          "text": "只关注城市居民"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs049"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "铸牢中华民族共同体意识的根本在于（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "增强中华民族认同和团结"
+        },
+        {
+          "label": "B",
+          "text": "强调地方利益优先"
+        },
+        {
+          "label": "C",
+          "text": "排斥民族交流"
+        },
+        {
+          "label": "D",
+          "text": "淡化国家统一"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs050"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "全过程人民民主作为社会主义民主政治的伟大创造，主要体现在（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "全过程、全链条、全方位、全覆盖"
+        },
+        {
+          "label": "B",
+          "text": "仅限于选举环节"
+        },
+        {
+          "label": "C",
+          "text": "突出个人利益优先"
+        },
+        {
+          "label": "D",
+          "text": "完全依赖行政命令"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs051"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "“人民民主是社会主义的生命”这一论断强调的核心是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "民主是社会主义制度的本质要求"
+        },
+        {
+          "label": "B",
+          "text": "经济建设是根本任务"
+        },
+        {
+          "label": "C",
+          "text": "发展科技是唯一出路"
+        },
+        {
+          "label": "D",
+          "text": "文化繁荣是第一目标"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs052"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "（）是社会主义的生命，是全面建设社会主义现代化国家的应有之义。",
+      "options": [
+        {
+          "label": "A",
+          "text": "协商民主"
+        },
+        {
+          "label": "B",
+          "text": "人民民主"
+        },
+        {
+          "label": "C",
+          "text": "决策民主"
+        },
+        {
+          "label": "D",
+          "text": "选举民主"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs053"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "全过程人民民主之所以是最广泛、最真实、最管用的民主，是因为（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "能够充分体现人民意志，保障人民权益"
+        },
+        {
+          "label": "B",
+          "text": "只满足少数人利益"
+        },
+        {
+          "label": "C",
+          "text": "仅凭领导指令治理"
+        },
+        {
+          "label": "D",
+          "text": "不重视制度创新"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs054"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "协商民主的全面发展有利于（）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "拓宽人民有序政治参与渠道"
+        },
+        {
+          "label": "B",
+          "text": "削弱法治基础"
+        },
+        {
+          "label": "C",
+          "text": "排斥少数民族意见"
+        },
+        {
+          "label": "D",
+          "text": "只重视代表大会决策"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs055"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "坚定不移走中国特色社会主义政治发展道路，关键在于（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "坚持党的领导、人民当家作主和依法治国有机统一"
+        },
+        {
+          "label": "B",
+          "text": "照搬西方多党制"
+        },
+        {
+          "label": "C",
+          "text": "淡化法治作用"
+        },
+        {
+          "label": "D",
+          "text": "弱化人民参与"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs056"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "“三农”问题在中国社会主义现代化建设中处于“重中之重”的地位。下列选项中，不属于“三农”问题的是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "农业"
+        },
+        {
+          "label": "B",
+          "text": "农村"
+        },
+        {
+          "label": "C",
+          "text": "农田"
+        },
+        {
+          "label": "D",
+          "text": "农民"
+        }
+      ],
+      "answers": [
+        "C"
+      ],
+      "id": "zhs057"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "2022年2月，中共中央、国务院公开发布《关于做好2022年全面推进乡村振兴重点工作的意见》，文件指出要牢牢守住（ ）两条底线。",
+      "options": [
+        {
+          "label": "A",
+          "text": "保障国家粮食安全和不发生规模性返贫"
+        },
+        {
+          "label": "B",
+          "text": "有序做好乡村发展和乡村建设"
+        },
+        {
+          "label": "C",
+          "text": "促进农业稳产增产和农村稳定安宁"
+        },
+        {
+          "label": "D",
+          "text": "保障主要农产品有效供给和市场稳定"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs058"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "脱贫攻坚取得胜利后，要全面推进（ ），这是“三农”工作重心的历史性转移。",
+      "options": [
+        {
+          "label": "A",
+          "text": "乡村振兴"
+        },
+        {
+          "label": "B",
+          "text": "产业振兴"
+        },
+        {
+          "label": "C",
+          "text": "文化振兴"
+        },
+        {
+          "label": "D",
+          "text": "生态振兴"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs059"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "经济发展是一个连续的历史进程，也是一个螺旋式上升的过程，不同阶段具有不同的特征和要求。其中，（）是我国经济发展的主要着力点。",
+      "options": [
+        {
+          "label": "A",
+          "text": "实施国家重大发展战略"
+        },
+        {
+          "label": "B",
+          "text": "大力发展制造业和实体经济"
+        },
+        {
+          "label": "C",
+          "text": "坚持创新驱动发展"
+        },
+        {
+          "label": "D",
+          "text": "坚定不移全面扩大开放"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs060"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "我国经济已由高速增长阶段转向高质量发展阶段，正处在转变发展方式、优化经济结构、转换增长动力的攻关期，建设现代化经济体系是跨越关口的迫切要求和我国发展的战略目标。下列选项中，不属于建设现代化经济体系的重点举措的是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "大力发展虚拟经济"
+        },
+        {
+          "label": "B",
+          "text": "实施创新驱动发展战略"
+        },
+        {
+          "label": "C",
+          "text": "实施乡村振兴战略"
+        },
+        {
+          "label": "D",
+          "text": "实施区域协调发展战略"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs061"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "（ ）是化解我国经济发展面临困难和矛盾的重大举措。",
+      "options": [
+        {
+          "label": "A",
+          "text": "供给侧结构性改革"
+        },
+        {
+          "label": "B",
+          "text": "健全民主法制"
+        },
+        {
+          "label": "C",
+          "text": "社会公平正义"
+        },
+        {
+          "label": "D",
+          "text": "人民主体地位"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs062"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "坚持和完善社会主义基本经济制度是实现高质量发展的保障，其根本内容包括（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "市场经济体制"
+        },
+        {
+          "label": "B",
+          "text": "计划经济体制"
+        },
+        {
+          "label": "C",
+          "text": "公有制为主体、多种所有制经济共同发展"
+        },
+        {
+          "label": "D",
+          "text": "资本主义分配方式"
+        }
+      ],
+      "answers": [
+        "C"
+      ],
+      "id": "zhs063"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "培养造就大批德才兼备的高素质人才，最关键的举措是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "引导学生出国留学"
+        },
+        {
+          "label": "B",
+          "text": "加强思想道德和科技能力的同步培养"
+        },
+        {
+          "label": "C",
+          "text": "扩大高校招生规模"
+        },
+        {
+          "label": "D",
+          "text": "提高薪酬待遇"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs064"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "坚持教育发展、科技创新、人才培养一体推进的根本目的是为了实现哪一目标？",
+      "options": [
+        {
+          "label": "A",
+          "text": "提升国家人口数量"
+        },
+        {
+          "label": "B",
+          "text": "增强国家综合国力和可持续发展能力"
+        },
+        {
+          "label": "C",
+          "text": "缩小城乡差距"
+        },
+        {
+          "label": "D",
+          "text": "促进经济体制改革"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs065"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "新发展阶段最显著的历史依据是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "我国经济总量世界第一"
+        },
+        {
+          "label": "B",
+          "text": "全面建成小康社会、实现第一个百年奋斗目标"
+        },
+        {
+          "label": "C",
+          "text": "人均收入全球最高"
+        },
+        {
+          "label": "D",
+          "text": "实现城乡一体化"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs066"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "统一战线是凝聚人心、汇聚力量的强大法宝，其根本目的是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "扩大统战成员数量"
+        },
+        {
+          "label": "B",
+          "text": "实现中华民族伟大复兴"
+        },
+        {
+          "label": "C",
+          "text": "增加经济合作"
+        },
+        {
+          "label": "D",
+          "text": "推动文化交流"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs067"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "全面依法治国是国家治理的一场深刻革命，其核心目的在于通过法律实现国家治理体系和治理能力现代化。下列哪一项最能体现依法治国对国家治理体系的战略性支撑作用？",
+      "options": [
+        {
+          "label": "A",
+          "text": "推动法律体系完善，保障社会公平正义"
+        },
+        {
+          "label": "B",
+          "text": "加强行政效率，提高政府办事速度"
+        },
+        {
+          "label": "C",
+          "text": "发展市场经济，促进资源合理配置"
+        },
+        {
+          "label": "D",
+          "text": "提升文化软实力，增强国家影响力"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs068"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "把各方面优秀人才集聚到党和国家事业中来的关键在于（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "提高人才待遇"
+        },
+        {
+          "label": "B",
+          "text": "完善人才评价和激励机制"
+        },
+        {
+          "label": "C",
+          "text": "优化人才流动政策"
+        },
+        {
+          "label": "D",
+          "text": "扩建科研机构"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs069"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "坚持和完善社会主义基本经济制度是实现高质量发展的保障，其根本内容包括（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "单一公有制经济"
+        },
+        {
+          "label": "B",
+          "text": "公有制为主体、多种所有制经济共同发展"
+        },
+        {
+          "label": "C",
+          "text": "自由竞争经济"
+        },
+        {
+          "label": "D",
+          "text": "计划经济体制"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs070"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "构建高水平社会主义市场经济体制的核心在于（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "强化政府对资源配置的全面控制"
+        },
+        {
+          "label": "B",
+          "text": "充分发挥市场在资源配置中的决定性作用，更好发挥政府作用"
+        },
+        {
+          "label": "C",
+          "text": "依靠国有企业垄断"
+        },
+        {
+          "label": "D",
+          "text": "完全自由放任"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs071"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "坚持依宪治国、依宪执政的核心要求是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "宪法高于一切其他法律"
+        },
+        {
+          "label": "B",
+          "text": "宪法是国家根本法，必须维护宪法权威"
+        },
+        {
+          "label": "C",
+          "text": "宪法等同于普通法律"
+        },
+        {
+          "label": "D",
+          "text": "可以根据实际需要忽略宪法"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs072"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "增强自主创新能力的根本动力是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "政府投资"
+        },
+        {
+          "label": "B",
+          "text": "科技人员数量"
+        },
+        {
+          "label": "C",
+          "text": "创新驱动发展战略"
+        },
+        {
+          "label": "D",
+          "text": "引进国外人才"
+        }
+      ],
+      "answers": [
+        "C"
+      ],
+      "id": "zhs073"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "关于坚持教育优先发展、科技自立自强、人才引领驱动，以下表述正确的是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "三者独立推进即可"
+        },
+        {
+          "label": "B",
+          "text": "教育优先发展是唯一决定因素"
+        },
+        {
+          "label": "C",
+          "text": "三者统筹结合，相互支撑"
+        },
+        {
+          "label": "D",
+          "text": "科技创新可以脱离人才培养"
+        }
+      ],
+      "answers": [
+        "C"
+      ],
+      "id": "zhs074"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "培养人才是国家和民族长远发展大计，其根本目的是（）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "提高就业率"
+        },
+        {
+          "label": "B",
+          "text": "服务经济建设"
+        },
+        {
+          "label": "C",
+          "text": "提升国家创新力和全球竞争力"
+        },
+        {
+          "label": "D",
+          "text": "促进人口流动"
+        }
+      ],
+      "answers": [
+        "C"
+      ],
+      "id": "zhs075"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "“科技强则国家强”，实现高水平科技自立自强的关键在于（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "引进发达国家技术"
+        },
+        {
+          "label": "B",
+          "text": "自主创新能力的提升"
+        },
+        {
+          "label": "C",
+          "text": "扩大产业规模"
+        },
+        {
+          "label": "D",
+          "text": "加强国际合作"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs076"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "落实立德树人根本任务的关键是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "注重知识传授"
+        },
+        {
+          "label": "B",
+          "text": "实施素质教育"
+        },
+        {
+          "label": "C",
+          "text": "坚持以人为本、德育为先"
+        },
+        {
+          "label": "D",
+          "text": "提高师资水平"
+        }
+      ],
+      "answers": [
+        "C"
+      ],
+      "id": "zhs077"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "我国经济已由高速增长阶段转向（），正处在转变发展方式、优化经济结构、转换增长动力的攻关期。",
+      "options": [
+        {
+          "label": "A",
+          "text": "高质量发展阶段"
+        },
+        {
+          "label": "B",
+          "text": "中高速阶段"
+        },
+        {
+          "label": "C",
+          "text": "低速阶段"
+        },
+        {
+          "label": "D",
+          "text": "高水平发展阶段"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs078"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "我们乘势而上开启全面建设社会主义现代化国家新征程、向第二个百年奋斗目标进军，这标志着我国进入了一个（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "新发展时期"
+        },
+        {
+          "label": "B",
+          "text": "新发展方位"
+        },
+        {
+          "label": "C",
+          "text": "新发展阶段"
+        },
+        {
+          "label": "D",
+          "text": "新发展格局"
+        }
+      ],
+      "answers": [
+        "C"
+      ],
+      "id": "zhs079"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "法治中国建设的总体目标是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "建设法治社会"
+        },
+        {
+          "label": "B",
+          "text": "建设法治政府"
+        },
+        {
+          "label": "C",
+          "text": "建设中国特色社会主义法治体系和社会主义法治国家"
+        },
+        {
+          "label": "D",
+          "text": "建设依法行政的社会"
+        }
+      ],
+      "answers": [
+        "C"
+      ],
+      "id": "zhs080"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "落实立德树人根本任务，关键是（）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "注重学生身体素质"
+        },
+        {
+          "label": "B",
+          "text": "坚持把思想政治工作贯穿教育全过程"
+        },
+        {
+          "label": "C",
+          "text": "强化学科竞赛"
+        },
+        {
+          "label": "D",
+          "text": "增加课外活动"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs081"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "坚持“两个毫不动摇”的基本内涵是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "只重视国有经济"
+        },
+        {
+          "label": "B",
+          "text": "只支持非公有制经济"
+        },
+        {
+          "label": "C",
+          "text": "同时支持公有制和非公有制经济健康发展"
+        },
+        {
+          "label": "D",
+          "text": "限制外资进入"
+        }
+      ],
+      "answers": [
+        "C"
+      ],
+      "id": "zhs082"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "社会主义市场经济体制的一个显著特征是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "市场决定性作用与政府有效作用相结合"
+        },
+        {
+          "label": "B",
+          "text": "市场完全自由放任"
+        },
+        {
+          "label": "C",
+          "text": "政府包办一切"
+        },
+        {
+          "label": "D",
+          "text": "计划经济为主"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs083"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "贯彻新发展理念是关系我国发展全局的一场深刻变革，其中创新、协调、绿色、开放、共享五大发展理念的核心关系是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "可以独立实施"
+        },
+        {
+          "label": "B",
+          "text": "相互贯通、统一贯彻"
+        },
+        {
+          "label": "C",
+          "text": "互为替代"
+        },
+        {
+          "label": "D",
+          "text": "可以选择性应用"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs084"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "（）是发展第一动力。",
+      "options": [
+        {
+          "label": "A",
+          "text": "科技"
+        },
+        {
+          "label": "B",
+          "text": "人才"
+        },
+        {
+          "label": "C",
+          "text": "创新"
+        },
+        {
+          "label": "D",
+          "text": "党的领导"
+        }
+      ],
+      "answers": [
+        "C"
+      ],
+      "id": "zhs085"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "科教兴国战略、人才强国战略、创新驱动发展战略三大战略协同推进的核心意义在于（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "完善教育体系"
+        },
+        {
+          "label": "B",
+          "text": "增强综合国力和国际竞争力"
+        },
+        {
+          "label": "C",
+          "text": "加快城乡一体化进程"
+        },
+        {
+          "label": "D",
+          "text": "推动产业转型升级"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs086"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "打赢关键核心技术攻坚战的根本路径是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "依赖国外技术转让"
+        },
+        {
+          "label": "B",
+          "text": "加强基础研究和原始创新"
+        },
+        {
+          "label": "C",
+          "text": "扩大进口"
+        },
+        {
+          "label": "D",
+          "text": "优化企业管理"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs087"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "全面建设社会主义现代化国家，（ ）是强大动力。",
+      "options": [
+        {
+          "label": "A",
+          "text": "人才"
+        },
+        {
+          "label": "B",
+          "text": "教育"
+        },
+        {
+          "label": "C",
+          "text": "科技"
+        },
+        {
+          "label": "D",
+          "text": "经济"
+        }
+      ],
+      "answers": [
+        "C"
+      ],
+      "id": "zhs088"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "“教育是民族振兴、社会进步的基石”这一论断的根本依据是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "教育能够培养劳动者"
+        },
+        {
+          "label": "B",
+          "text": "教育是国家发展的唯一动力"
+        },
+        {
+          "label": "C",
+          "text": "教育具有基础性、先导性、全局性地位"
+        },
+        {
+          "label": "D",
+          "text": "教育促进科技进步"
+        }
+      ],
+      "answers": [
+        "C"
+      ],
+      "id": "zhs089"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "打赢关键核心技术攻坚战的根本路径是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "引进国外技术"
+        },
+        {
+          "label": "B",
+          "text": "依靠自主创新"
+        },
+        {
+          "label": "C",
+          "text": "扩大生产规模"
+        },
+        {
+          "label": "D",
+          "text": "降低技术门槛"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs090"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "培养人才是国家和民族长远发展大计，其根本目的是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "提升经济增长率"
+        },
+        {
+          "label": "B",
+          "text": "增强综合国力"
+        },
+        {
+          "label": "C",
+          "text": "实现社会进步"
+        },
+        {
+          "label": "D",
+          "text": "推动科技创新"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs091"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "全过程人民民主是社会主义民主政治的伟大创造，下列哪些说法正确？",
+      "options": [
+        {
+          "label": "A",
+          "text": "仅限于选举民主"
+        },
+        {
+          "label": "B",
+          "text": "包括制度安排和价值目标的有机结合"
+        },
+        {
+          "label": "C",
+          "text": "只关注结果民主"
+        },
+        {
+          "label": "D",
+          "text": "主要依赖西方模式"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs092"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "增强自主创新能力的根本动力是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "市场需求"
+        },
+        {
+          "label": "B",
+          "text": "科技体制改革"
+        },
+        {
+          "label": "C",
+          "text": "创新驱动发展战略的实施"
+        },
+        {
+          "label": "D",
+          "text": "政策补贴"
+        }
+      ],
+      "answers": [
+        "C"
+      ],
+      "id": "zhs093"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "全过程人民民主最根本的特征是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "形式民主"
+        },
+        {
+          "label": "B",
+          "text": "最广泛、最真实、最管用"
+        },
+        {
+          "label": "C",
+          "text": "仅限于选举环节"
+        },
+        {
+          "label": "D",
+          "text": "只在基层试点"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs094"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "以新发展理念引领高质量发展，最根本的指导原则是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "创新、协调、绿色、开放、共享"
+        },
+        {
+          "label": "B",
+          "text": "优先发展重工业"
+        },
+        {
+          "label": "C",
+          "text": "扩大出口导向"
+        },
+        {
+          "label": "D",
+          "text": "优先发展第三产业"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs095"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "教育被称为民族振兴、社会进步的基石，其作用体现在（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "直接提高经济总量"
+        },
+        {
+          "label": "B",
+          "text": "为国家和民族培养可持续发展的高素质人才"
+        },
+        {
+          "label": "C",
+          "text": "增加财政收入"
+        },
+        {
+          "label": "D",
+          "text": "减少社会矛盾"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs096"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "深入实施科教兴国战略、人才强国战略、创新驱动发展战略对于我国发展的核心意义在于（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "增强国家基础设施建设"
+        },
+        {
+          "label": "B",
+          "text": "提升综合国力和实现高质量发展"
+        },
+        {
+          "label": "C",
+          "text": "扩大对外贸易规模"
+        },
+        {
+          "label": "D",
+          "text": "实现农业现代化"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs097"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "推进国家治理体系和治理能力现代化的核心在于：",
+      "options": [
+        {
+          "label": "A",
+          "text": "加强个人权力"
+        },
+        {
+          "label": "B",
+          "text": "完善和发展中国特色社会主义制度"
+        },
+        {
+          "label": "C",
+          "text": "削弱法治建设"
+        },
+        {
+          "label": "D",
+          "text": "模仿西方政治体制"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs098"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "全面深化改革的总目标是：",
+      "options": [
+        {
+          "label": "A",
+          "text": "实现经济高速增长"
+        },
+        {
+          "label": "B",
+          "text": "完善和发展中国特色社会主义制度，推进国家治理体系和治理能力现代化"
+        },
+        {
+          "label": "C",
+          "text": "追求最优国际排名"
+        },
+        {
+          "label": "D",
+          "text": "实现民富国强"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs099"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "全面建成小康社会在中华大地上的重大意义主要体现在（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "实现了社会的全面西化"
+        },
+        {
+          "label": "B",
+          "text": "使中国成为发达国家"
+        },
+        {
+          "label": "C",
+          "text": "显著提高了人民生活水平和生活质量"
+        },
+        {
+          "label": "D",
+          "text": "仅仅注重经济总量的增长"
+        }
+      ],
+      "answers": [
+        "C"
+      ],
+      "id": "zhs100"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "关于党的领导制度，下列说法正确的是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "党的领导制度是我国的根本领导制度，居于统领地位"
+        },
+        {
+          "label": "B",
+          "text": "党的领导制度可以灵活变动"
+        },
+        {
+          "label": "C",
+          "text": "党的领导制度只适用于部分领域"
+        },
+        {
+          "label": "D",
+          "text": "党的领导制度不具备法律效力"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs101"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "推进中国式现代化需要牢牢把握的重大原则不包括（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "坚持中国共产党领导"
+        },
+        {
+          "label": "B",
+          "text": "坚持中国特色社会主义道路"
+        },
+        {
+          "label": "C",
+          "text": "照搬西方资本主义制度"
+        },
+        {
+          "label": "D",
+          "text": "坚持以人民为中心"
+        }
+      ],
+      "answers": [
+        "C"
+      ],
+      "id": "zhs102"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "中国式现代化的重大成果主要体现在（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "以资本主义发展模式为蓝本"
+        },
+        {
+          "label": "B",
+          "text": "坚持中国共产党领导，形成独特的现代化道路"
+        },
+        {
+          "label": "C",
+          "text": "完全照搬西方经验"
+        },
+        {
+          "label": "D",
+          "text": "只注重经济快速扩张"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs103"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "加强党的全面领导为新时代党和国家事业发展提供了（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "坚强保证"
+        },
+        {
+          "label": "B",
+          "text": "经济基础"
+        },
+        {
+          "label": "C",
+          "text": "市场活力"
+        },
+        {
+          "label": "D",
+          "text": "技术支持"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs104"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "下列哪项最能体现中国式现代化的中国特色？",
+      "options": [
+        {
+          "label": "A",
+          "text": "追求资本最大化"
+        },
+        {
+          "label": "B",
+          "text": "以人为本，推动全体人民共同富裕"
+        },
+        {
+          "label": "C",
+          "text": "优先发展金融产业"
+        },
+        {
+          "label": "D",
+          "text": "实行两极分化"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs105"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "中国共产党作为最高政治领导力量，决定于（）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "党的历史传统"
+        },
+        {
+          "label": "B",
+          "text": "我国的宪法和人民的选择"
+        },
+        {
+          "label": "C",
+          "text": "经济发展水平"
+        },
+        {
+          "label": "D",
+          "text": "行政效率"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs106"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "关于中国式现代化的中国特色，下列表述正确的是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "中国式现代化本质上是西方式的现代化"
+        },
+        {
+          "label": "B",
+          "text": "中国式现代化具有独特的人口规模、全体人民共同富裕、物质与精神文明协调发展等特征"
+        },
+        {
+          "label": "C",
+          "text": "完全依赖外部模式"
+        },
+        {
+          "label": "D",
+          "text": "只关注经济增长速度"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs107"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "“打江山、守江山，守的是人民的心”体现了中国共产党（）的重要原则。",
+      "options": [
+        {
+          "label": "A",
+          "text": "坚持党的集中统一领导"
+        },
+        {
+          "label": "B",
+          "text": "坚持人民立场"
+        },
+        {
+          "label": "C",
+          "text": "强调法律至上"
+        },
+        {
+          "label": "D",
+          "text": "突出经济发展"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs108"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "实现中华民族伟大复兴中国梦的根本保证是：",
+      "options": [
+        {
+          "label": "A",
+          "text": "经济发展"
+        },
+        {
+          "label": "B",
+          "text": "中国共产党领导"
+        },
+        {
+          "label": "C",
+          "text": "科技进步"
+        },
+        {
+          "label": "D",
+          "text": "文化繁荣"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs109"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "推进中国式现代化进程中，必须正确处理的重大关系之一是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "经济与社会发展的关系"
+        },
+        {
+          "label": "B",
+          "text": "忽视人与自然的关系"
+        },
+        {
+          "label": "C",
+          "text": "只关注城市发展"
+        },
+        {
+          "label": "D",
+          "text": "单一注重物质利益"
+        }
+      ],
+      "answers": [
+        "A"
+      ],
+      "id": "zhs110"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "single",
+      "question": "下列关于“推进中国式现代化必须坚持团结奋斗”的理解，正确的是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "个人奋斗是唯一动力"
+        },
+        {
+          "label": "B",
+          "text": "必须形成全体人民团结奋斗的强大合力"
+        },
+        {
+          "label": "C",
+          "text": "只依靠政府力量"
+        },
+        {
+          "label": "D",
+          "text": "竞争比合作更重要"
+        }
+      ],
+      "answers": [
+        "B"
+      ],
+      "id": "zhs111"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "下列关于习近平新时代中国特色社会主义思想是“两个结合”重大成果的表述，哪些是正确的？",
+      "options": [
+        {
+          "label": "A",
+          "text": "“两个结合”指的是马克思主义基本原理与中国具体实际相结合"
+        },
+        {
+          "label": "B",
+          "text": "“两个结合”包括与中华优秀传统文化相结合"
+        },
+        {
+          "label": "C",
+          "text": "这是中国共产党理论创新的重要体现"
+        },
+        {
+          "label": "D",
+          "text": "“两个结合”仅指经济建设与文化建设相结合"
+        },
+        {
+          "label": "E",
+          "text": "“两个结合”推动了马克思主义中国化时代化"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "id": "zhs112"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "下列关于习近平新时代中国特色社会主义思想创立的时代背景的说法，哪些是正确的？",
+      "options": [
+        {
+          "label": "A",
+          "text": "它是在中国社会主义主要矛盾发生历史性变化的背景下创立的"
+        },
+        {
+          "label": "B",
+          "text": "它是在世界社会主义运动低谷时期创立的"
+        },
+        {
+          "label": "C",
+          "text": "它是在我国全面建成小康社会决胜阶段创立的"
+        },
+        {
+          "label": "D",
+          "text": "它是在中国共产党十八大以前形成并成熟的"
+        },
+        {
+          "label": "E",
+          "text": "它是在经济全球化遭遇重大挑战的环境下提出的"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "id": "zhs113"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "党的二十大报告指出，继续推进实践基础上的理论创新，首先要（）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "把握好新时代中国特色社会主义思想的世界观和方法论"
+        },
+        {
+          "label": "B",
+          "text": "坚持好、运用好贯穿其中的立场观点方法"
+        },
+        {
+          "label": "C",
+          "text": "不断谱写马克思主义中国化时代化新篇章"
+        },
+        {
+          "label": "D",
+          "text": "激发全民族创新创造活力"
+        }
+      ],
+      "answers": [
+        "A",
+        "B"
+      ],
+      "id": "zhs114"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "推进国家治理体系和治理能力现代化的总目标包括哪些内容？",
+      "options": [
+        {
+          "label": "A",
+          "text": "完善和发展中国特色社会主义制度"
+        },
+        {
+          "label": "B",
+          "text": "推进治理体系现代化"
+        },
+        {
+          "label": "C",
+          "text": "提升治理能力"
+        },
+        {
+          "label": "D",
+          "text": "坚持制度安全"
+        },
+        {
+          "label": "E",
+          "text": "仅关注经济增长"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "id": "zhs115"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "下列哪些属于“人民是党的工作的最高裁决者和最终评判者”的正确理解？",
+      "options": [
+        {
+          "label": "A",
+          "text": "党的一切工作要以人民满意为标准"
+        },
+        {
+          "label": "B",
+          "text": "评判党工作成效要听取人民群众意见"
+        },
+        {
+          "label": "C",
+          "text": "人民是党执政合法性的基础"
+        },
+        {
+          "label": "D",
+          "text": "党可以无视人民评价"
+        },
+        {
+          "label": "E",
+          "text": "党和国家政策最终需接受人民检验"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "id": "zhs116"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "下列哪些措施有助于“把为人民造福的事情真正办好办实”？",
+      "options": [
+        {
+          "label": "A",
+          "text": "深入调查研究，了解群众需求"
+        },
+        {
+          "label": "B",
+          "text": "制定切实可行政策"
+        },
+        {
+          "label": "C",
+          "text": "落实和跟踪政策执行效果"
+        },
+        {
+          "label": "D",
+          "text": "忽略基层意见"
+        },
+        {
+          "label": "E",
+          "text": "提升公共服务质量"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "id": "zhs117"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "以下哪些属于“坚持全面深化改革总目标”的要求？",
+      "options": [
+        {
+          "label": "A",
+          "text": "完善和发展中国特色社会主义制度"
+        },
+        {
+          "label": "B",
+          "text": "推进国家治理体系和治理能力现代化"
+        },
+        {
+          "label": "C",
+          "text": "只关注经济领域的改革"
+        },
+        {
+          "label": "D",
+          "text": "注重制度的系统性、整体性和协同性"
+        },
+        {
+          "label": "E",
+          "text": "坚持改革开放的正确方向"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "id": "zhs118"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "中国式现代化的本质要求包括以下哪些方面？",
+      "options": [
+        {
+          "label": "A",
+          "text": "坚持文化自信和文化繁荣"
+        },
+        {
+          "label": "B",
+          "text": "保障和改善民生"
+        },
+        {
+          "label": "C",
+          "text": "推动生态文明建设"
+        },
+        {
+          "label": "D",
+          "text": "加强社会治理创新"
+        },
+        {
+          "label": "E",
+          "text": "追求资本主义制度"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "D"
+      ],
+      "id": "zhs119"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "在中华大地上全面建成小康社会的重大意义包括哪些？",
+      "options": [
+        {
+          "label": "A",
+          "text": "为实现现代化打下坚实基础"
+        },
+        {
+          "label": "B",
+          "text": "显著提升人民生活水平"
+        },
+        {
+          "label": "C",
+          "text": "完成社会主义现代化全部目标"
+        },
+        {
+          "label": "D",
+          "text": "推动社会全面进步"
+        },
+        {
+          "label": "E",
+          "text": "为世界贡献中国方案"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "id": "zhs120"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "在实现中华民族伟大复兴中国梦的进程中，下列哪些要素是不可或缺的？",
+      "options": [
+        {
+          "label": "A",
+          "text": "党的坚强领导"
+        },
+        {
+          "label": "B",
+          "text": "全体人民团结奋斗"
+        },
+        {
+          "label": "C",
+          "text": "坚持改革创新"
+        },
+        {
+          "label": "D",
+          "text": "依赖外部力量为主"
+        },
+        {
+          "label": "E",
+          "text": "以人民为中心"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "id": "zhs121"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "关于“推进国家治理体系和治理能力现代化”的内涵和要求，下列说法中哪些是正确的？",
+      "options": [
+        {
+          "label": "A",
+          "text": "推进国家治理体系和治理能力现代化的关键在于不断完善各项制度，强化法治保障"
+        },
+        {
+          "label": "B",
+          "text": "制度创新是实现国家治理现代化的核心动力"
+        },
+        {
+          "label": "C",
+          "text": "推进国家治理现代化只需关注经济体制改革，其他领域可以暂缓"
+        },
+        {
+          "label": "D",
+          "text": "全面依法治国是推进国家治理体系和治理能力现代化的重要内容"
+        },
+        {
+          "label": "E",
+          "text": "国家治理体系现代化与治理能力现代化是相互独立、互不关联的"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "D"
+      ],
+      "id": "zhs122"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "在推进中国式现代化过程中，需要正确处理的重大关系有哪些？",
+      "options": [
+        {
+          "label": "A",
+          "text": "效率与公平"
+        },
+        {
+          "label": "B",
+          "text": "物质文明与精神文明"
+        },
+        {
+          "label": "C",
+          "text": "人与自然"
+        },
+        {
+          "label": "D",
+          "text": "自主创新与引进技术"
+        },
+        {
+          "label": "E",
+          "text": "经济发展与社会稳定"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "id": "zhs123"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "下列关于“依靠人民创造历史伟业”的理解，哪些是正确的？",
+      "options": [
+        {
+          "label": "A",
+          "text": "党始终把人民群众作为智慧和力量的源泉"
+        },
+        {
+          "label": "B",
+          "text": "党依靠人民取得革命和建设的胜利"
+        },
+        {
+          "label": "C",
+          "text": "党可以脱离群众单独完成历史任务"
+        },
+        {
+          "label": "D",
+          "text": "激发和调动全体人民的积极性和创造性"
+        },
+        {
+          "label": "E",
+          "text": "只需依靠少数精英推动社会发展"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "D"
+      ],
+      "id": "zhs124"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "新时代全面深化改革开放是一场深刻革命，以下哪些体现了这一特征？",
+      "options": [
+        {
+          "label": "A",
+          "text": "推动体制机制创新"
+        },
+        {
+          "label": "B",
+          "text": "打破传统利益格局"
+        },
+        {
+          "label": "C",
+          "text": "促进国家治理体系现代化"
+        },
+        {
+          "label": "D",
+          "text": "维持旧体制不变"
+        },
+        {
+          "label": "E",
+          "text": "激发社会活力和创造力"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "id": "zhs125"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "以下哪些内容属于全面建成社会主义现代化强国的发展战略？",
+      "options": [
+        {
+          "label": "A",
+          "text": "实施“两步走”战略"
+        },
+        {
+          "label": "B",
+          "text": "加快构建生态文明体系"
+        },
+        {
+          "label": "C",
+          "text": "实现共同富裕目标"
+        },
+        {
+          "label": "D",
+          "text": "走资本主义道路"
+        },
+        {
+          "label": "E",
+          "text": "推动高质量发展"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "id": "zhs126"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "新时代全面深化改革开放是一场深刻革命，下列哪些说法是正确的？",
+      "options": [
+        {
+          "label": "A",
+          "text": "涉及政治、经济、社会各领域"
+        },
+        {
+          "label": "B",
+          "text": "推动制度创新和治理能力提升"
+        },
+        {
+          "label": "C",
+          "text": "是中国发展的根本动力"
+        },
+        {
+          "label": "D",
+          "text": "仅限于经济领域"
+        },
+        {
+          "label": "E",
+          "text": "促进国家治理体系现代化"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "id": "zhs127"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "全面深化改革开放要坚持哪些正确方法论？",
+      "options": [
+        {
+          "label": "A",
+          "text": "系统性推进改革"
+        },
+        {
+          "label": "B",
+          "text": "协同推进各项措施"
+        },
+        {
+          "label": "C",
+          "text": "重点突破主要矛盾"
+        },
+        {
+          "label": "D",
+          "text": "分阶段、有序推进"
+        },
+        {
+          "label": "E",
+          "text": "随意调整改革方向"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "id": "zhs128"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "推进中国式现代化需要牢牢把握的重大原则包括哪些？",
+      "options": [
+        {
+          "label": "A",
+          "text": "坚持中国共产党全面领导"
+        },
+        {
+          "label": "B",
+          "text": "坚持中国特色社会主义道路"
+        },
+        {
+          "label": "C",
+          "text": "坚持经济建设为中心"
+        },
+        {
+          "label": "D",
+          "text": "坚持改革开放"
+        },
+        {
+          "label": "E",
+          "text": "坚持资本主义市场化"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "D"
+      ],
+      "id": "zhs129"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "推进国家治理体系和治理能力现代化过程中，制度创新的关键表现为哪些方面？",
+      "options": [
+        {
+          "label": "A",
+          "text": "完善法治体系"
+        },
+        {
+          "label": "B",
+          "text": "加强党的集中统一领导"
+        },
+        {
+          "label": "C",
+          "text": "推动经济体制改革"
+        },
+        {
+          "label": "D",
+          "text": "仅依赖传统经验治理"
+        },
+        {
+          "label": "E",
+          "text": "健全社会治理体制"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "id": "zhs130"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "中国共产党领导是中国特色社会主义制度的最大优势，下列哪些体现了这一优势？",
+      "options": [
+        {
+          "label": "A",
+          "text": "保证国家统一意志"
+        },
+        {
+          "label": "B",
+          "text": "集中力量办大事"
+        },
+        {
+          "label": "C",
+          "text": "确保制度安全和稳定"
+        },
+        {
+          "label": "D",
+          "text": "弱化党的指导地位"
+        },
+        {
+          "label": "E",
+          "text": "维护社会长期稳定"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "id": "zhs131"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "推进国家治理体系和治理能力现代化的核心要求有哪些？",
+      "options": [
+        {
+          "label": "A",
+          "text": "制度创新"
+        },
+        {
+          "label": "B",
+          "text": "完善政治、经济、社会等制度"
+        },
+        {
+          "label": "C",
+          "text": "全面依法治国"
+        },
+        {
+          "label": "D",
+          "text": "强化法治在治理中的地位"
+        },
+        {
+          "label": "E",
+          "text": "依赖传统管理方式"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "id": "zhs132"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "以下哪些属于坚定不移把全面深化改革引向深入的要求？",
+      "options": [
+        {
+          "label": "A",
+          "text": "在重点领域和关键环节持续发力"
+        },
+        {
+          "label": "B",
+          "text": "增强改革系统性、整体性、协同性"
+        },
+        {
+          "label": "C",
+          "text": "坚持问题导向"
+        },
+        {
+          "label": "D",
+          "text": "忽视制度创新"
+        },
+        {
+          "label": "E",
+          "text": "强化顶层设计"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "id": "zhs133"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "坚定不移扩大高水平对外开放的具体举措包括哪些？",
+      "options": [
+        {
+          "label": "A",
+          "text": "形成更大范围的开放格局"
+        },
+        {
+          "label": "B",
+          "text": "推动更宽领域的对外开放"
+        },
+        {
+          "label": "C",
+          "text": "提升开放型经济新体制"
+        },
+        {
+          "label": "D",
+          "text": "实行更加积极的开放战略"
+        },
+        {
+          "label": "E",
+          "text": "完全关闭国门"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "id": "zhs134"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "下列关于中国共产党领导是中国特色社会主义制度的最大优势的说法，哪些是正确的？",
+      "options": [
+        {
+          "label": "A",
+          "text": "党的领导是中国特色社会主义最本质的特征"
+        },
+        {
+          "label": "B",
+          "text": "坚持和完善党的领导是制度优势的核心"
+        },
+        {
+          "label": "C",
+          "text": "党的领导制度是我国根本领导制度"
+        },
+        {
+          "label": "D",
+          "text": "党领导一切是国家治理的基础"
+        },
+        {
+          "label": "E",
+          "text": "党的领导可以被地方政府取代"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "id": "zhs135"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "关于推动香港澳门融入国家发展大局与“一国两制”实践，下列哪些表述正确？",
+      "options": [
+        {
+          "label": "A",
+          "text": "支持香港澳门积极参与“一带一路”建设和粤港澳大湾区发展。"
+        },
+        {
+          "label": "B",
+          "text": "中央对特别行政区拥有全面管治权，高度自治权源自中央授权。"
+        },
+        {
+          "label": "C",
+          "text": "香港澳门可以作为独立国家参与国际组织。"
+        },
+        {
+          "label": "D",
+          "text": "推动香港实现由乱到治、由治及兴，确保长期繁荣稳定。"
+        },
+        {
+          "label": "E",
+          "text": "“一国两制”为解决台湾问题提供了政策参考和实践经验。"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "id": "zhs136"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "我们要落实新时代党的建设总要求，健全全面从严治党体系，全面推进党的（）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "自我净化"
+        },
+        {
+          "label": "B",
+          "text": "自我完善"
+        },
+        {
+          "label": "C",
+          "text": "自我革新"
+        },
+        {
+          "label": "D",
+          "text": "自我提高"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "id": "zhs137"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "推动香港、澳门融入国家发展大局的正确做法包括（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "参与粤港澳大湾区建设"
+        },
+        {
+          "label": "B",
+          "text": "加强与内地在科技创新领域合作"
+        },
+        {
+          "label": "C",
+          "text": "融入“一带一路”等国家战略"
+        },
+        {
+          "label": "D",
+          "text": "拒绝中央支持的政策项目"
+        },
+        {
+          "label": "E",
+          "text": "积极推动经济转型升级"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "id": "zhs138"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "关于新时代国家安全观与国家安全体系建设的理解，以下哪些选项是正确的？",
+      "options": [
+        {
+          "label": "A",
+          "text": "总体国家安全观以人民安全为宗旨"
+        },
+        {
+          "label": "B",
+          "text": "国家安全体系包括政治、经济、军事等多个领域"
+        },
+        {
+          "label": "C",
+          "text": "推进国家安全体系和能力现代化是治本之策"
+        },
+        {
+          "label": "D",
+          "text": "只需要重视军事安全即可"
+        },
+        {
+          "label": "E",
+          "text": "要统筹发展和安全，坚持底线思维"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "id": "zhs139"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "关于生态文明建设和绿色发展，下列哪些说法是正确的？",
+      "options": [
+        {
+          "label": "A",
+          "text": "绿水青山就是金山银山"
+        },
+        {
+          "label": "B",
+          "text": "生态环境保护必须依靠最严格的制度和法治"
+        },
+        {
+          "label": "C",
+          "text": "发展经济和保护生态环境可以兼顾"
+        },
+        {
+          "label": "D",
+          "text": "只要经济发展，生态环境可以忽视"
+        },
+        {
+          "label": "E",
+          "text": "生态文明建设是实现中华民族伟大复兴的重要保障"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "id": "zhs140"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "以下哪些措施有助于提升国家文化软实力和中华文化影响力？",
+      "options": [
+        {
+          "label": "A",
+          "text": "传承发展中华优秀传统文化"
+        },
+        {
+          "label": "B",
+          "text": "加强马克思主义理论建设"
+        },
+        {
+          "label": "C",
+          "text": "积极塑造主流舆论新格局"
+        },
+        {
+          "label": "D",
+          "text": "忽视社会主义核心价值观的引领作用"
+        },
+        {
+          "label": "E",
+          "text": "繁荣发展文化事业和文化产业"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "id": "zhs141"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "实现（ ）是我国向世界作出的庄严承诺，也是一场广泛而深刻的经济社会变革，绝不是轻轻松松就能实现的。",
+      "options": [
+        {
+          "label": "A",
+          "text": "碳达峰"
+        },
+        {
+          "label": "B",
+          "text": "碳中和"
+        },
+        {
+          "label": "C",
+          "text": "建设美丽世界"
+        },
+        {
+          "label": "D",
+          "text": "构建人与自然的命运共同体"
+        }
+      ],
+      "answers": [
+        "A",
+        "B"
+      ],
+      "id": "zhs142"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "关于文化繁荣兴盛，下列哪些说法符合实现中华民族伟大复兴的必然要求？",
+      "options": [
+        {
+          "label": "A",
+          "text": "文化繁荣是社会进步和民族复兴的重要标志"
+        },
+        {
+          "label": "B",
+          "text": "忽视文化建设有利于经济发展"
+        },
+        {
+          "label": "C",
+          "text": "文化事业和产业的发展促进民族精神的提升"
+        },
+        {
+          "label": "D",
+          "text": "文化创新是繁荣兴盛的重要驱动力"
+        },
+        {
+          "label": "E",
+          "text": "文化繁荣与社会治理无关"
+        }
+      ],
+      "answers": [
+        "A",
+        "C",
+        "D"
+      ],
+      "id": "zhs143"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "共建清洁美丽世界，必须（）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "坚持以人为本"
+        },
+        {
+          "label": "B",
+          "text": "坚持多边主义"
+        },
+        {
+          "label": "C",
+          "text": "坚持共同但有区别的责任原则"
+        },
+        {
+          "label": "D",
+          "text": "坚持科学治理"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "id": "zhs144"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "对共同但有区别的责任原则的理解，正确的说法是（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "必须充分考虑历史责任、各国国情和生态治理能力"
+        },
+        {
+          "label": "B",
+          "text": "坚持各尽所能、国家自主决定贡献的制度安排"
+        },
+        {
+          "label": "C",
+          "text": "必须充分肯定发展中国家应对气候变化所作的贡献，照顾其特殊困难和关切"
+        },
+        {
+          "label": "D",
+          "text": "发达国家应该主动承担历史责任，为发展中国家提供资金、技术、能力建设等方面支持"
+        },
+        {
+          "label": "E",
+          "text": "发达国家和发展中国家处于不同发展阶段，但在环境问题上的历史责任相同"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "id": "zhs145"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "我国进入新发展阶段，以新发展理念引领高质量发展，下列哪些属于新发展理念的核心要求？",
+      "options": [
+        {
+          "label": "A",
+          "text": "创新成为第一动力"
+        },
+        {
+          "label": "B",
+          "text": "协调成为内生特点"
+        },
+        {
+          "label": "C",
+          "text": "绿色成为普遍形态"
+        },
+        {
+          "label": "D",
+          "text": "开放成为必由之路"
+        },
+        {
+          "label": "E",
+          "text": "生产总值增长率是唯一评价标准"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "id": "zhs146"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "全过程人民民主强调哪些特征？",
+      "options": [
+        {
+          "label": "A",
+          "text": "覆盖决策、管理、监督等各个环节。"
+        },
+        {
+          "label": "B",
+          "text": "只体现在选举过程中。"
+        },
+        {
+          "label": "C",
+          "text": "民主形式单一。"
+        },
+        {
+          "label": "D",
+          "text": "广泛参与和真实有效。"
+        },
+        {
+          "label": "E",
+          "text": "协商民主是重要组成部分。"
+        }
+      ],
+      "answers": [
+        "A",
+        "D",
+        "E"
+      ],
+      "id": "zhs147"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "全面发展协商民主的作用体现在哪些方面？",
+      "options": [
+        {
+          "label": "A",
+          "text": "促进不同阶层利益协调。"
+        },
+        {
+          "label": "B",
+          "text": "仅限于党内协商。"
+        },
+        {
+          "label": "C",
+          "text": "推动社会和谐稳定。"
+        },
+        {
+          "label": "D",
+          "text": "保障人民对公共事务的广泛参与。"
+        },
+        {
+          "label": "E",
+          "text": "协商民主与全过程人民民主无关。"
+        }
+      ],
+      "answers": [
+        "A",
+        "C",
+        "D"
+      ],
+      "id": "zhs148"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "中国特色社会主义政治制度行得通、有生命力、有效率的体现包括哪些？",
+      "options": [
+        {
+          "label": "A",
+          "text": "坚持人民当家作主的制度保障。"
+        },
+        {
+          "label": "B",
+          "text": "忽视民主监督环节。"
+        },
+        {
+          "label": "C",
+          "text": "全过程人民民主的实施。"
+        },
+        {
+          "label": "D",
+          "text": "全面发展协商民主。"
+        },
+        {
+          "label": "E",
+          "text": "政治制度缺乏创新。"
+        }
+      ],
+      "answers": [
+        "A",
+        "C",
+        "D"
+      ],
+      "id": "zhs149"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "下列关于全过程人民民主的说法，哪些是正确的？",
+      "options": [
+        {
+          "label": "A",
+          "text": "全过程人民民主强调民主的广泛性和真实性。"
+        },
+        {
+          "label": "B",
+          "text": "全过程人民民主仅限于选举环节。"
+        },
+        {
+          "label": "C",
+          "text": "全过程人民民主是社会主义民主政治的伟大创造。"
+        },
+        {
+          "label": "D",
+          "text": "全过程人民民主实现了全链条、全方位、全覆盖的民主。"
+        },
+        {
+          "label": "E",
+          "text": "全过程人民民主不包含协商民主。"
+        }
+      ],
+      "answers": [
+        "A",
+        "C",
+        "D"
+      ],
+      "id": "zhs150"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "全面依法治国的唯一正确道路是中国特色社会主义法治道路，下列哪些原则必须坚持？",
+      "options": [
+        {
+          "label": "A",
+          "text": "坚持党的领导。"
+        },
+        {
+          "label": "B",
+          "text": "法律面前人人平等。"
+        },
+        {
+          "label": "C",
+          "text": "忽视人民主体地位。"
+        },
+        {
+          "label": "D",
+          "text": "依法治理国家。"
+        },
+        {
+          "label": "E",
+          "text": "以宪法为根本法律规范。"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "id": "zhs151"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "促进共同富裕，最艰巨最繁重的任务仍然在农村。促进农民农村共同富裕，就要（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "像脱贫攻坚那样提出统一的量化指标"
+        },
+        {
+          "label": "B",
+          "text": "巩固拓展脱贫攻坚成果"
+        },
+        {
+          "label": "C",
+          "text": "全面推进乡村振兴"
+        },
+        {
+          "label": "D",
+          "text": "加强农村基础设施和公共服务体系建设"
+        }
+      ],
+      "answers": [
+        "B",
+        "C",
+        "D"
+      ],
+      "id": "zhs152"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "大力推动构建新发展格局，必须（）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "坚持问题导向和系统观念"
+        },
+        {
+          "label": "B",
+          "text": "着力破除制约加快构建新发展格局的主要矛盾和问题"
+        },
+        {
+          "label": "C",
+          "text": "着力发展实体经济"
+        },
+        {
+          "label": "D",
+          "text": "着力推动实施扩大内需战略同深化供给侧结构性改革有机结合"
+        },
+        {
+          "label": "E",
+          "text": "着力推动产业链供应链优化升级"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "id": "zhs153"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "建设现代化经济体系，这是党中央从党和国家事业全局出发，着眼于实现“两个一百年”奋斗目标、顺应中国特色社会主义进入新时代的新要求作出的重大决策部署，其重点举措包括（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "大力发展实体经济"
+        },
+        {
+          "label": "B",
+          "text": "实施乡村振兴战略"
+        },
+        {
+          "label": "C",
+          "text": "实施区域协调发展战略"
+        },
+        {
+          "label": "D",
+          "text": "实施创新驱动发展战略"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "id": "zhs154"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "构建新发展格局，必须（）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "具备强大的国内经济循环体系和稳固的基本盘，巩固和发展我国经济的强大竞争力"
+        },
+        {
+          "label": "B",
+          "text": "发挥比较优势，以国内大循环吸引全球资源要素"
+        },
+        {
+          "label": "C",
+          "text": "保证经济循环的畅通无阻"
+        },
+        {
+          "label": "D",
+          "text": "实现经济在高水平上的动态平衡"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "id": "zhs155"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "大国经济的重要特征，就是必须实现内部可循环。畅通国内大循环，就要（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "依托强大国内市场"
+        },
+        {
+          "label": "B",
+          "text": "形成需求牵引供给、供给创造需求的更高水平动态平衡"
+        },
+        {
+          "label": "C",
+          "text": "贯通生产、分配、流通、消费各环节"
+        },
+        {
+          "label": "D",
+          "text": "促进国民经济良性循环"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "id": "zhs156"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "打赢关键核心技术攻坚战，增强自主创新能力，下列哪些措施是必要的？",
+      "options": [
+        {
+          "label": "A",
+          "text": "加大基础理论研究投入"
+        },
+        {
+          "label": "B",
+          "text": "鼓励原创性科技创新"
+        },
+        {
+          "label": "C",
+          "text": "依赖进口关键技术"
+        },
+        {
+          "label": "D",
+          "text": "强化高端人才培养"
+        },
+        {
+          "label": "E",
+          "text": "忽视基础研究"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "D"
+      ],
+      "id": "zhs157"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "构建新发展格局是（）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "把握未来发展主动权的先手棋"
+        },
+        {
+          "label": "B",
+          "text": "开放的国内国际双循环，不是封闭的国内单循环"
+        },
+        {
+          "label": "C",
+          "text": "以全国统一大市场基础上的国内大循环为主体，不是各地都搞自我小循环"
+        },
+        {
+          "label": "D",
+          "text": "事关全局的系统性、深层次变革"
+        },
+        {
+          "label": "E",
+          "text": "适应我国发展新阶段要求、塑造国际合作和竞争新优势的必然选择"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "id": "zhs158"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "下列哪些选项体现了“教育是民族振兴、社会进步的基石”的观点？",
+      "options": [
+        {
+          "label": "A",
+          "text": "坚持教育优先发展，落实立德树人根本任务"
+        },
+        {
+          "label": "B",
+          "text": "通过教育提升全民素质，推动社会进步"
+        },
+        {
+          "label": "C",
+          "text": "只注重经济增长，不重视教育投入"
+        },
+        {
+          "label": "D",
+          "text": "将教育作为国家和民族长远发展的基础工程"
+        },
+        {
+          "label": "E",
+          "text": "忽略教育公平，造成社会分化"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "D"
+      ],
+      "id": "zhs159"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "我国进入新发展阶段，以新发展理念引领高质量发展，以下哪些属于新发展理念的核心要求？",
+      "options": [
+        {
+          "label": "A",
+          "text": "创新成为发展的第一动力"
+        },
+        {
+          "label": "B",
+          "text": "协调成为发展的内生特点"
+        },
+        {
+          "label": "C",
+          "text": "绿色成为普遍形态"
+        },
+        {
+          "label": "D",
+          "text": "开放和共享成为发展目标"
+        },
+        {
+          "label": "E",
+          "text": "只追求经济总量增长，不重视质量"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "id": "zhs160"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "关于深入实施科教兴国战略、人才强国战略、创新驱动发展战略，下列哪些说法正确？",
+      "options": [
+        {
+          "label": "A",
+          "text": "科教兴国战略是提升综合国力的重要举措"
+        },
+        {
+          "label": "B",
+          "text": "创新驱动发展战略要求科技创新成为经济发展的主动力"
+        },
+        {
+          "label": "C",
+          "text": "人才强国战略只关注高端人才培养"
+        },
+        {
+          "label": "D",
+          "text": "三者相互融合、协同推进"
+        },
+        {
+          "label": "E",
+          "text": "科教兴国战略与经济发展无关"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "D"
+      ],
+      "id": "zhs161"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "社会主义基本经济制度包括（ ）。",
+      "options": [
+        {
+          "label": "A",
+          "text": "公有制为主体、多种所有制经济共同发展"
+        },
+        {
+          "label": "B",
+          "text": "按劳分配为主体、多种分配方式并存"
+        },
+        {
+          "label": "C",
+          "text": "社会主义市场经济体制"
+        },
+        {
+          "label": "D",
+          "text": "人民代表大会制度"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C"
+      ],
+      "id": "zhs162"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "我国进入新发展阶段，以新发展理念引领高质量发展。关于新发展理念的核心要求，以下哪些说法正确？",
+      "options": [
+        {
+          "label": "A",
+          "text": "创新是第一动力，推动经济质量变革"
+        },
+        {
+          "label": "B",
+          "text": "协调发展，实现区域和城乡均衡"
+        },
+        {
+          "label": "C",
+          "text": "绿色发展，促进人与自然和谐共生"
+        },
+        {
+          "label": "D",
+          "text": "开放只是经济领域的要求，不涉及社会发展"
+        },
+        {
+          "label": "E",
+          "text": "共享是根本目的，实现全体人民共同富裕"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "id": "zhs163"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "培养造就大批德才兼备的高素质人才，把各方面优秀人才集聚到党和国家事业中来，下列哪些举措是关键？",
+      "options": [
+        {
+          "label": "A",
+          "text": "完善人才评价体系，注重德才兼备"
+        },
+        {
+          "label": "B",
+          "text": "实施更加积极开放的人才政策，吸引全球优秀人才"
+        },
+        {
+          "label": "C",
+          "text": "强化人才自主培养，促进创新人才成长"
+        },
+        {
+          "label": "D",
+          "text": "只依靠传统教育模式，不创新人才培养机制"
+        },
+        {
+          "label": "E",
+          "text": "忽视党管人才原则，缺乏顶层设计"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C"
+      ],
+      "id": "zhs164"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "全过程人民民主是社会主义民主政治的伟大创造，下列哪些说法正确？",
+      "options": [
+        {
+          "label": "A",
+          "text": "全过程人民民主实现了制度民主和实质民主的有机结合"
+        },
+        {
+          "label": "B",
+          "text": "全过程人民民主注重民主的真实性和广泛性"
+        },
+        {
+          "label": "C",
+          "text": "全过程人民民主保障人民全方位参与国家治理"
+        },
+        {
+          "label": "D",
+          "text": "全过程人民民主只关注选举过程"
+        },
+        {
+          "label": "E",
+          "text": "全过程人民民主体现了中国共产党团结带领人民追求民主的经验结晶"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "id": "zhs165"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "全过程人民民主是社会主义民主政治的伟大创造。下列哪些体现了全过程人民民主的特点？",
+      "options": [
+        {
+          "label": "A",
+          "text": "民主覆盖决策、管理、监督等各环节"
+        },
+        {
+          "label": "B",
+          "text": "人民广泛参与国家和社会事务管理"
+        },
+        {
+          "label": "C",
+          "text": "民主不仅体现在程序上，更注重实质与效果"
+        },
+        {
+          "label": "D",
+          "text": "仅有选举环节，缺乏其他民主形式"
+        },
+        {
+          "label": "E",
+          "text": "民主只针对少数群体，不具有广泛性"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C"
+      ],
+      "id": "zhs166"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "打赢关键核心技术攻坚战，增强自主创新能力，下列哪些措施是必要的？",
+      "options": [
+        {
+          "label": "A",
+          "text": "加强基础理论研究"
+        },
+        {
+          "label": "B",
+          "text": "完善创新激励机制"
+        },
+        {
+          "label": "C",
+          "text": "推动产学研深度融合"
+        },
+        {
+          "label": "D",
+          "text": "依赖国外技术，减少自主研发"
+        },
+        {
+          "label": "E",
+          "text": "培养创新型人才"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "id": "zhs167"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "坚持教育发展、科技创新、人才培养一体推进是全面建设社会主义现代化国家的重要支撑。下列哪些措施能够有效推动这一战略目标？",
+      "options": [
+        {
+          "label": "A",
+          "text": "将立德树人作为教育的根本任务，培养德才兼备的人才"
+        },
+        {
+          "label": "B",
+          "text": "大力发展基础科学研究，增强自主创新能力"
+        },
+        {
+          "label": "C",
+          "text": "强化党管人才原则，实施人才强国战略"
+        },
+        {
+          "label": "D",
+          "text": "只注重经济发展，不重视人才培养和科技创新"
+        },
+        {
+          "label": "E",
+          "text": "推动教育、科技、人才各自独立发展，缺乏协同"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C"
+      ],
+      "id": "zhs168"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "全过程人民民主是社会主义民主政治的伟大创造，下列哪些说法正确？",
+      "options": [
+        {
+          "label": "A",
+          "text": "全过程人民民主覆盖民主决策、管理、监督等各环节"
+        },
+        {
+          "label": "B",
+          "text": "保障人民广泛参与国家治理"
+        },
+        {
+          "label": "C",
+          "text": "仅仅停留在选举阶段"
+        },
+        {
+          "label": "D",
+          "text": "实现了最广泛、最真实、最管用的民主"
+        },
+        {
+          "label": "E",
+          "text": "促进协商民主和基层民主发展"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "id": "zhs169"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "全面建设社会主义现代化国家，必须坚持教育优先发展、科技自立自强、人才引领驱动。下列哪些措施属于正确做法？",
+      "options": [
+        {
+          "label": "A",
+          "text": "提升全民科学素养"
+        },
+        {
+          "label": "B",
+          "text": "加强基础教育和高等教育"
+        },
+        {
+          "label": "C",
+          "text": "忽视科技创新"
+        },
+        {
+          "label": "D",
+          "text": "实施人才战略，集聚高素质人才"
+        },
+        {
+          "label": "E",
+          "text": "依赖国外技术而不重视自主创新"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "D"
+      ],
+      "id": "zhs170"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "培养造就大批德才兼备的高素质人才，把各方面优秀人才集聚到党和国家事业中来，应采取哪些措施？",
+      "options": [
+        {
+          "label": "A",
+          "text": "重视思想道德和专业能力双培养"
+        },
+        {
+          "label": "B",
+          "text": "完善人才评价、激励机制"
+        },
+        {
+          "label": "C",
+          "text": "仅以学历作为选拔标准"
+        },
+        {
+          "label": "D",
+          "text": "营造尊重人才、鼓励创新的社会氛围"
+        },
+        {
+          "label": "E",
+          "text": "忽视党管人才原则"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "D"
+      ],
+      "id": "zhs171"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "人民是历史的创造者，是真正的英雄，下列哪些说法是正确的？",
+      "options": [
+        {
+          "label": "A",
+          "text": "人民是党执政兴国的最大底气"
+        },
+        {
+          "label": "B",
+          "text": "党依靠人民取得了革命胜利"
+        },
+        {
+          "label": "C",
+          "text": "人民是社会主义建设的主力军"
+        },
+        {
+          "label": "D",
+          "text": "党的全部奋斗都是为了人民"
+        },
+        {
+          "label": "E",
+          "text": "个别领导人是历史创造者"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "id": "zhs172"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "关于“人民立场是中国共产党的根本政治立场”，下列哪些说法正确？",
+      "options": [
+        {
+          "label": "A",
+          "text": "坚持人民立场是马克思主义政党区别于其他政党的显著标志"
+        },
+        {
+          "label": "B",
+          "text": "以人民为中心是党的根本宗旨的体现"
+        },
+        {
+          "label": "C",
+          "text": "只要党内团结就能实现党的目标，与人民立场无关"
+        },
+        {
+          "label": "D",
+          "text": "人民立场贯穿于党治国理政的全过程"
+        },
+        {
+          "label": "E",
+          "text": "党的决策可以脱离人民群众的根本利益"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "D"
+      ],
+      "id": "zhs173"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "下列哪些措施有助于实现“把为人民造福的事情真正办好办实”？",
+      "options": [
+        {
+          "label": "A",
+          "text": "紧紧依靠人民群众，听取群众意见"
+        },
+        {
+          "label": "B",
+          "text": "坚持和贯彻党的群众路线"
+        },
+        {
+          "label": "C",
+          "text": "只关注经济数据，不考虑民生福祉"
+        },
+        {
+          "label": "D",
+          "text": "保障和改善民生，促进社会公平正义"
+        },
+        {
+          "label": "E",
+          "text": "推动高质量发展，促进共同富裕"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "id": "zhs174"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "下列哪些属于“健全党的全面领导制度”的要求？",
+      "options": [
+        {
+          "label": "A",
+          "text": "加强党对各项事业的全面领导"
+        },
+        {
+          "label": "B",
+          "text": "完善党中央对重大工作的领导体制"
+        },
+        {
+          "label": "C",
+          "text": "削弱党的领导核心作用"
+        },
+        {
+          "label": "D",
+          "text": "确保党总揽全局、协调各方"
+        },
+        {
+          "label": "E",
+          "text": "健全党的组织体系和决策机制"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "id": "zhs175"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "下列哪些体现了“坚持和贯彻党的群众路线”？",
+      "options": [
+        {
+          "label": "A",
+          "text": "密切联系群众，倾听群众呼声"
+        },
+        {
+          "label": "B",
+          "text": "坚持以人民为中心的发展思想"
+        },
+        {
+          "label": "C",
+          "text": "把党的主张转化为群众自觉行动"
+        },
+        {
+          "label": "D",
+          "text": "忽视群众意见，坚持片面领导"
+        },
+        {
+          "label": "E",
+          "text": "不断解决人民群众最关心最直接的问题"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "id": "zhs176"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "关于“推进国家治理体系和治理能力现代化”，下列说法正确的是？",
+      "options": [
+        {
+          "label": "A",
+          "text": "应完善制度体系，提升治理能力"
+        },
+        {
+          "label": "B",
+          "text": "法治是国家治理现代化的重要保障"
+        },
+        {
+          "label": "C",
+          "text": "只要有好的政策，不需要制度创新"
+        },
+        {
+          "label": "D",
+          "text": "推进治理现代化要注重制度执行力"
+        },
+        {
+          "label": "E",
+          "text": "治理现代化仅限于政治领域"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "D"
+      ],
+      "id": "zhs177"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "坚持全面深化改革总目标的要求包括哪些？",
+      "options": [
+        {
+          "label": "A",
+          "text": "完善中国特色社会主义制度"
+        },
+        {
+          "label": "B",
+          "text": "推进治理体系和治理能力现代化"
+        },
+        {
+          "label": "C",
+          "text": "坚持党对改革的全面领导"
+        },
+        {
+          "label": "D",
+          "text": "强化制度创新"
+        },
+        {
+          "label": "E",
+          "text": "忽略社会治理"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "id": "zhs178"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "以下哪些选项正确体现了中国式现代化的本质要求？",
+      "options": [
+        {
+          "label": "A",
+          "text": "坚持中国共产党的领导"
+        },
+        {
+          "label": "B",
+          "text": "实现全体人民共同富裕"
+        },
+        {
+          "label": "C",
+          "text": "促进物质文明与精神文明协调发展"
+        },
+        {
+          "label": "D",
+          "text": "走资本主义道路"
+        },
+        {
+          "label": "E",
+          "text": "人与自然和谐共生"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "id": "zhs179"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "关于“党的领导制度是我国的根本领导制度”，以下哪些说法是正确的？",
+      "options": [
+        {
+          "label": "A",
+          "text": "党的领导是党和国家各项工作的根本保证"
+        },
+        {
+          "label": "B",
+          "text": "党的领导制度居于统领地位，根本不能动摇"
+        },
+        {
+          "label": "C",
+          "text": "党的领导制度可以随意更改"
+        },
+        {
+          "label": "D",
+          "text": "党的领导是社会主义法治最根本的保证"
+        },
+        {
+          "label": "E",
+          "text": "坚持党的领导，是通过党的制度来体现和落实"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "id": "zhs180"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "下列关于“人民是历史的创造者，是真正的英雄”的说法，哪些是正确的？",
+      "options": [
+        {
+          "label": "A",
+          "text": "人民群众是推动社会发展的决定力量"
+        },
+        {
+          "label": "B",
+          "text": "历史的进步离不开广大人民的参与和奋斗"
+        },
+        {
+          "label": "C",
+          "text": "只有英雄人物才能推动历史进步"
+        },
+        {
+          "label": "D",
+          "text": "党始终坚持人民立场，依靠人民创造伟业"
+        },
+        {
+          "label": "E",
+          "text": "历史与人民群众无关，主要靠统治者决策"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "D"
+      ],
+      "id": "zhs181"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "下列哪些属于“新时代全面深化改革开放是一场深刻革命”的体现？",
+      "options": [
+        {
+          "label": "A",
+          "text": "改革开放涉及利益格局的深刻调整"
+        },
+        {
+          "label": "B",
+          "text": "需要攻坚克难，破除体制机制障碍"
+        },
+        {
+          "label": "C",
+          "text": "改革只是形式上的改变"
+        },
+        {
+          "label": "D",
+          "text": "推动各领域系统性变革"
+        },
+        {
+          "label": "E",
+          "text": "不断解放和发展社会生产力"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "id": "zhs182"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "multi",
+      "question": "关于改革开放永无止境，下列哪些说法是正确的？",
+      "options": [
+        {
+          "label": "A",
+          "text": "改革开放只有进行时，没有完成时"
+        },
+        {
+          "label": "B",
+          "text": "中国式现代化需要持续推进改革"
+        },
+        {
+          "label": "C",
+          "text": "改革开放是持续创新的过程"
+        },
+        {
+          "label": "D",
+          "text": "改革开放可以阶段性终止"
+        },
+        {
+          "label": "E",
+          "text": "改革开放是国家治理现代化的动力"
+        }
+      ],
+      "answers": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "id": "zhs183"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "全面建成小康社会意味着中国已经实现了社会主义现代化强国的全部目标。",
+      "options": [],
+      "answers": [
+        "错误"
+      ],
+      "id": "zhs184"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "中国式现代化的本质要求之一是坚持和发展中国特色社会主义。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs185"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "改革开放永无止境，必须坚定不移推进全面深化改革和高水平开放。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs186"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "人民对美好生活的向往是党奋斗的根本目标。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs187"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "实现中华民族伟大复兴的中国梦，需要在中华大地上全面建成小康社会并向现代化强国迈进。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs188"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "人民立场是中国共产党的根本政治立场，是马克思主义政党区别于其他政党的标志。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs189"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "改革开放是中国共产党和中国人民实现中华民族伟大复兴的关键一招。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs190"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "党的领导是全面的、系统的、整体的，体现在各领域、各环节、各方面。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs191"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "把党的领导制度作为我国的根本领导制度，彰显了我们党的高度制度自觉、制度自信。（）",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs192"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "中国式现代化是中国共产党领导人民经过长期探索和实践取得的重大成果。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs193"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "全面建成小康社会是实现中华民族伟大复兴中国梦的重要阶段性目标。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs194"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "健全党的全面领导制度对于党和国家治理体系现代化没有任何实际意义。",
+      "options": [],
+      "answers": [
+        "错误"
+      ],
+      "id": "zhs195"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "中国式现代化创造了人类文明新形态，提供了不同于西方现代化道路的中国方案。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs196"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "中国最大的国情是人口众多，因此经济发展必须始终以人口红利为中心。",
+      "options": [],
+      "answers": [
+        "错误"
+      ],
+      "id": "zhs197"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "新时代推进中国式现代化必须坚持团结奋斗，凝聚全体中国人民的力量。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs198"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "健全党的全面领导制度，是新时代党和国家事业发展的坚强保证。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs199"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "人民对美好生活的向往是党全部工作的根本动力和奋斗目标。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs200"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "全面深化改革的总目标是完善和发展中国特色社会主义制度、推进国家治理体系和治理能力现代化。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs201"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "人民群众是历史的创造者，是推动社会进步和历史发展的决定性力量。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs202"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "中国式现代化的本质要求包括保障和改善民生、加强社会治理。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs203"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "实现祖国完全统一是中华民族伟大复兴的重要标志和基础，“一国两制”是实现祖国和平统一的基本方针。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs204"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "生态文明建设是全面建设社会主义现代化国家的重要目标，必须将生态环境保护放在全局工作的突出位置。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs205"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "建设强大军队是实现中华民族伟大复兴的重要支撑，必须始终坚持党对人民军队的绝对领导，确保军队听党指挥、能打胜仗、作风优良。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs206"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "党的自我革命是跳出历史周期率的第一个答案。（ ）",
+      "options": [],
+      "answers": [
+        "错误"
+      ],
+      "id": "zhs207"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "党的自我革新，就是要永不僵化、永不停滞，在学习实践中砥砺品格、增长才干，全面增强执政本领，不断提升政治境界、思想境界、道德境界，永葆党的生机活力。（ ）",
+      "options": [],
+      "answers": [
+        "错误"
+      ],
+      "id": "zhs208"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "国家安全只涉及军事安全，其他领域与国家安全无关。",
+      "options": [],
+      "answers": [
+        "错误"
+      ],
+      "id": "zhs209"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "坚定不移全面从严治党是新时代中国共产党加强自身建设、提高执政能力的根本保证。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs210"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "文化繁荣兴盛是实现中华民族伟大复兴的可有可无的条件。",
+      "options": [],
+      "answers": [
+        "错误"
+      ],
+      "id": "zhs211"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "提高全社会文明程度的根本动力和保障在于广泛践行社会主义核心价值观。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs212"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "中华优秀传统文化的传承与发展有助于坚定中国特色社会主义文化自信。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs213"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "全过程人民民主实现了民主制度安排与民主价值目标的有机结合，体现了最广泛、最真实、最管用的民主。（）",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs214"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "建设更高水平的法治中国，必须坚持依宪治国、依宪执政，推进法治体系不断完善。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs215"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "全过程人民民主是全链条、全方位、全覆盖的民主。（）",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs216"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "全面建设社会主义现代化国家，最艰巨最繁重的任务依然在农村，最广泛最深厚的基础依然在农村。（）",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs217"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "建设现代化经济体系是我国发展的战略目标，是推动高质量发展、全面提高经济整体竞争力的必然要求。（ ）",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs218"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "我国将立足新发展阶段，贯彻新发展理念，积极构建以国际大循环为主体、国内国际双循环相互促进的新发展格局。",
+      "options": [],
+      "answers": [
+        "错误"
+      ],
+      "id": "zhs219"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "培养人才仅是教育部门的任务，与党和国家事业发展无关。",
+      "options": [],
+      "answers": [
+        "错误"
+      ],
+      "id": "zhs220"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "实施科教兴国战略、人才强国战略、创新驱动发展战略不能一体推进，需分阶段单独进行。",
+      "options": [],
+      "answers": [
+        "错误"
+      ],
+      "id": "zhs221"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "教育是民族振兴、社会进步的基石，落实立德树人根本任务是办好人民满意的教育的基础。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs222"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "在全面建设社会主义现代化国家过程中，科技创新可以脱离教育和人才培养单独实现。",
+      "options": [],
+      "answers": [
+        "错误"
+      ],
+      "id": "zhs223"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "打赢关键核心技术攻坚战是增强自主创新能力的必由之路，也是科技强国建设的重要任务。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs224"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "全面依法治国的唯一正确道路是走中国特色社会主义法治道路。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs225"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "建设教育强国、科技强国、人才强国具有内在一致性和相互支撑性。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs226"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "全面依法治国是国家治理的一场深刻革命，意味着法治成为治理国家的基本方式。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs227"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "依法治国与依规治党之间需要正确处理关系，实现法治和德治相辅相成。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs228"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "坚持教育发展、科技创新、人才培养一体推进，是全面建设社会主义现代化国家的重要支撑。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs229"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "宪法与其他法律之间没有母法与子法的关系，所有法律地位平等。",
+      "options": [],
+      "answers": [
+        "错误"
+      ],
+      "id": "zhs230"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "坚持全面深化改革需要正确的方法论指导，增强改革的系统性、整体性、协同性。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs231"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "中国共产党是中国最高政治领导力量。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs232"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "推进中国式现代化必须正确处理经济建设与生态环境保护的关系。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs233"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "党的领导制度是我国的根本领导制度，居于统领地位。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs234"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "实现中华民族伟大复兴的中国梦最终要依靠人民群众的团结奋斗来实现。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs235"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "推进中国式现代化需要牢牢把握的重大原则之一是坚持以人民为中心。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs236"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "中国最大的国情是中国人口众多。",
+      "options": [],
+      "answers": [
+        "错误"
+      ],
+      "id": "zhs237"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "坚定不移扩大高水平对外开放是新时代中国经济社会发展的必然要求。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs238"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "新时代全面深化改革开放是一场深刻革命，需要突破体制机制障碍，释放发展活力。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs239"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "改革开放永无止境，只有进行时没有完成时。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs240"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "凡属重大改革不必于法有据，需要修改法律的可以不用先修改法律，先破后立。",
+      "options": [],
+      "answers": [
+        "错误"
+      ],
+      "id": "zhs241"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "全面深化改革开放要坚持正确的方法论，注重系统性、整体性、协同性。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs242"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "中国最大的国情就是中国共产党的领导，这一特征决定了中国特色社会主义的本质。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs243"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "人民立场是中国共产党的根本政治立场，是我们党区别于其他政党的显著标志。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs244"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "中国共产党领导是中国特色社会主义制度的最大优势。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs245"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "中国式现代化的根本特征是与资本主义现代化道路完全一致。",
+      "options": [],
+      "answers": [
+        "错误"
+      ],
+      "id": "zhs246"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "推进中国式现代化需要坚持团结奋斗，凝聚全国人民的强大合力。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs247"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "人民是历史的创造者，是中华民族伟大复兴的决定性力量。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs248"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "人民是历史的创造者，是中国共产党一切工作的出发点和落脚点。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs249"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "人民是党的工作的最高裁决者和最终评判者，党的一切工作成效要靠人民来检验。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs250"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "全面深化改革开放是一场深刻革命，必须坚定不移坚持正确方向。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs251"
+    },
+    {
+      "chapter": "智慧树练习题",
+      "type": "judge",
+      "question": "“水能载舟，亦能覆舟。”赢得人民信任、得到人民支持，党就能够克服任何困难。反之，我们将一事无成，甚至走向衰败。",
+      "options": [],
+      "answers": [
+        "正确"
+      ],
+      "id": "zhs252"
+    },
     {
       "chapter": "导论",
       "type": "single",
