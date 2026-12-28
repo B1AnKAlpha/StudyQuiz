@@ -487,6 +487,19 @@ button, input, textarea {
 .answer-box.correct .ans-badge { color: var(--ok-ink); font-weight: 600; }
 .answer-box.wrong { background: var(--err-bg); border-color: var(--err-bd); }
 .answer-box.wrong .ans-badge { color: var(--err-ink); font-weight: 600; }
+.ans-wb-btn {
+    margin-left: auto;
+    border: none;
+    background: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.14s ease;
+}
+.ans-wb-btn:hover { color: var(--text); }
+.ans-wb-btn.saved { color: var(--ok-ink); font-weight: 600; }
 
 /* 通用克制按钮 */
 .btn-outline {
@@ -562,34 +575,55 @@ button, input, textarea {
 }
 .book-end-link:hover { color: var(--text); }
 
-/* 错题本区域 */
+/* 错题本区域（5-1A 极简纯文字纸面） */
 .wb-toolbar {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    margin-bottom: 16px;
+    margin-bottom: 10px;
 }
 .wb-toolbar-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
+    gap: 10px;
     flex-wrap: wrap;
 }
 .wb-ch-trigger {
-    background: var(--surface);
-    border-radius: 4px;
-    padding: 6px 10px;
-    font-size: 13px;
+    background: transparent;
+    border-radius: 0;
+    padding: 2px 0;
+    font-size: 12.5px;
     font-weight: 500;
     color: var(--text);
 }
 .wb-actions {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 16px;
     flex-wrap: wrap;
 }
+.wb-link-btn {
+    border: none;
+    background: none;
+    padding: 2px 0;
+    font-family: inherit;
+    font-size: 12.5px;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.14s ease, opacity 0.14s ease;
+}
+.wb-link-btn:hover { color: var(--text); }
+.wb-link-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.wb-link-btn.pri {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.wb-link-btn.pri:hover { opacity: 0.72; }
+.wb-link-btn.danger:hover { color: var(--err-ink); }
 .checkbox-label {
     display: inline-flex;
     align-items: center;
@@ -608,14 +642,14 @@ button, input, textarea {
     border: none;
     border-bottom: 1px solid var(--border);
     border-radius: 0;
-    padding: 18px 0;
+    padding: 20px 0;
     background: transparent;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 11px;
 }
 .wb-item:first-child {
-    padding-top: 6px;
+    padding-top: 8px;
 }
 .wb-item:last-child {
     border-bottom: none;
@@ -629,6 +663,16 @@ button, input, textarea {
     font-size: 12px;
     color: var(--muted);
 }
+.wb-item-top-r {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+.wb-idx {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+}
 .wrong-count-tag {
     padding: 0;
     border-radius: 0;
@@ -640,8 +684,9 @@ button, input, textarea {
     white-space: nowrap;
 }
 .wb-stem {
-    font-size: 15px;
-    line-height: 1.7;
+    font-size: 16px;
+    line-height: 1.75;
+    font-weight: 500;
     color: var(--text);
 }
 .wb-opts {
@@ -650,23 +695,25 @@ button, input, textarea {
     gap: 5px;
 }
 .wb-opt {
-    padding: 6px 10px;
+    padding: 8px 12px;
     border-left: 3px solid transparent;
     border-radius: 0 4px 4px 0;
-    font-size: 13.5px;
-    line-height: 1.55;
+    font-size: 14px;
+    line-height: 1.6;
     display: flex;
     gap: 8px;
-    color: var(--text);
+    color: var(--text-2);
 }
 .wb-opt.correct {
     background: var(--ok-bg);
     border-left-color: var(--ok-ink);
+    color: var(--text);
 }
 .wb-opt.correct .wb-k { color: var(--ok-ink); font-weight: 700; }
 .wb-opt.last-wrong {
     background: var(--err-bg);
     border-left-color: var(--err-ink);
+    color: var(--text);
 }
 .wb-opt.last-wrong .wb-k { color: var(--err-ink); font-weight: 700; }
 .wb-k {
@@ -1392,9 +1439,8 @@ footer .container {
                         <span class="picker-caret" aria-hidden="true"></span>
                     </button>
                     <div class="wb-actions">
-                        <button type="button" class="btn-outline primary" id="wbPracticeToggleBtn" onclick="toggleWrongBookPractice()">重刷</button>
-                        <button type="button" class="btn-outline" id="wbSyncBtn" onclick="openSyncModal()">云备份</button>
-                        <button type="button" class="btn-outline danger" id="wbClearAllBtn" onclick="clearAllWrongBook()">清空</button>
+                        <button type="button" class="wb-link-btn pri" id="wbPracticeToggleBtn" onclick="toggleWrongBookPractice()">重刷 →</button>
+                        <button type="button" class="wb-link-btn danger" id="wbClearAllBtn" onclick="clearAllWrongBook()">清空</button>
                     </div>
                 </div>
                 <label class="checkbox-label" id="wbAutoRemoveWrap" style="display:none;">
@@ -1710,17 +1756,18 @@ function updateWbChapterTriggerLabel() {
     const btn = document.getElementById('wbChapterTrigger');
     const txt = document.getElementById('wbChapterTriggerText');
     if (!btn || !txt) return;
+    const cnt = state.wbViewQuestions ? state.wbViewQuestions.length : getWrongQuestionsAll().length;
     if (state.wbChapter === 'all') {
-        txt.textContent = '全部错题';
+        txt.textContent = `全部错题 (${cnt})`;
         return;
     }
-    const full = state.wbChapter;
-    const shortTxt = shortChapterName(state.wbChapter);
+    const full = `${state.wbChapter} (${cnt})`;
+    const shortTxt = `${shortChapterName(state.wbChapter)} (${cnt})`;
     const row = btn.parentElement;
     const rowW = row ? (row.clientWidth || 320) : 320;
-    const avail = Math.max(96, rowW - 190);
+    const avail = Math.max(96, rowW - 150);
     const cs = window.getComputedStyle ? window.getComputedStyle(btn) : null;
-    const font = cs ? `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}` : '500 13px sans-serif';
+    const font = cs ? `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}` : '500 12.5px sans-serif';
     txt.textContent = measureTextPx(full, font) <= avail ? full : shortTxt;
 }
 
@@ -2098,11 +2145,35 @@ function addWrongQuestion(qId, lastWrong) {
     justClearedWrongBook = false;
     const prev = state.wrongBook[qId];
     state.wrongBook[qId] = {
-        count: prev ? (prev.count || 1) + 1 : 1,
+        count: prev ? (Number(prev.count || 0) + 1) : 1,
+        manual: false,
         lastWrong: lastWrong || (prev ? prev.lastWrong : ''),
         updatedAt: Date.now()
     };
     saveWrongBookToStorage();
+}
+
+function toggleManualWrong(qId) {
+    if (!qId) return;
+    if (state.wrongBook[qId]) {
+        const hadWrong = getWrongQuestionsAll().length > 0;
+        removeWrongQuestion(qId);
+        if (hadWrong && getWrongQuestionsAll().length === 0) {
+            justClearedWrongBook = true;
+        }
+    } else {
+        justClearedWrongBook = false;
+        state.wrongBook[qId] = {
+            count: 0,
+            manual: true,
+            lastWrong: '',
+            updatedAt: Date.now()
+        };
+        saveWrongBookToStorage();
+    }
+    if (state.page === 'quiz') renderQuestion();
+    else renderWrongBook();
+    updateNightWhisper();
 }
 
 function removeWrongQuestion(qId) {
@@ -2299,6 +2370,10 @@ function renderQuestionBodyHtml(q, record, mode, ctx) {
             html += `<span class="ans-badge">${ok ? escapeHtml(okBadgeText) : escapeHtml(errBadgeText)}</span>`;
         }
         html += `<span>正确答案：<strong>${escapeHtml(formatCorrectAnswer(q))}</strong></span>`;
+        if (ctx === 'quiz' && (isStudy || ok)) {
+            const inWb = Boolean(state.wrongBook && state.wrongBook[q.id]);
+            html += `<button type="button" class="ans-wb-btn${inWb ? ' saved' : ''}" onclick="toggleManualWrong('${q.id}')">${inWb ? '✓ 已在错题本' : '加入错题本'}</button>`;
+        }
         html += `</div>`;
     }
 
@@ -3393,7 +3468,7 @@ function renderWrongBook() {
         if (state.wbIndex < 0) state.wbIndex = 0;
         renderWrongBookPracticeCard();
     } else {
-        toggleBtn.textContent = `重刷(${filtered.length})`;
+        toggleBtn.textContent = `重刷 ${filtered.length} 题 →`;
         autoRemoveWrap.style.display = 'none';
         practiceArea.style.display = 'none';
         listArea.style.display = 'flex';
@@ -3404,10 +3479,12 @@ function renderWrongBook() {
 function renderWrongBookList(list) {
     const listArea = document.getElementById('wbListArea');
     const typeMap = { single: '单选', multi: '多选', judge: '判断', fill: '填空' };
-    listArea.innerHTML = list.map((q) => {
+    listArea.innerHTML = list.map((q, idx) => {
         const info = state.wrongBook[q.id] || { count: 1, lastWrong: '' };
         const ansText = formatCorrectAnswer(q);
         const lastWrong = info.lastWrong || '';
+        const numStr = String(idx + 1).padStart(2, '0');
+        const tagText = (info.manual && !info.count) ? '手动标记' : `错 ${info.count || 1} 次`;
 
         let optsHtml = '';
         if (q.type === 'judge') {
@@ -3424,20 +3501,25 @@ function renderWrongBookList(list) {
                 const cls = 'wb-opt' + (isRight ? ' correct' : (isWrongChoice ? ' last-wrong' : ''));
                 return `<div class="${cls}"><span class="wb-k">${escapeHtml(o.label)}.</span><span>${escapeHtml(o.text)}</span></div>`;
             }).join('');
+        } else {
+            optsHtml = `<div class="wb-opt correct"><span>正确答案：${escapeHtml(ansText)}</span></div>`;
+            if (lastWrong && lastWrong !== '未作答') {
+                optsHtml += `<div class="wb-opt last-wrong"><span>上次作答：${escapeHtml(lastWrong)}</span></div>`;
+            }
         }
 
         return `
             <div class="wb-item">
                 <div class="wb-item-top">
-                    <span>${typeMap[q.type] || ''} · ${escapeHtml(shortChapterName(q.chapter))}</span>
-                    <span class="wrong-count-tag">错 ${info.count} 次</span>
+                    <span><span class="wb-idx">${numStr}</span> · ${typeMap[q.type] || ''} · ${escapeHtml(shortChapterName(q.chapter))}</span>
+                    <div class="wb-item-top-r">
+                        <span class="wrong-count-tag">${tagText}</span>
+                        <span>·</span>
+                        <button type="button" class="wb-link-btn danger" style="font-size:12px;" onclick="removeWrongFromList('${q.id}')">移出</button>
+                    </div>
                 </div>
                 <div class="wb-stem">${escapeHtml(q.question)}</div>
-                ${optsHtml ? `<div class="wb-opts">${optsHtml}</div>` : ''}
-                <div class="wb-card-foot">
-                    <span>正确答案：<span class="ans-ok">${escapeHtml(ansText)}</span>${lastWrong ? ` &nbsp;·&nbsp; 上次错选：<span class="ans-err">${escapeHtml(lastWrong)}</span>` : ''}</span>
-                    <button type="button" class="btn-outline" style="padding:3px 9px;font-size:12px;" onclick="removeWrongFromList('${q.id}')">移出错题本</button>
-                </div>
+                <div class="wb-opts">${optsHtml}</div>
             </div>
         `;
     }).join('');
@@ -3794,8 +3876,12 @@ function applyBackupData(data) {
                 current[qid] = item;
                 restoredCount++;
             } else {
+                const cCur = current[qid].count !== undefined ? Number(current[qid].count) : 1;
+                const cInc = item.count !== undefined ? Number(item.count) : 1;
+                const mergedCount = Math.max(cCur, cInc);
                 current[qid] = {
-                    count: Math.max(Number(current[qid].count || 1), Number(item.count || 1)),
+                    count: mergedCount,
+                    manual: mergedCount === 0 && Boolean(current[qid].manual || item.manual),
                     lastWrong: item.lastWrong || current[qid].lastWrong || '',
                     updatedAt: Math.max(Number(current[qid].updatedAt || 0), Number(item.updatedAt || 0))
                 };
