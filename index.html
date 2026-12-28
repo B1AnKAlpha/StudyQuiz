@@ -586,8 +586,15 @@ button, input, textarea {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px 12px;
     flex-wrap: wrap;
+}
+.wb-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    min-width: 0;
 }
 .wb-ch-trigger {
     background: transparent;
@@ -1434,19 +1441,21 @@ footer .container {
         <section id="wrongBookPage" style="display:none; flex-direction:column;">
             <div class="wb-toolbar" id="wbToolbar">
                 <div class="wb-toolbar-row">
-                    <button type="button" id="wbChapterTrigger" class="picker-trigger wb-ch-trigger" aria-label="筛选错题章节" onclick="openPicker('wbChapter')">
-                        <span class="picker-trigger-text" id="wbChapterTriggerText">全部错题</span>
-                        <span class="picker-caret" aria-hidden="true"></span>
-                    </button>
+                    <div class="wb-toolbar-left">
+                        <button type="button" id="wbChapterTrigger" class="picker-trigger wb-ch-trigger" aria-label="筛选错题章节" onclick="openPicker('wbChapter')">
+                            <span class="picker-trigger-text" id="wbChapterTriggerText">全部错题</span>
+                            <span class="picker-caret" aria-hidden="true"></span>
+                        </button>
+                        <label class="checkbox-label" id="wbAutoRemoveWrap" style="display:none;">
+                            <input type="checkbox" id="wbAutoRemoveCheck" />
+                            答对自动移出错题本
+                        </label>
+                    </div>
                     <div class="wb-actions">
                         <button type="button" class="wb-link-btn pri" id="wbPracticeToggleBtn" onclick="toggleWrongBookPractice()">重刷 →</button>
                         <button type="button" class="wb-link-btn danger" id="wbClearAllBtn" onclick="clearAllWrongBook()">清空</button>
                     </div>
                 </div>
-                <label class="checkbox-label" id="wbAutoRemoveWrap" style="display:none;">
-                    <input type="checkbox" id="wbAutoRemoveCheck" />
-                    答对自动移出错题本
-                </label>
             </div>
 
             <!-- 错题重刷视图 -->
@@ -1763,9 +1772,10 @@ function updateWbChapterTriggerLabel() {
     }
     const full = `${state.wbChapter} (${cnt})`;
     const shortTxt = `${shortChapterName(state.wbChapter)} (${cnt})`;
-    const row = btn.parentElement;
+    const row = btn.closest('.wb-toolbar-row') || btn.parentElement;
     const rowW = row ? (row.clientWidth || 320) : 320;
-    const avail = Math.max(96, rowW - 150);
+    const extraW = state.wbPracticing ? 150 : 0;
+    const avail = Math.max(96, rowW - 150 - extraW);
     const cs = window.getComputedStyle ? window.getComputedStyle(btn) : null;
     const font = cs ? `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}` : '500 12.5px sans-serif';
     txt.textContent = measureTextPx(full, font) <= avail ? full : shortTxt;
