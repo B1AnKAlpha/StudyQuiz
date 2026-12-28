@@ -602,16 +602,24 @@ button, input, textarea {
 .wb-list {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 0;
 }
 .wb-item {
-    border: 1px solid var(--border-strong);
-    border-radius: 3px;
-    padding: 14px 16px;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    padding: 18px 0;
     background: transparent;
     display: flex;
     flex-direction: column;
     gap: 10px;
+}
+.wb-item:first-child {
+    padding-top: 6px;
+}
+.wb-item:last-child {
+    border-bottom: none;
+    padding-bottom: 4px;
 }
 .wb-item-top {
     display: flex;
@@ -622,13 +630,13 @@ button, input, textarea {
     color: var(--muted);
 }
 .wrong-count-tag {
-    padding: 1px 8px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 600;
-    background: var(--err-bg);
-    border: 1px solid var(--err-bd);
-    color: var(--err-ink);
+    padding: 0;
+    border-radius: 0;
+    font-size: 12px;
+    font-weight: 400;
+    background: none;
+    border: none;
+    color: var(--muted);
     white-space: nowrap;
 }
 .wb-stem {
