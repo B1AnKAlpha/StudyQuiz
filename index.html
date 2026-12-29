@@ -3903,7 +3903,7 @@ function flushAutoBackupOnLeave() {
         clearTimeout(autoSyncTimer);
         autoSyncTimer = null;
     }
-    try { syncV2Start(); syncV2QueueChanges(); syncV2Push(); } catch (e) {}
+    try { syncV2Start(); syncV2QueueChanges(); syncV2Push(true); } catch (e) {}
 }
 
 function renderSyncCodeBox() {
@@ -4614,20 +4614,34 @@ async function syncV2CreateIfNeeded() {
 }
 
 async function syncV2Rebind(code) {
+    // 先验证远端同步码，成功后再覆盖本地绑定，避免输错码毁掉原绑定。
+    let remote;
+    try {
+        const res = await fetch('/quiz/api/sync/bootstrap?code=' + encodeURIComponent(code), { cache: 'no-store' });
+        if (!res.ok) return false;
+        remote = await res.json();
+    } catch (e) {
+        return false;
+    }
     const meta = syncV2ReadMeta();
-    meta.code = code;
-    meta.cursor = 0;
-    meta.shadow = null;
-    meta.pending = [];
-    meta.retryCount = 0;
-    syncV2SaveOps(meta, []);
-    try { localStorage.setItem(SYNC_CODE_KEY, code); } catch (e) {}
-    renderSyncCodeBox();
+    const remoteSnapshot = syncV2PayloadClone(remote.data || { wrongBooks: {}, progress: {}, history: {} });
     if (syncV2PullTimer) clearInterval(syncV2PullTimer);
     syncV2PullTimer = null;
     syncV2Started = false;
+    try { localStorage.setItem(SYNC_CODE_KEY, code); } catch (e) {}
+    meta.code = code;
+    meta.cursor = Number(remote.revision || 0);
+    meta.shadow = remoteSnapshot;
+    meta.pending = [];
+    meta.retryCount = 0;
+    syncV2SaveOps(meta, []);
+    renderSyncCodeBox();
+    if (remote.data) applyBackupData(remote.data);
+    // 合并后再计算本地独有记录，它们会进入 pending 并上传。
+    syncV2QueueChanges();
     syncV2Start();
-    return await syncV2Bootstrap(code);
+    syncV2SchedulePush(300);
+    return true;
 }
 
 async function syncV2Bootstrap(code) {
@@ -4675,7 +4689,7 @@ async function syncV2Pull() {
     }
 }
 
-async function syncV2Push() {
+async function syncV2Push(useKeepalive = false) {
     if (syncV2Pushing || !navigator.onLine) return false;
     const code = syncV2CurrentCode();
     if (!code) return await syncV2CreateIfNeeded();
@@ -4686,7 +4700,7 @@ async function syncV2Push() {
     syncV2Pushing = true;
     try {
         const mutationId = `${before.deviceId}:${Date.now()}:${Math.random().toString(36).slice(2)}`;
-        const res = await fetch('/quiz/api/sync/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, device_id: before.deviceId, mutation_id: mutationId, base_revision: Number(before.cursor || 0), ops: batch }) });
+        const res = await fetch('/quiz/api/sync/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, device_id: before.deviceId, mutation_id: mutationId, base_revision: Number(before.cursor || 0), ops: batch }), keepalive: Boolean(useKeepalive) });
         if (!res.ok) return false;
         await res.json();
         const sent = new Set(batch.map(op => op.opId));
