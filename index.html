@@ -1566,12 +1566,12 @@ footer .container {
             <button type="button" class="modal-close" aria-label="关闭弹窗" onclick="closeSyncModal()">×</button>
         </div>
         <div id="syncPaneSave" class="sync-pane">
-            <p class="sync-desc">同步 5 门课的错题本、刷题位置与做题记录，换设备或清缓存不丢失。</p>
+            <p class="sync-desc">5 门课的错题本、刷题位置与做题记录会默认自动同步到云端，复制 6 位同步码即可在其他设备恢复。</p>
             <div id="syncCodeBox" class="sync-code-box">
                 <span class="sync-code-val" id="syncCodeText"></span>
                 <button type="button" class="sync-copy-chip" id="copySyncCodeBtn" onclick="copySyncText()">复制</button>
             </div>
-            <button type="button" class="sync-btn-pri" id="syncUploadBtn" onclick="uploadBackup()">保存到云端并生成同步码</button>
+            <button type="button" class="sync-btn-pri" id="syncUploadBtn" onclick="uploadBackup(false)">立即同步到云端</button>
         </div>
         <div id="syncPaneLoad" class="sync-pane" style="display:none;">
             <p class="sync-desc">输入之前保存的 6 位同步码，将云端错题与刷题进度同步到当前设备。</p>
@@ -2050,6 +2050,7 @@ function saveWrongBookToStorage() {
     } catch (e) {
         console.warn('保存错题本失败', e);
     }
+    scheduleAutoBackup();
 }
 
 function loadHistoryFromStorage() {
@@ -2073,6 +2074,7 @@ function saveHistoryToStorage() {
         safeAll[state.subject] = state.history;
         localStorage.setItem(ANSWER_HISTORY_KEY, JSON.stringify(safeAll));
     } catch (e) {}
+    scheduleAutoBackup();
 }
 
 function getQuizQuestionStatus(qId) {
@@ -2095,7 +2097,7 @@ function loadSubjectProgress(code) {
     }
 }
 
-function saveSubjectProgress(code, chapter, index) {
+function saveSubjectProgress(code, chapter, index, silentNoSync) {
     const subCode = code || state.subject;
     const ch = typeof chapter === 'string' ? chapter : state.chapter;
     const idx = typeof index === 'number' ? index : state.index;
@@ -2107,6 +2109,7 @@ function saveSubjectProgress(code, chapter, index) {
         safeAll[subCode] = { chapter: ch, index: idx };
         localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(safeAll));
     } catch (e) {}
+    if (!silentNoSync) scheduleAutoBackup();
 }
 
 function resolveMigratedProgress(code, questions, chapters) {
@@ -2121,7 +2124,7 @@ function resolveMigratedProgress(code, questions, chapters) {
         const targetCh = (targetQ && chapters.includes(targetQ.chapter)) ? targetQ.chapter : firstCh;
         const chList = questions.filter(q => q.chapter === targetCh);
         const localIdx = Math.max(0, chList.findIndex(q => q.id === targetQ.id));
-        saveSubjectProgress(code, targetCh, localIdx);
+        saveSubjectProgress(code, targetCh, localIdx, true);
         return { chapter: targetCh, index: localIdx };
     }
 
@@ -3788,6 +3791,98 @@ function setSyncTab(tab) {
     }
 }
 
+let autoSyncDirty = false;
+let autoSyncTimer = null;
+let autoSyncFirstDirtyAt = 0;
+let autoSyncInFlight = false;
+let lastSyncedPayloadStr = '';
+let lastSyncedAt = 0;
+
+function hasMeaningfulBackupData(payload) {
+    const p = payload || collectAllBackupData();
+    const totalWrong = Object.values(p.wrongBooks || {}).reduce((acc, wb) => acc + Object.keys(wb).length, 0);
+    const totalHist = Object.values(p.history || {}).reduce((acc, h) => acc + (h && typeof h === 'object' ? Object.keys(h).length : 0), 0);
+    return totalWrong > 0 || totalHist > 0;
+}
+
+function formatSyncClock(ts) {
+    const d = new Date(ts);
+    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+function scheduleAutoBackup() {
+    if (window.location.protocol === 'file:') return;
+    autoSyncDirty = true;
+    const now = Date.now();
+    if (!autoSyncFirstDirtyAt) autoSyncFirstDirtyAt = now;
+    if (autoSyncTimer) {
+        clearTimeout(autoSyncTimer);
+        autoSyncTimer = null;
+    }
+    const elapsed = now - autoSyncFirstDirtyAt;
+    const delay = elapsed >= 20000 ? 300 : 5000;
+    autoSyncTimer = setTimeout(() => {
+        autoSyncTimer = null;
+        runAutoBackup(false);
+    }, delay);
+}
+
+async function runAutoBackup(useKeepalive) {
+    if (window.location.protocol === 'file:') return;
+    if (autoSyncInFlight && !useKeepalive) return;
+    const payload = collectAllBackupData();
+    if (!hasMeaningfulBackupData(payload)) {
+        autoSyncDirty = false;
+        autoSyncFirstDirtyAt = 0;
+        return;
+    }
+    const payloadStr = JSON.stringify(payload);
+    if (payloadStr === lastSyncedPayloadStr && getSavedSyncCode()) {
+        autoSyncDirty = false;
+        autoSyncFirstDirtyAt = 0;
+        return;
+    }
+    autoSyncInFlight = true;
+    try {
+        const res = await fetch('/quiz/api/backup', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                vid: getVisitorId(),
+                code: getSavedSyncCode(),
+                data: payload
+            }),
+            keepalive: Boolean(useKeepalive)
+        });
+        if (!res.ok) return;
+        const json = await res.json();
+        if (json && json.code) {
+            setSavedSyncCode(json.code);
+            lastSyncedPayloadStr = payloadStr;
+            lastSyncedAt = Date.now();
+            autoSyncDirty = false;
+            autoSyncFirstDirtyAt = 0;
+            const modal = document.getElementById('syncModal');
+            const saveTab = document.getElementById('syncTabSave');
+            if (modal && modal.classList.contains('open') && saveTab && saveTab.classList.contains('active')) {
+                setSyncStatus(`已自动同步到云端 · ${formatSyncClock(lastSyncedAt)}`, 'ok');
+            }
+        }
+    } catch (e) {
+    } finally {
+        autoSyncInFlight = false;
+    }
+}
+
+function flushAutoBackupOnLeave() {
+    if (!autoSyncDirty) return;
+    if (autoSyncTimer) {
+        clearTimeout(autoSyncTimer);
+        autoSyncTimer = null;
+    }
+    runAutoBackup(true);
+}
+
 function renderSyncCodeBox() {
     const code = getSavedSyncCode();
     const box = document.getElementById('syncCodeBox');
@@ -3802,7 +3897,7 @@ function renderSyncCodeBox() {
         }
     }
     if (btn && !btn.disabled) {
-        btn.textContent = code ? '更新云端备份' : '保存到云端并生成同步码';
+        btn.textContent = code ? '立即同步' : '立即同步并生成同步码';
     }
 }
 
@@ -3811,6 +3906,17 @@ function openSyncModal() {
     setSyncTab('save');
     renderSyncCodeBox();
     if (modal) modal.classList.add('open');
+
+    const payload = collectAllBackupData();
+    const hasData = hasMeaningfulBackupData(payload);
+    const code = getSavedSyncCode();
+    if (hasData && (!code || autoSyncDirty)) {
+        uploadBackup(true);
+    } else if (code) {
+        setSyncStatus(lastSyncedAt ? `已自动同步 · ${formatSyncClock(lastSyncedAt)}` : '已开启自动同步，刷题后会自动更新', 'ok');
+    } else {
+        setSyncStatus('开始刷题后会自动保存到云端并生成同步码');
+    }
 }
 
 function closeSyncModal() {
@@ -3935,17 +4041,21 @@ function applyBackupData(data) {
     return restoredCount;
 }
 
-async function uploadBackup() {
+async function uploadBackup(isAuto) {
     const btn = document.getElementById('syncUploadBtn');
     const payload = collectAllBackupData();
     const totalWrong = Object.values(payload.wrongBooks).reduce((acc, wb) => acc + Object.keys(wb).length, 0);
     const totalHist = Object.values(payload.history || {}).reduce((acc, h) => acc + (h && typeof h === 'object' ? Object.keys(h).length : 0), 0);
     if (totalWrong === 0 && totalHist === 0 && Object.keys(payload.progress).length === 0) {
-        setSyncStatus('当前还没有错题或刷题进度可备份哦', 'err');
+        if (!isAuto) setSyncStatus('当前还没有错题或刷题进度可备份哦', 'err');
         return;
     }
+    if (autoSyncTimer) {
+        clearTimeout(autoSyncTimer);
+        autoSyncTimer = null;
+    }
     if (btn) btn.disabled = true;
-    setSyncStatus('正在备份到云端...');
+    setSyncStatus(isAuto ? '正在自动同步到云端...' : '正在同步到云端...');
     try {
         const res = await fetch('/quiz/api/backup', {
             method: 'POST',
@@ -3959,9 +4069,13 @@ async function uploadBackup() {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const json = await res.json();
         setSavedSyncCode(json.code);
-        setSyncStatus('已同步到云端', 'ok');
+        lastSyncedPayloadStr = JSON.stringify(payload);
+        lastSyncedAt = Date.now();
+        autoSyncDirty = false;
+        autoSyncFirstDirtyAt = 0;
+        setSyncStatus(`${isAuto ? '已自动同步到云端' : '已同步到云端'} · ${formatSyncClock(lastSyncedAt)}`, 'ok');
     } catch (e) {
-        setSyncStatus('备份失败，请检查网络后重试', 'err');
+        setSyncStatus('同步失败，请检查网络后重试', 'err');
     } finally {
         if (btn) btn.disabled = false;
         renderSyncCodeBox();
@@ -3985,6 +4099,10 @@ async function restoreByCode(rawCode, fromUrl) {
         const json = await res.json();
         applyBackupData(json.data);
         setSavedSyncCode(json.code);
+        lastSyncedPayloadStr = JSON.stringify(collectAllBackupData());
+        lastSyncedAt = Date.now();
+        autoSyncDirty = false;
+        autoSyncFirstDirtyAt = 0;
         setSyncStatus('');
         if (fromUrl) {
             try {
@@ -4228,6 +4346,11 @@ document.addEventListener('keydown', (e) => {
         }
     }
 });
+
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushAutoBackupOnLeave();
+});
+window.addEventListener('pagehide', flushAutoBackupOnLeave);
 
 document.addEventListener('DOMContentLoaded', async () => {
     attachSwipeNav('quizPage', () => prev(true), () => next(true));
