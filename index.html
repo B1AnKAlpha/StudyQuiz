@@ -3877,10 +3877,8 @@ function queueAutoBackup(delay) {
     if (autoSyncTimer) clearTimeout(autoSyncTimer);
     autoSyncTimer = setTimeout(() => {
         autoSyncTimer = null;
-        (async () => {
-            try { await runAutoBackup(false); } catch (e) {}
-            try { syncV2Start(); syncV2QueueChanges(); syncV2SchedulePush(300); } catch (e) {}
-        })();
+        // v2 接管自动同步，避免旧整包接口与增量接口双写。
+        try { syncV2Start(); syncV2QueueChanges(); syncV2SchedulePush(300); } catch (e) {}
     }, Math.max(0, Number(delay) || 0));
 }
 
@@ -3896,93 +3894,16 @@ function scheduleAutoBackup() {
 }
 
 async function runAutoBackup(useKeepalive) {
-    if (window.location.protocol === 'file:') return;
-    if (autoSyncInFlight) {
-        if (!useKeepalive && autoSyncDirty) queueAutoBackup(300);
-        return;
-    }
-    if (!autoSyncDirty) return;
-
-    const requestSeq = autoSyncChangeSeq;
-    const payload = collectAllBackupData();
-    if (!hasMeaningfulBackupData(payload)) {
-        if (autoSyncChangeSeq === requestSeq) {
-            autoSyncDirty = false;
-            autoSyncFirstDirtyAt = 0;
-            autoSyncRetryCount = 0;
-        }
-        return;
-    }
-    const payloadStr = JSON.stringify(payload);
-    if (getUtf8ByteLength(payloadStr) > MAX_BACKUP_PAYLOAD_BYTES) {
-        autoSyncRetryCount = AUTO_SYNC_MAX_RETRIES;
-        showBackupTooLargeStatus();
-        return;
-    }
-    if (payloadStr === lastSyncedPayloadStr && getSavedSyncCode()) {
-        if (autoSyncChangeSeq === requestSeq) {
-            autoSyncDirty = false;
-            autoSyncFirstDirtyAt = 0;
-            autoSyncRetryCount = 0;
-        } else {
-            queueAutoBackup(300);
-        }
-        return;
-    }
-
-    autoSyncInFlight = true;
-    try {
-        const res = await fetch('/quiz/api/backup', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                vid: getVisitorId(),
-                code: getSavedSyncCode(),
-                data: payload
-            }),
-            keepalive: Boolean(useKeepalive)
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const json = await res.json();
-        if (!json || !json.code) throw new Error('同步响应缺少同步码');
-
-        setSavedSyncCode(json.code);
-        lastSyncedPayloadStr = payloadStr;
-        lastSyncedAt = Date.now();
-        autoSyncRetryCount = 0;
-        const changedDuringRequest = autoSyncChangeSeq !== requestSeq;
-        if (changedDuringRequest) {
-            autoSyncDirty = true;
-            if (!autoSyncFirstDirtyAt) autoSyncFirstDirtyAt = Date.now();
-            queueAutoBackup(300);
-        } else {
-            autoSyncDirty = false;
-            autoSyncFirstDirtyAt = 0;
-        }
-        const modal = document.getElementById('syncModal');
-        const saveTab = document.getElementById('syncTabSave');
-        if (modal && modal.classList.contains('open') && saveTab && saveTab.classList.contains('active')) {
-            setSyncStatus(`已自动同步到云端 · ${formatSyncClock(lastSyncedAt)}`, 'ok');
-        }
-    } catch (e) {
-        autoSyncDirty = true;
-        if (!autoSyncFirstDirtyAt) autoSyncFirstDirtyAt = Date.now();
-        if (autoSyncRetryCount < AUTO_SYNC_MAX_RETRIES) {
-            autoSyncRetryCount += 1;
-            queueAutoBackup(Math.min(30000, 3000 * Math.pow(2, autoSyncRetryCount - 1)));
-        }
-    } finally {
-        autoSyncInFlight = false;
-    }
+    // 旧函数名保留给历史调用点，实际同步统一交给 v2 引擎。
+    try { syncV2Start(); syncV2QueueChanges(); await syncV2Push(); } catch (e) {}
 }
 
 function flushAutoBackupOnLeave() {
-    if (!autoSyncDirty) return;
     if (autoSyncTimer) {
         clearTimeout(autoSyncTimer);
         autoSyncTimer = null;
     }
-    runAutoBackup(true);
+    try { syncV2Start(); syncV2QueueChanges(); syncV2Push(); } catch (e) {}
 }
 
 function renderSyncCodeBox() {
@@ -4166,68 +4087,20 @@ function applyBackupData(data) {
 }
 
 async function uploadBackup(isAuto) {
-    if (isAuto) {
-        if (!autoSyncDirty) {
-            autoSyncDirty = true;
-            autoSyncChangeSeq += 1;
-            if (!autoSyncFirstDirtyAt) autoSyncFirstDirtyAt = Date.now();
-        }
-        if (autoSyncTimer) {
-            clearTimeout(autoSyncTimer);
-            autoSyncTimer = null;
-        }
-        await runAutoBackup(false);
-        return;
-    }
-    const btn = document.getElementById('syncUploadBtn');
-    const requestSeq = autoSyncChangeSeq;
-    const payload = collectAllBackupData();
-    const payloadStr = JSON.stringify(payload);
-    if (getUtf8ByteLength(payloadStr) > MAX_BACKUP_PAYLOAD_BYTES) {
-        setSyncStatus('云备份数据已超过 512 KiB，请清理部分历史记录后重试', 'err');
-        return;
-    }
-    const totalWrong = Object.values(payload.wrongBooks).reduce((acc, wb) => acc + Object.keys(wb).length, 0);
-    const totalHist = Object.values(payload.history || {}).reduce((acc, h) => acc + (h && typeof h === 'object' ? Object.keys(h).length : 0), 0);
-    if (totalWrong === 0 && totalHist === 0 && Object.keys(payload.progress).length === 0) {
-        if (!isAuto) setSyncStatus('当前还没有错题或刷题进度可备份哦', 'err');
-        return;
-    }
     if (autoSyncTimer) {
         clearTimeout(autoSyncTimer);
         autoSyncTimer = null;
     }
-    if (btn) btn.disabled = true;
-    setSyncStatus(isAuto ? '正在自动同步到云端...' : '正在同步到云端...');
     try {
-        const res = await fetch('/quiz/api/backup', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                vid: getVisitorId(),
-                code: getSavedSyncCode(),
-                data: payload
-            })
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const json = await res.json();
-        setSavedSyncCode(json.code);
-        lastSyncedPayloadStr = payloadStr;
-        lastSyncedAt = Date.now();
-        if (autoSyncChangeSeq === requestSeq && JSON.stringify(collectAllBackupData()) === payloadStr) {
-            autoSyncDirty = false;
-            autoSyncFirstDirtyAt = 0;
-        } else {
-            autoSyncDirty = true;
-            if (!autoSyncFirstDirtyAt) autoSyncFirstDirtyAt = Date.now();
-            queueAutoBackup(300);
+        syncV2Start();
+        syncV2QueueChanges();
+        await syncV2Push();
+        if (!isAuto) {
+            setSyncStatus('已同步到云端', 'ok');
+            renderSyncCodeBox();
         }
-        setSyncStatus(`${isAuto ? '已自动同步到云端' : '已同步到云端'} · ${formatSyncClock(lastSyncedAt)}`, 'ok');
     } catch (e) {
-        setSyncStatus('同步失败，请检查网络后重试', 'err');
-    } finally {
-        if (btn) btn.disabled = false;
-        renderSyncCodeBox();
+        if (!isAuto) setSyncStatus('同步失败，请稍后重试', 'err');
     }
 }
 
@@ -4239,7 +4112,7 @@ async function restoreByCode(rawCode, fromUrl) {
     }
     setSyncStatus('正在从云端拉取...');
     try {
-        const res = await fetch('/quiz/api/backup?code=' + encodeURIComponent(clean));
+        const res = await fetch('/quiz/api/sync/bootstrap?code=' + encodeURIComponent(clean));
         if (res.status === 404) {
             setSyncStatus('未找到该同步码对应的备份，请检查是否输入有误', 'err');
             return;
@@ -4524,6 +4397,7 @@ let syncV2Pushing = false;
 let syncV2PullTimer = null;
 let syncV2PushTimer = null;
 let syncV2Channel = null;
+let syncV2EventsBound = false;
 
 function syncV2ReadMeta() {
     let meta = {};
@@ -4654,6 +4528,8 @@ function syncV2QueueChanges() {
             pending.push(op);
         }
     });
+    // shadow 立即推进到当前本地快照，避免下一次定时器把同一增量再次累计。
+    meta.shadow = current;
     syncV2SaveOps(meta, pending);
 }
 
@@ -4754,19 +4630,22 @@ async function syncV2Bootstrap(code) {
         const remote = await res.json();
         const meta = syncV2ReadMeta();
         meta.code = code;
-        meta.shadow = remote.data || { wrongBooks: {}, progress: {}, history: {} };
+        // 首次绑定先合并云端快照，再建立 shadow，避免空设备把云端记录误判成删除。
+        if (remote.data) applyBackupData(remote.data);
+        meta.shadow = collectAllBackupData();
         meta.cursor = Number(remote.revision || 0);
-        syncV2WriteMeta(meta);
-        // 先把本地相对云端的差异排队，再应用云端快照，避免首屏恢复覆盖本地新数据。
+        meta.pending = [];
+        syncV2SaveOps(meta, []);
         syncV2QueueChanges();
-        syncV2MergeRemote({ state: 'snapshot', data: remote.data, revision: remote.revision });
         syncV2SchedulePush(300);
     } catch (e) {}
 }
 
 async function syncV2Pull() {
     const code = syncV2CurrentCode();
-    if (!code || syncV2Pulling || !navigator.onLine) return;
+    if (!code || syncV2Pulling || !navigator.onLine || document.hidden) return;
+    // 拉取前先捕获本地变化，避免它们被远端 delta 当成“已删除”。
+    syncV2QueueChanges();
     syncV2Pulling = true;
     try {
         const meta = syncV2ReadMeta();
@@ -4777,6 +4656,7 @@ async function syncV2Pull() {
         if (remote.state !== 'unchanged') syncV2MergeRemote(remote);
         else { meta.cursor = Math.max(Number(meta.cursor || 0), Number(remote.revision || 0)); syncV2WriteMeta(meta); }
         syncV2QueueChanges();
+        if (remote.has_more) await syncV2Pull();
     } catch (e) {
         const meta = syncV2ReadMeta();
         meta.retryCount = Math.min(Number(meta.retryCount || 0) + 1, 6);
@@ -4831,24 +4711,29 @@ function syncV2Start() {
     syncV2WriteMeta(meta);
     if (!Number(meta.cursor)) syncV2Bootstrap(code);
     else syncV2Pull();
-    syncV2PullTimer = setInterval(() => { syncV2Pull(); syncV2Push(); }, SYNC_V2_POLL_MS);
-    window.addEventListener('focus', syncV2Pull);
-    window.addEventListener('online', () => { syncV2Pull(); syncV2Push(); });
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncV2Pull(); });
-    window.addEventListener('storage', event => {
-        if (event.key === SYNC_V2_META_KEY && event.newValue) {
-            loadWrongBookFromStorage();
-            loadHistoryFromStorage();
-            if (state.page === 'wrongbook') renderWrongBook();
+    syncV2PullTimer = setInterval(() => {
+        if (!document.hidden) { syncV2Pull(); syncV2Push(); }
+    }, SYNC_V2_POLL_MS);
+    if (!syncV2EventsBound) {
+        syncV2EventsBound = true;
+        window.addEventListener('focus', syncV2Pull);
+        window.addEventListener('online', () => { syncV2Pull(); syncV2Push(); });
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncV2Pull(); });
+        window.addEventListener('storage', event => {
+            if (event.key === SYNC_V2_META_KEY && event.newValue) {
+                loadWrongBookFromStorage();
+                loadHistoryFromStorage();
+                if (state.page === 'wrongbook') renderWrongBook();
+            }
+        });
+        if (typeof BroadcastChannel === 'function') {
+            try {
+                syncV2Channel = new BroadcastChannel('study_quiz_sync_v2');
+                syncV2Channel.onmessage = event => {
+                    if (event.data && event.data.type === 'changed' && !document.hidden) syncV2Pull();
+                };
+            } catch (e) {}
         }
-    });
-    if (typeof BroadcastChannel === 'function') {
-        try {
-            syncV2Channel = new BroadcastChannel('study_quiz_sync_v2');
-            syncV2Channel.onmessage = event => {
-                if (event.data && event.data.type === 'changed') syncV2Pull();
-            };
-        } catch (e) {}
     }
 }
 
