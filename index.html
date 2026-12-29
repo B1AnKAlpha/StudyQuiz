@@ -4091,16 +4091,24 @@ async function uploadBackup(isAuto) {
         clearTimeout(autoSyncTimer);
         autoSyncTimer = null;
     }
+    const btn = document.getElementById('syncUploadBtn');
+    if (btn && btn.disabled) return;
+    if (btn) btn.disabled = true;
     try {
+        const payload = collectAllBackupData();
+        if (!hasMeaningfulBackupData(payload)) {
+            if (!isAuto) setSyncStatus('当前还没有错题或刷题进度可备份哦', 'err');
+            return;
+        }
         syncV2Start();
         syncV2QueueChanges();
-        await syncV2Push();
-        if (!isAuto) {
-            setSyncStatus('已同步到云端', 'ok');
-            renderSyncCodeBox();
-        }
+        const ok = await syncV2Push();
+        if (!isAuto) setSyncStatus(ok ? '已同步到云端' : '同步失败，请稍后重试', ok ? 'ok' : 'err');
+        renderSyncCodeBox();
     } catch (e) {
         if (!isAuto) setSyncStatus('同步失败，请稍后重试', 'err');
+    } finally {
+        if (btn) btn.disabled = false;
     }
 }
 
@@ -4112,16 +4120,11 @@ async function restoreByCode(rawCode, fromUrl) {
     }
     setSyncStatus('正在从云端拉取...');
     try {
-        const res = await fetch('/quiz/api/sync/bootstrap?code=' + encodeURIComponent(clean));
-        if (res.status === 404) {
+        const ok = await syncV2Rebind(clean);
+        if (!ok) {
             setSyncStatus('未找到该同步码对应的备份，请检查是否输入有误', 'err');
             return;
         }
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const json = await res.json();
-        applyBackupData(json.data);
-        setSavedSyncCode(json.code);
-        try { syncV2Rebind(json.code); } catch (e) {}
         lastSyncedPayloadStr = JSON.stringify(collectAllBackupData());
         lastSyncedAt = Date.now();
         autoSyncDirty = false;
@@ -4590,14 +4593,15 @@ function syncV2WritePayload(payload) {
 }
 
 async function syncV2CreateIfNeeded() {
-    if (syncV2CurrentCode() || !navigator.onLine) return;
+    if (syncV2CurrentCode()) return true;
+    if (!navigator.onLine) return false;
     const snapshot = collectAllBackupData();
-    const meaningful = Object.keys(snapshot.progress || {}).length || Object.keys(snapshot.history || {}).length || Object.values(snapshot.wrongBooks || {}).some(items => Object.keys(items || {}).length);
-    if (!meaningful) return;
+    const meaningful = hasMeaningfulBackupData(snapshot);
+    if (!meaningful) return false;
     try {
         const meta = syncV2ReadMeta();
         const res = await fetch('/quiz/api/sync/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ device_id: meta.deviceId, snapshot }) });
-        if (!res.ok) return;
+        if (!res.ok) return false;
         const result = await res.json();
         setSavedSyncCode(result.code);
         meta.code = result.code;
@@ -4605,7 +4609,8 @@ async function syncV2CreateIfNeeded() {
         meta.shadow = snapshot;
         meta.pending = [];
         syncV2SaveOps(meta, []);
-    } catch (e) {}
+        return true;
+    } catch (e) { return false; }
 }
 
 async function syncV2Rebind(code) {
@@ -4616,37 +4621,40 @@ async function syncV2Rebind(code) {
     meta.pending = [];
     meta.retryCount = 0;
     syncV2SaveOps(meta, []);
+    try { localStorage.setItem(SYNC_CODE_KEY, code); } catch (e) {}
+    renderSyncCodeBox();
     if (syncV2PullTimer) clearInterval(syncV2PullTimer);
     syncV2PullTimer = null;
     syncV2Started = false;
     syncV2Start();
-    await syncV2Bootstrap(code);
+    return await syncV2Bootstrap(code);
 }
 
 async function syncV2Bootstrap(code) {
     try {
         const res = await fetch('/quiz/api/sync/bootstrap?code=' + encodeURIComponent(code), { cache: 'no-store' });
-        if (!res.ok) return;
+        if (!res.ok) return false;
         const remote = await res.json();
         const meta = syncV2ReadMeta();
         meta.code = code;
-        // 首次绑定先合并云端快照，再建立 shadow，避免空设备把云端记录误判成删除。
+        const remoteSnapshot = syncV2PayloadClone(remote.data || { wrongBooks: {}, progress: {}, history: {} });
         if (remote.data) applyBackupData(remote.data);
-        meta.shadow = collectAllBackupData();
+        meta.shadow = remoteSnapshot;
         meta.cursor = Number(remote.revision || 0);
         meta.pending = [];
         syncV2SaveOps(meta, []);
         syncV2QueueChanges();
         syncV2SchedulePush(300);
-    } catch (e) {}
+        return true;
+    } catch (e) { return false; }
 }
 
 async function syncV2Pull() {
     const code = syncV2CurrentCode();
     if (!code || syncV2Pulling || !navigator.onLine || document.hidden) return;
-    // 拉取前先捕获本地变化，避免它们被远端 delta 当成“已删除”。
     syncV2QueueChanges();
     syncV2Pulling = true;
+    let pullAgain = false;
     try {
         const meta = syncV2ReadMeta();
         const url = '/quiz/api/sync/pull?code=' + encodeURIComponent(code) + '&since=' + encodeURIComponent(Number(meta.cursor || 0)) + '&device_id=' + encodeURIComponent(meta.deviceId || getVisitorId());
@@ -4656,38 +4664,44 @@ async function syncV2Pull() {
         if (remote.state !== 'unchanged') syncV2MergeRemote(remote);
         else { meta.cursor = Math.max(Number(meta.cursor || 0), Number(remote.revision || 0)); syncV2WriteMeta(meta); }
         syncV2QueueChanges();
-        if (remote.has_more) await syncV2Pull();
+        pullAgain = Boolean(remote.has_more);
     } catch (e) {
         const meta = syncV2ReadMeta();
         meta.retryCount = Math.min(Number(meta.retryCount || 0) + 1, 6);
         syncV2WriteMeta(meta);
-    } finally { syncV2Pulling = false; }
+    } finally {
+        syncV2Pulling = false;
+        if (pullAgain && !document.hidden) setTimeout(() => syncV2Pull(), 0);
+    }
 }
 
 async function syncV2Push() {
-    if (syncV2Pushing || !navigator.onLine) return;
+    if (syncV2Pushing || !navigator.onLine) return false;
     const code = syncV2CurrentCode();
-    if (!code) { await syncV2CreateIfNeeded(); return; }
+    if (!code) return await syncV2CreateIfNeeded();
     syncV2QueueChanges();
-    const meta = syncV2ReadMeta();
-    const batch = (meta.pending || []).slice(0, SYNC_V2_MAX_OPS);
-    if (!batch.length) return;
+    const before = syncV2ReadMeta();
+    const batch = (before.pending || []).slice(0, SYNC_V2_MAX_OPS);
+    if (!batch.length) return true;
     syncV2Pushing = true;
     try {
-        const mutationId = `${meta.deviceId}:${Date.now()}:${Math.random().toString(36).slice(2)}`;
-        const res = await fetch('/quiz/api/sync/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, device_id: meta.deviceId, mutation_id: mutationId, base_revision: Number(meta.cursor || 0), ops: batch }) });
-        if (!res.ok) return;
-        const result = await res.json();
+        const mutationId = `${before.deviceId}:${Date.now()}:${Math.random().toString(36).slice(2)}`;
+        const res = await fetch('/quiz/api/sync/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, device_id: before.deviceId, mutation_id: mutationId, base_revision: Number(before.cursor || 0), ops: batch }) });
+        if (!res.ok) return false;
+        await res.json();
         const sent = new Set(batch.map(op => op.opId));
-        meta.pending = (meta.pending || []).filter(op => !sent.has(op.opId));
-        // 保留旧游标，随后 pull 一次，避免跳过其他设备在本次提交前写入的变更。
-        meta.shadow = collectAllBackupData();
-        meta.retryCount = 0;
-        syncV2SaveOps(meta, meta.pending);
+        const latest = syncV2ReadMeta();
+        latest.pending = (latest.pending || []).filter(op => !sent.has(op.opId));
+        latest.retryCount = 0;
+        syncV2SaveOps(latest, latest.pending);
+        syncV2QueueChanges();
         await syncV2Pull();
+        return true;
     } catch (e) {
-        meta.retryCount = Math.min(Number(meta.retryCount || 0) + 1, 6);
-        syncV2WriteMeta(meta);
+        const latest = syncV2ReadMeta();
+        latest.retryCount = Math.min(Number(latest.retryCount || 0) + 1, 6);
+        syncV2WriteMeta(latest);
+        return false;
     } finally {
         syncV2Pushing = false;
         if ((syncV2ReadMeta().pending || []).length) syncV2SchedulePush();
