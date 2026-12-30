@@ -9,22 +9,22 @@
 <meta name="author" content="Peihao Yu" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://study.b1ank.cn/quiz/" />
-<link rel="icon" href="favicon.ico" sizes="48x48" />
-<link rel="icon" type="image/svg+xml" href="favicon.svg" />
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png" />
-<link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png" />
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<link rel="icon" href="favicon.ico?v=20261230b" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261230b" />
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=20261230b" />
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png?v=20261230b" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261230b" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="西南交大思政刷题 | StudyQuiz" />
 <meta property="og:title" content="西南交大思政刷题 - 习概/马原/毛概/思政/近代史在线题库" />
 <meta property="og:description" content="西南交通大学公共思政课纯静态刷题工具，收录五门思政必修课 4,300+ 道题库，支持练习/背题模式、错题本与跨设备云备份。" />
 <meta property="og:url" content="https://study.b1ank.cn/quiz/" />
-<meta property="og:image" content="https://study.b1ank.cn/quiz/favicon-192x192.png" />
+<meta property="og:image" content="https://study.b1ank.cn/quiz/favicon-192x192.png?v=20261230b" />
 <meta property="og:locale" content="zh_CN" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="西南交大思政刷题 - 习概/马原/毛概/思政/近代史在线题库" />
 <meta name="twitter:description" content="五门大学公共思政课 4,300+ 道校对题库，免费在线刷题、背题模式与错题本。" />
-<meta name="twitter:image" content="https://study.b1ank.cn/quiz/favicon-192x192.png" />
+<meta name="twitter:image" content="https://study.b1ank.cn/quiz/favicon-192x192.png?v=20261230b" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,7 +39,7 @@
       "@type": "WebApplication",
       "name": "西南交大思政刷题 | StudyQuiz",
       "url": "https://study.b1ank.cn/quiz/",
-      "image": "https://study.b1ank.cn/quiz/favicon-192x192.png",
+      "image": "https://study.b1ank.cn/quiz/favicon-192x192.png?v=20261230b",
       "description": "西南交通大学公共思政课在线刷题工具，包含习概、马原、思政、毛概、中国近现代史纲要五门课程 4,300+ 道校对题库，支持章节筛选、背题学习模式、错题本与进度保存。",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "All",
@@ -272,7 +272,7 @@ button, input, textarea {
     border-bottom-color: var(--text);
 }
 .num-inline-input {
-    width: 34px;
+    width: calc(4ch + 6px);
     padding: 0 2px 1px;
     border: none;
     border-bottom: 1.5px solid var(--text);
@@ -662,6 +662,22 @@ button, input, textarea {
     flex-direction: column;
     gap: 0;
 }
+.quiz-note {
+    margin: 8px 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+.quiz-note:empty { display: none; }
+.wb-page-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    font-size: 13px;
+    color: var(--muted);
+    padding: 18px 0 4px;
+}
 .wb-item {
     border: none;
     border-bottom: 1px solid var(--border);
@@ -896,6 +912,8 @@ footer .container {
     justify-content: space-between;
     gap: 12px;
     padding-bottom: 10px;
+}
+.modal-head, .picker-head, .sync-head-row {
     border-bottom: 2px double var(--border-strong);
 }
 .modal-title {
@@ -1049,7 +1067,6 @@ footer .container {
     justify-content: space-between;
     gap: 12px;
     padding-bottom: 14px;
-    border-bottom: 1px solid var(--border-strong);
     margin-bottom: 10px;
     flex-shrink: 0;
 }
@@ -1265,6 +1282,8 @@ footer .container {
 }
 
 /* 云备份弹窗内部分区 */
+#saveWarning[hidden], #saveWarning [hidden] { display:none; }
+#saveWarning:not([hidden]) { display:block; font-size:13px; line-height:1.75; padding-bottom:10px; }
 .sync-modal-card {
     max-width: 416px;
     padding: 22px 24px 20px;
@@ -1276,7 +1295,6 @@ footer .container {
     justify-content: space-between;
     gap: 12px;
     padding-bottom: 12px;
-    border-bottom: 1px solid var(--border);
 }
 .sync-head-tabs {
     display: flex;
@@ -1421,10 +1439,19 @@ footer .container {
             </nav>
         </header>
 
+        <div class="quiz-note" id="bankStatus" role="status"></div>
+        <div class="quiz-note" id="remoteProgress" role="status"></div>
+        <div id="mergeSummary" class="quiz-note" role="status"></div>
+        <div id="saveWarning" class="quiz-note" role="status" hidden>
+            <span></span>
+            <button type="button" class="wb-link-btn pri" onclick="exportStudy()">导出</button>
+            <button type="button" id="retrySave" class="wb-link-btn pri" onclick="retryStudy()">重试</button>
+            <button type="button" id="dismissConflict" class="wb-link-btn pri" onclick="dismissConflicts()">知道了</button>
+        </div>
         <!-- 刷题页面 -->
         <main id="quizPage" style="display:flex; flex-direction:column;">
             <div class="q-meta-bar" id="quizMetaBar">
-                <span class="q-num" id="quizNumText">01 / 0 · 单选</span>
+                <span class="q-num" id="quizNumText">01 / 0 单选</span>
                 <button type="button" id="chapterTrigger" class="picker-trigger chapter-trigger" aria-label="切换章节" onclick="openPicker('chapter')">
                     <span class="picker-trigger-text" id="chapterTriggerText">加载中...</span>
                     <span class="picker-caret" aria-hidden="true"></span>
@@ -1456,6 +1483,7 @@ footer .container {
 
         <!-- 错题本页面 -->
         <section id="wrongBookPage" style="display:none; flex-direction:column;">
+            <div class="quiz-note" id="wbStatus" role="status"></div>
             <div class="wb-toolbar" id="wbToolbar">
                 <div class="wb-toolbar-row">
                     <div class="wb-toolbar-left">
@@ -1491,6 +1519,7 @@ footer .container {
 
             <!-- 错题列表视图 -->
             <div id="wbListArea" class="wb-list"></div>
+            <div class="quiz-note" id="wbUnavailable" role="status"></div>
         </section>
 
         <footer>
@@ -1583,7 +1612,7 @@ footer .container {
             <button type="button" class="modal-close" aria-label="关闭弹窗" onclick="closeSyncModal()">×</button>
         </div>
         <div id="syncPaneSave" class="sync-pane">
-            <p class="sync-desc">5 门课的错题本、刷题位置与做题记录会默认自动同步到云端，复制 6 位同步码即可在其他设备恢复。</p>
+            <p class="sync-desc">在线版自动同步五科错题、进度与做题记录。保管好 6 位同步码，换设备时可用它恢复。</p>
             <div id="syncCodeBox" class="sync-code-box">
                 <span class="sync-code-val" id="syncCodeText"></span>
                 <button type="button" class="sync-copy-chip" id="copySyncCodeBtn" onclick="copySyncText()">复制</button>
@@ -1593,8 +1622,10 @@ footer .container {
         <div id="syncPaneLoad" class="sync-pane" style="display:none;">
             <p class="sync-desc">输入之前保存的 6 位同步码，将云端错题与刷题进度同步到当前设备。</p>
             <input type="text" id="syncCodeInput" class="sync-input" maxlength="12" placeholder="输入 6 位同步码" onkeydown="if(event.key==='Enter'){restoreFromInput();}" />
+            <label class="sync-desc"><input id="mergeLocal" type="checkbox" checked /> 同时上传本机独有的记录。同一题以云端为准。</label>
             <button type="button" class="sync-btn-pri" id="syncRestoreBtn" onclick="restoreFromInput()">恢复到本设备</button>
         </div>
+        <button type="button" class="wb-link-btn" onclick="exportStudy()">导出本机全部记录（含同步码，请妥善保管）</button>
         <div id="syncStatus" class="sync-status-line"></div>
     </div>
 </div>
@@ -1619,13 +1650,20 @@ footer .container {
 </div>
 
 <script>
-const DATA_VERSION = '20261228a';
+const DATA_VERSION = '20261230b';
 const SUBJECTS = {
     Ma:  { name: '马原',   title: '马原刷题',   file: 'data/Ma.json',  storageKey: 'ma_quiz_wrong_book_v1' },
     Xi:  { name: '习概',   title: '习概刷题',   file: 'data/Xi.json',  storageKey: 'xi_quiz_wrong_book_v1' },
     Jin: { name: '近代史', title: '近代史刷题', file: 'data/Jin.json', storageKey: 'jin_quiz_wrong_book_v1' },
     Si:  { name: '思政',   title: '思政刷题',   file: 'data/Si.json',  storageKey: 'si_quiz_wrong_book_v1' },
     Mao: { name: '毛概',   title: '毛概刷题',   file: 'data/Mao.json', storageKey: 'mao_quiz_wrong_book_v1' }
+};
+const QUESTION_BANK_MANIFEST = {
+    Xi: {"count": 1603, "chapters": 20, "sha256": "1432045f0fdf8fba9898e5ef750bd736de8d2549c8380d5342b6b2df1260794b"},
+    Ma: {"count": 966, "chapters": 8, "sha256": "3c7be3dcddd4d5fc0cc969d976e02e73b387bfb33aa6bbcde66c0abed8876ac0"},
+    Mao: {"count": 501, "chapters": 9, "sha256": "5dfcd8d8c12fe4415e7f6b943bc8dba20d153b0450d0cfee7722f29ba5a64e4c"},
+    Si: {"count": 1021, "chapters": 7, "sha256": "a0541b594e0f68c99ae527a68f97d5ac1bcb6d48500040e1e82de4c883393e17"},
+    Jin: {"count": 241, "chapters": 15, "sha256": "65b9ea60cf2e8d33d810b584e6707066bed9c0407fd58b4401e38ce95939337f"}
 };
 const LAST_SUBJECT_KEY = 'study_quiz_last_subject_v1';
 const VISITOR_ID_KEY = 'study_quiz_vid_v1';
@@ -1655,7 +1693,7 @@ function getVisitorId() {
 
 function trackEvent(event, subject, detail) {
     try {
-        if (window.location.protocol === 'file:') return;
+        if (!apiReady) return;
         const payload = JSON.stringify({
             vid: getVisitorId(),
             event: event,
@@ -1767,7 +1805,7 @@ function updateChapterTriggerLabel() {
     if (!btn || !txt || !state.chapter) return;
 
     const cnt = state.viewQuestions.length;
-    const typeSuffix = state.typeFilter !== 'all' ? ` · ${TYPE_FILTER_LABELS[state.typeFilter]}` : '';
+    const typeSuffix = state.typeFilter !== 'all' ? ` ${TYPE_FILTER_LABELS[state.typeFilter]}` : '';
     const full = `${state.chapter}${typeSuffix}（${cnt} 题）`;
     const shortTxt = `${shortChapterName(state.chapter)}${typeSuffix}（${cnt} 题）`;
     const barW = bar ? (bar.clientWidth || 320) : 320;
@@ -1814,19 +1852,24 @@ function updatePickerFade() {
 }
 
 function setTypeFilter(nextType) {
-    if (state.typeFilter === nextType) return;
+    if (!subjectReady || state.typeFilter === nextType) return;
     state.typeFilter = nextType;
-    const availChs = getActiveChapters();
-    if (availChs.length && !availChs.includes(state.chapter)) {
-        state.chapter = availChs[0];
+    if (nextType === 'all') {
+        // 筛选浏览是临时视图。退出时恢复全章的最后位置，不写入筛选列表的下标。
+        const saved = resolveMigratedProgress(state.subject, state.allQuestions, state.chapters);
+        state.chapter = saved.chapter;
+        applyFilter(saved.index);
+    } else {
+        applyFilter(0);
     }
-    applyFilter(0);
-    if (state.typeFilter === 'all') saveSubjectProgress();
     openPicker('chapter');
 }
 
 /* ===== 统一 5-1 自定义选择弹窗（科目 / 刷题章节 / 错题章节） ===== */
 function openPicker(kind) {
+    if (kind !== 'subject' && !subjectReady) return;
+    if (milestoneActiveKind) exitMilestoneShow();
+    const generation = subjectLoadRequestId;
     const modal = document.getElementById('pickerModal');
     const titleEl = document.getElementById('pickerModalTitle');
     const listEl = document.getElementById('pickerList');
@@ -1874,9 +1917,11 @@ function openPicker(kind) {
             active: state.chapter === ch,
             onClick: () => {
                 closePicker();
+                if (generation !== subjectLoadRequestId || !subjectReady) return;
+                const prevQ = state.viewQuestions[state.index];
                 state.chapter = ch;
                 applyFilter(0);
-                if (state.typeFilter === 'all') saveSubjectProgress();
+                onQuizPositionChanged(prevQ);
             }
         }));
         titleEl.textContent = '选择章节';
@@ -1888,7 +1933,7 @@ function openPicker(kind) {
             label: '全部错题',
             meta: `${allWrong.length} 题`,
             active: state.wbChapter === 'all',
-            onClick: () => { closePicker(); state.wbChapter = 'all'; state.wbIndex = 0; renderWrongBook(); }
+            onClick: () => { closePicker(); state.wbChapter = 'all'; state.wbIndex = wbListPage = 0; renderWrongBook(); }
         }];
         state.chapters.forEach(ch => {
             if (counts[ch]) {
@@ -1896,7 +1941,7 @@ function openPicker(kind) {
                     label: ch,
                     meta: `${counts[ch]} 题`,
                     active: state.wbChapter === ch,
-                    onClick: () => { closePicker(); state.wbChapter = ch; state.wbIndex = 0; renderWrongBook(); }
+                    onClick: () => { closePicker(); state.wbChapter = ch; state.wbIndex = wbListPage = 0; renderWrongBook(); }
                 });
             }
         });
@@ -1922,7 +1967,7 @@ function openPicker(kind) {
             ? `<span class="picker-main"><span class="picker-prefix" style="min-width:${prefixMinW};">${escapeHtml(item.prefix)}</span><span class="picker-rest">${escapeHtml(item.rest)}</span></span>`
             : `<span class="picker-main"><span class="picker-rest">${escapeHtml(item.rest)}</span></span>`;
         btn.innerHTML = `${leftHtml}${item.meta ? `<span class="picker-item-meta">${escapeHtml(item.meta)}</span>` : ''}`;
-        btn.onclick = item.onClick;
+        btn.onclick = () => { if (generation === subjectLoadRequestId) item.onClick(); };
         listEl.appendChild(btn);
         if (item.active) activeEl = btn;
     });
@@ -1951,7 +1996,7 @@ function updateSheetModalTitle() {
     if (milestoneActiveKind === 500) return;
     const isWb = activeSheetCtx === 'wb';
     const rawCh = isWb ? (state.wbChapter === 'all' ? '全部错题' : state.wbChapter) : state.chapter;
-    const suffix = (!isWb && state.typeFilter !== 'all') ? ` · ${TYPE_FILTER_LABELS[state.typeFilter]}` : '';
+    const suffix = (!isWb && state.typeFilter !== 'all') ? ` ${TYPE_FILTER_LABELS[state.typeFilter]}` : '';
     const full = `${rawCh}${suffix}`;
     const shortTxt = `${isWb && state.wbChapter === 'all' ? '全部错题' : shortChapterName(rawCh)}${suffix}`;
     const head = titleEl.parentElement;
@@ -1963,13 +2008,15 @@ function updateSheetModalTitle() {
 
 /* ===== 5-1 极简题卡跳题弹窗 ===== */
 function openSheetModal(ctx) {
+    if (!subjectReady) return;
+    if (milestoneActiveKind) exitMilestoneShow();
+    const generation = subjectLoadRequestId;
     const modal = document.getElementById('sheetModal');
     const titleEl = document.getElementById('sheetModalTitle');
     const sumEl = document.getElementById('sheetSummary');
     const gridEl = document.getElementById('sheetGrid');
     const mFoot = document.getElementById('sheetMilestoneFoot');
     if (!modal || !titleEl || !gridEl) return;
-    if (milestoneActiveKind === 500) exitMilestoneShow(true);
     gridEl.classList.remove('qgrid-m500');
     if (mFoot) mFoot.classList.remove('show');
 
@@ -2009,15 +2056,10 @@ function openSheetModal(ctx) {
         btn.textContent = String(idx + 1);
         btn.onclick = () => {
             closeSheetModal();
-            if (isWb) {
-                state.wbIndex = idx;
-                renderWrongBookPracticeCard();
-            } else {
-                clearBookEndNote();
-                state.index = idx;
-                if (state.typeFilter === 'all') saveSubjectProgress();
-                renderQuestion();
-            }
+            if (!subjectReady || generation !== subjectLoadRequestId) return;
+            const currentList = isWb ? state.wbViewQuestions : state.viewQuestions;
+            const target = currentList.findIndex(item => item.id === q.id);
+            if (target >= 0) jumpToQuestion(isWb ? 'wb' : 'quiz', target);
         };
         gridEl.appendChild(btn);
         if (idx === curIdx) activeCell = btn;
@@ -2048,51 +2090,6 @@ function closeSheetModal() {
 }
 
 /* ===== 错题本与进度本地存储（兼容旧版 chapter === 'all' 无损重定向） ===== */
-function loadWrongBookFromStorage() {
-    state.wrongBook = {};
-    try {
-        const raw = localStorage.getItem(currentSubjectInfo().storageKey);
-        if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && typeof parsed === 'object') state.wrongBook = parsed;
-        }
-    } catch (e) {
-        console.warn('读取错题本失败', e);
-    }
-}
-
-function saveWrongBookToStorage() {
-    try {
-        localStorage.setItem(currentSubjectInfo().storageKey, JSON.stringify(state.wrongBook));
-    } catch (e) {
-        console.warn('保存错题本失败', e);
-    }
-    scheduleAutoBackup();
-}
-
-function loadHistoryFromStorage() {
-    state.history = {};
-    try {
-        const raw = localStorage.getItem(ANSWER_HISTORY_KEY);
-        if (raw) {
-            const all = JSON.parse(raw);
-            if (all && typeof all === 'object' && all[state.subject] && typeof all[state.subject] === 'object') {
-                state.history = all[state.subject];
-            }
-        }
-    } catch (e) {}
-}
-
-function saveHistoryToStorage() {
-    try {
-        const raw = localStorage.getItem(ANSWER_HISTORY_KEY);
-        const all = raw ? JSON.parse(raw) : {};
-        const safeAll = (all && typeof all === 'object') ? all : {};
-        safeAll[state.subject] = state.history;
-        localStorage.setItem(ANSWER_HISTORY_KEY, JSON.stringify(safeAll));
-    } catch (e) {}
-    scheduleAutoBackup();
-}
 
 function getQuizQuestionStatus(qId) {
     const rec = state.answers[qId];
@@ -2103,40 +2100,19 @@ function getQuizQuestionStatus(qId) {
     return null;
 }
 
-function loadSubjectProgress(code) {
-    try {
-        const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
-        if (!raw) return null;
-        const all = JSON.parse(raw);
-        return (all && typeof all === 'object' && all[code]) ? all[code] : null;
-    } catch (e) {
-        return null;
-    }
-}
-
-function saveSubjectProgress(code, chapter, index, silentNoSync) {
-    const subCode = code || state.subject;
-    const ch = typeof chapter === 'string' ? chapter : state.chapter;
-    const idx = typeof index === 'number' ? index : state.index;
-    if (!ch) return;
-    try {
-        const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
-        const all = raw ? JSON.parse(raw) : {};
-        const safeAll = (all && typeof all === 'object') ? all : {};
-        safeAll[subCode] = { chapter: ch, index: idx };
-        localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(safeAll));
-    } catch (e) {}
-    if (!silentNoSync) scheduleAutoBackup();
-}
 
 function resolveMigratedProgress(code, questions, chapters) {
     const firstCh = chapters[0] || '';
     if (!questions.length || !firstCh) return { chapter: firstCh, index: 0 };
     const saved = loadSubjectProgress(code);
     if (!saved) return { chapter: firstCh, index: 0 };
+    if (saved.qid) {
+        const q = questions.find(entry => entry.id === saved.qid);
+        if (q) return { chapter: q.chapter, index: questions.filter(entry => entry.chapter === q.chapter).indexOf(q) };
+    }
 
     if (saved.chapter === 'all') {
-        const globalIdx = Math.max(0, Math.min(Number(saved.index) || 0, questions.length - 1));
+        const globalIdx = Math.max(0, Math.min(Math.trunc(Number(saved.index) || 0), questions.length - 1));
         const targetQ = questions[globalIdx];
         const targetCh = (targetQ && chapters.includes(targetQ.chapter)) ? targetQ.chapter : firstCh;
         const chList = questions.filter(q => q.chapter === targetCh);
@@ -2147,7 +2123,7 @@ function resolveMigratedProgress(code, questions, chapters) {
 
     if (chapters.includes(saved.chapter)) {
         const chList = questions.filter(q => q.chapter === saved.chapter);
-        const localIdx = Math.max(0, Math.min(Number(saved.index) || 0, Math.max(0, chList.length - 1)));
+        const localIdx = Math.max(0, Math.min(Math.trunc(Number(saved.index) || 0), Math.max(0, chList.length - 1)));
         return { chapter: saved.chapter, index: localIdx };
     }
     return { chapter: firstCh, index: 0 };
@@ -2211,7 +2187,7 @@ function fillAnswerMatches(q, userAnswer) {
 
 function formatCorrectAnswer(q) {
     return q.type === 'fill'
-        ? getFillAnswers(q).join(FILL_DISPLAY_SEPARATOR)
+        ? getFillAnswers(q).join(getFillBlankCount(q) <= 1 ? ' 或 ' : FILL_DISPLAY_SEPARATOR)
         : (Array.isArray(q.answers) ? q.answers.join('') : String(q.answers || ''));
 }
 
@@ -2224,16 +2200,16 @@ function addWrongQuestion(qId, lastWrong) {
         lastWrong: lastWrong || (prev ? prev.lastWrong : ''),
         updatedAt: Date.now()
     };
-    saveWrongBookToStorage();
+    saveWrongBookToStorage('increment', qId);
 }
 
-function toggleManualWrong(qId) {
-    if (!qId) return;
+function toggleManualWrong(qId, generation = subjectLoadRequestId) {
+    if (!subjectReady || generation !== subjectLoadRequestId || !state.questionMap[qId]) return;
     if (state.wrongBook[qId]) {
         const hadWrong = getWrongQuestionsAll().length > 0;
         removeWrongQuestion(qId);
         if (hadWrong && getWrongQuestionsAll().length === 0) {
-            justClearedWrongBook = true;
+            markWrongBookCleared();
         }
     } else {
         justClearedWrongBook = false;
@@ -2243,7 +2219,7 @@ function toggleManualWrong(qId) {
             lastWrong: '',
             updatedAt: Date.now()
         };
-        saveWrongBookToStorage();
+        saveWrongBookToStorage('manual', qId);
     }
     if (state.page === 'quiz') renderQuestion();
     else renderWrongBook();
@@ -2253,7 +2229,7 @@ function toggleManualWrong(qId) {
 function removeWrongQuestion(qId) {
     if (state.wrongBook[qId]) {
         delete state.wrongBook[qId];
-        saveWrongBookToStorage();
+        saveWrongBookToStorage('remove', qId);
     }
 }
 
@@ -2271,6 +2247,151 @@ function resolveInitialSubject() {
 }
 
 let subjectLoadRequestId = 0;
+let subjectReady = false;
+let wbListPage = 0;
+let lastSavedPosition = null;
+const completedQuestions = new Set();
+
+function setNote(id, message) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = message;
+}
+
+function hideRemoteProgress() {
+    lastSavedPosition = loadSubjectProgress(state.subject);
+    setNote('remoteProgress', '');
+}
+
+function showRemoteProgress(position) {
+    const el = document.getElementById('remoteProgress');
+    if (!el) return;
+    el.textContent = '';
+    if (!position || !subjectReady || !state.chapters.includes(position.chapter)) return;
+    const generation = subjectLoadRequestId;
+    const target = resolveMigratedProgress(state.subject, state.allQuestions, state.chapters);
+    const q = state.allQuestions.filter(item => item.chapter === target.chapter)[target.index];
+    if (!q || q === state.viewQuestions[state.index]) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'wb-link-btn pri';
+    btn.textContent = '继续上次位置';
+    btn.onclick = () => {
+        if (generation !== subjectLoadRequestId || !subjectReady) return;
+        const prevQ = state.viewQuestions[state.index];
+        state.typeFilter = 'all';
+        state.chapter = target.chapter;
+        switchPage('quiz');
+        applyFilter(target.index);
+        hideRemoteProgress();
+        if (prevQ !== q && state.mode === 'study') onStudyViewStep();
+    };
+    el.textContent = '已同步至' + shortChapterName(target.chapter) + '第 ' + (target.index + 1) + ' 题　';
+    el.appendChild(btn);
+}
+
+function setSubjectReady(ready) {
+    subjectReady = ready;
+    for (const id of ['chapterTrigger','tabWrongBook','modeStudyBtn','modePracticeBtn','prevBtn','nextBtn','randomBtn']) {
+        const btn = document.getElementById(id);
+        if (btn) btn.disabled = !ready;
+    }
+}
+
+function validQuestionBank(data, code) {
+    const spec = QUESTION_BANK_MANIFEST[code];
+    if (!spec || !data || !Array.isArray(data.chapters) || !Array.isArray(data.questions)) return false;
+    const ids = {Xi: /^(q\d+|zhs\d+)$/, Ma: /^m\d+(_\d+)?$/, Mao: /^mao\d+$/, Si: /^si\d+$/, Jin: /^jin\d+$/};
+    const chapters = new Set(data.chapters);
+    const seen = new Set();
+    if (data.questions.length !== spec.count || chapters.size !== spec.chapters || data.chapters.length !== chapters.size) return false;
+    if (data.subject && data.subject !== code) return false;
+    if (!data.chapters.every(ch => typeof ch === 'string' && ch.trim())) return false;
+    const usedChapters = new Set();
+    const valid = data.questions.every(q => {
+        if (!q || typeof q.id !== 'string' || !ids[code].test(q.id) || seen.has(q.id) || !chapters.has(q.chapter)) return false;
+        if (typeof q.question !== 'string' || !q.question.trim() || !Array.isArray(q.answers) || !q.answers.length) return false;
+        if (!q.answers.every(a => typeof a === 'string' && a.trim())) return false;
+        seen.add(q.id);
+        usedChapters.add(q.chapter);
+        if (q.type === 'fill') return true;
+        if (q.type === 'judge') return q.answers.length === 1 && ['正确','错误'].includes(q.answers[0]);
+        if (!['multi','single'].includes(q.type) || !Array.isArray(q.options) || !q.options.length) return false;
+        if (q.type === 'single' && q.answers.length !== 1) return false;
+        return q.options.every((opt, i) => opt && opt.label === String.fromCharCode(65 + i) && typeof opt.text === 'string' && opt.text.trim())
+            && q.answers.every(a => q.options.some(opt => opt.label === a));
+    });
+    return valid && usedChapters.size === chapters.size;
+}
+
+// 摘要比较忽略 BOM、CRLF。只有经核验的本版题库进入离线缓存。
+async function readQuestionBank(res, code) {
+    if (!res || !res.ok) throw new Error('题库连接失败');
+    const body = (await res.text()).replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    const data = JSON.parse(body);
+    if (!validQuestionBank(data, code)) throw new Error('题库内容不完整或科目不匹配');
+    let verified = null;
+    if (window.crypto && window.crypto.subtle && typeof TextEncoder === 'function') {
+        const hash = new Uint8Array(await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(body)));
+        verified = Array.from(hash, byte => byte.toString(16).padStart(2, '0')).join('') === QUESTION_BANK_MANIFEST[code].sha256;
+    }
+    return { data, body, verified };
+}
+
+let offlineBankPromise = null;
+
+function loadOfflineBanks() {
+    if (!offlineBankPromise) {
+        offlineBankPromise = new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'data/offline.js?v=' + encodeURIComponent(DATA_VERSION);
+            script.charset = 'utf-8';
+            script.onload = () => {
+                if (window.studyQuizOfflineBanks) resolve(window.studyQuizOfflineBanks);
+                else reject(new Error('离线题库格式不正确'));
+            };
+            script.onerror = () => reject(new Error('找不到 data/offline.js'));
+            document.head.appendChild(script);
+        }).catch(error => {
+            offlineBankPromise = null;
+            throw error;
+        });
+    }
+    return offlineBankPromise;
+}
+
+async function fetchQuestionBank(code, url) {
+    if (window.location.protocol === 'file:') {
+        const sources = await loadOfflineBanks();
+        if (typeof sources[code] !== 'string') throw new Error('离线题库缺少当前科目');
+        const bank = await readQuestionBank(new Response(sources[code]), code);
+        if (bank.verified === false) bank.notice = '离线题库与页面版本不一致，请使用同一版本的完整文件。';
+        return bank;
+    }
+    return fetchNetworkQuestionBank(code, url);
+}
+
+async function fetchNetworkQuestionBank(code, url) {
+    const cacheName = 'study-quiz-bank-v1';
+    let bank, failure;
+    try {
+        bank = await readQuestionBank(await fetch(url, { cache: 'no-cache' }), code);
+    } catch (e) { failure = e; }
+    if (bank && bank.verified !== false) {
+        if (bank.verified) {
+            try {
+                caches.open(cacheName).then(cache => cache.put(url, new Response(bank.body))).catch(() => {});
+            } catch (e) {}
+        }
+        return bank;
+    }
+    try {
+        const cache = await caches.open(cacheName);
+        const cached = await readQuestionBank(await cache.match(url), code);
+        if (cached.verified) return { data: cached.data, notice: '当前使用本版已校验的本地题库。' };
+    } catch (e) {}
+    if (bank) return { data: bank.data, notice: '题库版本有变化，已保留原始记录。建议刷新后继续。' };
+    throw failure;
+}
 
 function isCurrentSubjectLoad(code, requestId) {
     return requestId === subjectLoadRequestId && state.subject === code;
@@ -2279,8 +2400,22 @@ function isCurrentSubjectLoad(code, requestId) {
 function switchSubject(code, isInit) {
     if (!SUBJECTS[code]) return;
     const requestId = ++subjectLoadRequestId;
+    setSubjectReady(false);
+    closePicker();
+    closeSheetModal();
+    inlineJumpCtx = null;
+    state.chapters = [];
+    state.allQuestions = [];
+    state.questionMap = {};
+    state.viewQuestions = [];
+    state.wbViewQuestions = [];
+    state.index = state.wbIndex = wbListPage = 0;
+    lastSavedPosition = null;
+    for (const id of ['bankStatus', 'remoteProgress', 'wbStatus', 'wbUnavailable', 'wbQuestionCard', 'wbListArea']) setNote(id, '');
+    setNote('quizNumText', '00 / 0');
+    setNote('chapterTriggerText', '加载中…');
     state.subject = code;
-    trackEvent(isInit ? 'page_view' : 'subject_switch', code, '');
+    if(!isInit) trackEvent('subject_switch', code, '');
     try { localStorage.setItem(LAST_SUBJECT_KEY, code); } catch (e) {}
     try {
         const url = new URL(window.location.href);
@@ -2314,28 +2449,40 @@ async function loadQuestions(code, requestId) {
     const card = document.getElementById('questionCard');
     if (card) card.innerHTML = '<div style="color:var(--muted);padding:20px 0;">加载题库中...</div>';
     try {
-        const res = await fetch(`${info.file}?v=${DATA_VERSION}`, { cache: 'no-cache' });
-        if (!res.ok) throw new Error(res.statusText);
-        const data = await res.json();
+        const bank = await fetchQuestionBank(code, `${info.file}?v=${DATA_VERSION}`);
         if (!isCurrentSubjectLoad(code, requestId)) return;
-        finishLoad(data, code, requestId);
+        finishLoad(bank.data, code, requestId);
+        setNote('bankStatus', bank.notice || '');
     } catch (err) {
         if (!isCurrentSubjectLoad(code, requestId)) return;
         console.warn('加载题库失败', err);
-        if (card) card.innerHTML = '<div class="empty-box"><h3>题库加载失败，请刷新页面重试</h3></div>';
+        setSubjectReady(false);
+        setNote('chapterTriggerText', '题库加载失败');
+        if (card) card.innerHTML = window.location.protocol === 'file:'
+            ? '<div class="empty-box"><h3>离线题库未能加载</h3><p>请完整解压本版文件，保留 index.html 旁的 data/offline.js，再刷新重试。</p></div>'
+            : '<div class="empty-box"><h3>题库加载失败，请刷新页面重试</h3></div>';
     }
 }
 
 function finishLoad(data, code, requestId) {
     if (!isCurrentSubjectLoad(code, requestId)) return;
-    const questions = Array.isArray(data) ? data : (data.questions || []);
-    const rawChapters = Array.isArray(data.chapters) && data.chapters.length
-        ? data.chapters
-        : Array.from(new Set(questions.map(q => q.chapter)));
-    const qCounts = {};
-    questions.forEach(q => { qCounts[q.chapter] = (qCounts[q.chapter] || 0) + 1; });
-    const chapters = rawChapters.filter(c => qCounts[c]);
+    if (!validQuestionBank(data, code)) return false;
+    const { questions, chapters } = data;
 
+    if(code==='Ma') {
+        const first=new Map(), sizes=new Map();
+        for(const q of questions) {
+            const {id,studyGroup,groupSize,...fields}=q;
+            const key=JSON.stringify(fields);
+            if(!first.has(key)) first.set(key,id);
+            const group=first.get(key);
+            sizes.set(group,(sizes.get(group) || 0)+1);
+            Object.defineProperty(q,'studyGroup',{value:first.get(key),configurable:true});
+        }
+        for(const q of questions) {
+            Object.defineProperty(q,'groupSize',{value:sizes.get(q.studyGroup),configurable:true});
+        }
+    }
     state.allQuestions = questions;
     state.chapters = chapters;
     state.questionMap = {};
@@ -2343,18 +2490,14 @@ function finishLoad(data, code, requestId) {
     state.answers = {};
     resetEggTrackers();
 
-    let changed = false;
-    Object.keys(state.wrongBook).forEach(id => {
-        if (!state.questionMap[id]) {
-            delete state.wrongBook[id];
-            changed = true;
-        }
-    });
-    if (changed) saveWrongBookToStorage();
-
+    // 仅展示当前版本可识别的题目。旧题号保留在原记录中，绝不因题库改版同步删除。
+    setSubjectReady(true);
+    hideRemoteProgress();
     const pos = resolveMigratedProgress(code, questions, chapters);
     state.chapter = pos.chapter;
     applyFilter(pos.index);
+    if (state.page === 'wrongbook') renderWrongBook();
+    return true;
 }
 
 function updateActionButtons() {
@@ -2368,6 +2511,8 @@ function updateActionButtons() {
 }
 
 function setMode(mode) {
+    if (!subjectReady) return;
+    if (milestoneActiveKind) exitMilestoneShow(true);
     const enteringStudy = mode === 'study' && (state.mode !== 'study' || state.page !== 'quiz');
     state.mode = mode;
     if (enteringStudy) {
@@ -2383,6 +2528,7 @@ function setMode(mode) {
 }
 
 function applyFilter(restoreIndex) {
+    if (!subjectReady) return;
     clearBookEndNote();
     const availChs = getActiveChapters();
     if (!availChs.includes(state.chapter)) {
@@ -2397,18 +2543,48 @@ function applyFilter(restoreIndex) {
     updateNightWhisper();
 }
 
+function activeQuestion(ctx) {
+    if (!subjectReady) return null;
+    const wb = ctx === 'wb';
+    if (wb ? state.page !== 'wrongbook' || !state.wbPracticing : state.page !== 'quiz') return null;
+    const q = wb ? state.wbViewQuestions[state.wbIndex] : state.viewQuestions[state.index];
+    return q && state.questionMap[q.id] === q ? q : null;
+}
+
+function isActiveQuestion(ctx, id, generation) {
+    const current = activeQuestion(ctx);
+    return !!current && current.id === id && generation === subjectLoadRequestId && !milestoneActiveKind;
+}
+
+function editFillDraft(input, ctx, id, generation) {
+    if (!isActiveQuestion(ctx, id, generation)) return;
+    const records = ctx === 'wb' ? state.wbAnswers : state.answers;
+    records[id] = { userAns: input.value, correct: null };
+}
+
+function submitFillKey(event, ctx, id, generation) {
+    if (event.key !== 'Enter') return;
+    event.stopPropagation();
+    if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || event.repeat || hasOpenModal()) return;
+    event.preventDefault();
+    if (ctx === 'wb') wbSubmitAnswer(id, generation);
+    else submitAnswer(id, generation);
+}
+
 function renderQuestionBodyHtml(q, record, mode, ctx) {
     const isStudy = mode === 'study';
     const showAnswer = isStudy || record.correct !== null;
     const selectFn = ctx === 'wb' ? 'wbSelectOption' : 'onSelectOption';
     const submitFn = ctx === 'wb' ? 'wbSubmitAnswer' : 'submitAnswer';
     const inputId = ctx === 'wb' ? 'wbFillInput' : 'fillInput';
+    const target = `'${q.id}',${subjectLoadRequestId}`;
 
     let html = `<div class="q-text">${escapeHtml(q.question)}</div>`;
+    if(q.groupSize>1) html+='<div class="quiz-note">本章有 '+q.groupSize+' 道相同原题，随机抽取和本轮计数各算一次。各题号保留自己的记录。</div>';
 
     if (q.type === 'fill') {
         const val = typeof record.userAns === 'string' ? record.userAns : '';
-        html += `<input id="${inputId}" class="fill-input" type="text" placeholder="请输入答案（回车提交）" value="${escapeHtml(val)}" ${isStudy ? 'disabled' : ''} onkeydown="if(event.key==='Enter'){${submitFn}();}" />`;
+        html += `<input id="${inputId}" class="fill-input" type="text" placeholder="请输入答案（回车提交）" value="${escapeHtml(val)}" ${isStudy ? 'disabled' : ''} oninput="editFillDraft(this,'${ctx}',${target})" onkeydown="submitFillKey(event,'${ctx}',${target})" />`;
     } else if (q.type === 'judge') {
         const opts = [
             { label: 'A', val: '正确' },
@@ -2422,7 +2598,7 @@ function renderQuestionBodyHtml(q, record, mode, ctx) {
                 if (opt.val === q.answers[0]) cls += ' correct';
                 else if (selected) cls += ' wrong';
             }
-            html += `<div class="${cls}" onclick="${selectFn}('${opt.val}')">`;
+            html += `<div class="${cls}" onclick="${selectFn}('${opt.val}',${target})">`;
             html += `<div class="opt-label">${opt.label}.</div><div>${opt.val}</div>`;
             html += `</div>`;
         });
@@ -2436,7 +2612,7 @@ function renderQuestionBodyHtml(q, record, mode, ctx) {
                 if (q.answers.includes(opt.label)) cls += ' correct';
                 else if (selected) cls += ' wrong';
             }
-            html += `<div class="${cls}" onclick="${selectFn}('${opt.label}')">`;
+            html += `<div class="${cls}" onclick="${selectFn}('${opt.label}',${target})">`;
             html += `<div class="opt-label">${escapeHtml(opt.label)}.</div><div>${escapeHtml(opt.text)}</div>`;
             html += `</div>`;
         });
@@ -2444,7 +2620,7 @@ function renderQuestionBodyHtml(q, record, mode, ctx) {
     }
 
     if (!isStudy && !showAnswer && (q.type === 'multi' || q.type === 'fill')) {
-        html += `<div class="submit-row ${q.type === 'fill' ? 'fill-mode' : ''}"><button type="button" class="submit-link-btn" onclick="${submitFn}()">确认答案 →</button></div>`;
+        html += `<div class="submit-row ${q.type === 'fill' ? 'fill-mode' : ''}"><button type="button" class="submit-link-btn" onclick="${submitFn}(${target})">确认答案 →</button></div>`;
     }
 
     if (showAnswer) {
@@ -2458,7 +2634,7 @@ function renderQuestionBodyHtml(q, record, mode, ctx) {
         html += `<span>正确答案：<strong>${escapeHtml(formatCorrectAnswer(q))}</strong></span>`;
         if (ctx === 'quiz' && (isStudy || ok)) {
             const inWb = Boolean(state.wrongBook && state.wrongBook[q.id]);
-            html += `<button type="button" class="ans-wb-btn${inWb ? ' saved' : ''}" onclick="toggleManualWrong('${q.id}')">${inWb ? '✓ 已在错题本' : '加入错题本'}</button>`;
+            html += `<button type="button" class="ans-wb-btn${inWb ? ' saved' : ''}" onclick="toggleManualWrong(${target})">${inWb ? '✓ 已在错题本' : '加入错题本'}</button>`;
         }
         html += `</div>`;
     }
@@ -2479,21 +2655,23 @@ function renderNumMeta(ctx) {
         return;
     }
     const q = list[idx];
+    if (!q) return;
     const typeTag = { single: '单选', multi: '多选', judge: '判断', fill: '填空' }[q.type] || '';
     const numStr = String(idx + 1).padStart(2, '0');
     const total = list.length;
 
     if (inlineJumpCtx === ctx) {
         numEl.innerHTML =
-            `<input id="inlineJumpInput" class="num-inline-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" value="${idx + 1}" aria-label="输入题号跳转" />` +
+            `<input id="inlineJumpInput" class="num-inline-input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="${String(total).length}" value="${idx + 1}" aria-label="输入题号跳转" />` +
             `<span>/</span>` +
             `<button type="button" class="num-total-btn" title="打开题卡" onmousedown="event.preventDefault();inlineJumpCtx=null;renderNumMeta('${ctx}');openSheetModal('${ctx}')">${total}</button>` +
-            `<span>· ${typeTag}</span>`;
+            `<span>${typeTag}</span>`;
         const inp = document.getElementById('inlineJumpInput');
         if (inp) {
             inp.focus();
             inp.select();
             inp.addEventListener('keydown', (e) => {
+                if (e.isComposing || e.keyCode === 229) return;
                 if (e.key === 'Enter') {
                     e.preventDefault();
                     commitInlineJump(ctx, inp.value);
@@ -2514,7 +2692,7 @@ function renderNumMeta(ctx) {
         `<button type="button" class="num-inline-btn" title="点击输入题号跳题" onclick="startInlineJump('${ctx}')">${numStr}</button>` +
         `<span>/</span>` +
         `<button type="button" class="num-total-btn" title="点击打开题卡" onclick="openSheetModal('${ctx}')">${total}</button>` +
-        `<span>· ${typeTag}</span>`;
+        `<span>${typeTag}</span>`;
 }
 
 function startInlineJump(ctx) {
@@ -2529,26 +2707,16 @@ function commitInlineJump(ctx, rawVal) {
     const num = parseInt(String(rawVal || '').replace(/\D/g, ''), 10);
     if (!isNaN(num) && list.length) {
         const targetIdx = Math.max(0, Math.min(list.length - 1, num - 1));
-        if (isWb) {
-            if (targetIdx !== state.wbIndex) {
-                state.wbIndex = targetIdx;
-                renderWrongBookPracticeCard();
-                return;
-            }
-        } else {
-            if (targetIdx !== state.index) {
-                clearBookEndNote();
-                state.index = targetIdx;
-                if (state.typeFilter === 'all') saveSubjectProgress();
-                renderQuestion();
-                return;
-            }
+        if (targetIdx !== (isWb ? state.wbIndex : state.index)) {
+            jumpToQuestion(ctx, targetIdx);
+            return;
         }
     }
     renderNumMeta(ctx);
 }
 
 function renderQuestion() {
+    if (!subjectReady) return;
     inlineJumpCtx = null;
     const card = document.getElementById('questionCard');
     const numEl = document.getElementById('quizNumText');
@@ -2558,16 +2726,16 @@ function renderQuestion() {
         return;
     }
     const q = state.viewQuestions[state.index];
+    if (!q) return;
     renderNumMeta('quiz');
     const record = state.answers[q.id] || { userAns: null, correct: null };
     card.innerHTML = renderQuestionBodyHtml(q, record, state.mode, 'quiz');
     updateChapterTriggerLabel();
 }
 
-function onSelectOption(val) {
-    if (state.mode === 'study') return;
-    const q = state.viewQuestions[state.index];
-    if (!q) return;
+function onSelectOption(val, id, generation = subjectLoadRequestId) {
+    const q = activeQuestion('quiz');
+    if (!q || state.mode === 'study' || !isActiveQuestion('quiz', id || q.id, generation)) return;
     if (!state.answers[q.id]) state.answers[q.id] = { userAns: q.type === 'multi' ? [] : null, correct: null };
     const rec = state.answers[q.id];
 
@@ -2618,8 +2786,19 @@ let sessionAnswered = 0;
 let sessionCorrect = 0;
 let studyViewSessionCount = 0;
 let justClearedWrongBook = false;
+let clearedTimer = null;
+
+function markWrongBookCleared() {
+    justClearedWrongBook = true;
+    clearTimeout(clearedTimer);
+    clearedTimer = setTimeout(() => {
+        justClearedWrongBook = false;
+        updateNightWhisper();
+    }, 30000);
+}
 
 function resetEggTrackers() {
+    completedQuestions.clear();
     correctStreak = 0;
     randomClickTimes = [];
     sessionAnswered = 0;
@@ -2653,7 +2832,7 @@ function saveTotalAnswerCount(n) {
 async function syncServerAnswerCount() {
     loadTotalAnswerCount();
     try {
-        if (window.location.protocol === 'file:') return;
+        if (!apiReady) return;
         const vid = getVisitorId();
         if (!vid || vid === 'anon') return;
         const res = await fetch('/quiz/api/my_stats?vid=' + encodeURIComponent(vid));
@@ -3124,20 +3303,21 @@ function showBookEndNote() {
     const slot = document.getElementById('bookEndSlot');
     if (!slot) return;
     const subName = escapeHtml(currentSubjectInfo().name);
-    const firstLabel = escapeHtml(shortChapterName(state.chapters[0] || '第一章'));
+    const firstLabel = escapeHtml(shortChapterName(getActiveChapters()[0] || '第一章'));
     slot.innerHTML =
         `<div class="book-end-note">` +
-            `<span>整本《${subName}》已翻到最后一页，祝考试顺利</span>` +
+            `<span>${state.typeFilter === 'all' ? '整本《' + subName + '》' : '当前筛选'}已翻到最后一页，祝考试顺利</span>` +
             `<button type="button" class="book-end-link" onclick="jumpToFirstChapter()">回到${firstLabel}</button>` +
         `</div>`;
 }
 
 function jumpToFirstChapter() {
+    const prevQ = state.viewQuestions[state.index];
     const availChs = getActiveChapters();
     if (!availChs.length) return;
     state.chapter = availChs[0];
     applyFilter(0);
-    if (state.typeFilter === 'all') saveSubjectProgress();
+    onQuizPositionChanged(prevQ);
 }
 
 function getCorrectStreakBadge(streak) {
@@ -3260,7 +3440,7 @@ function updateNightWhisper() {
             msg = seasonal;
         }
         // 3. 实时刷题状态联动
-        else if (justClearedWrongBook) {
+        else if (justClearedWrongBook && getWrongQuestionsAll().length === 0) {
             msg = '错题本清零了，这科底气拉满';
         } else if (state.page === 'quiz' && state.mode === 'study' && studyViewSessionCount >= 20) {
             msg = '速览过一遍重点，回头进练习自测更牢';
@@ -3303,6 +3483,7 @@ function updateNightWhisper() {
         el.style.display = 'block';
     } else {
         el.style.display = 'none';
+        el.textContent = '';
     }
 }
 
@@ -3334,15 +3515,16 @@ function printConsoleEasterEgg() {
     } catch (e) {}
 }
 
-function submitAnswer() {
-    if (state.mode === 'study') return;
-    const q = state.viewQuestions[state.index];
-    if (!q) return;
+function submitAnswer(id, generation = subjectLoadRequestId) {
+    const q = activeQuestion('quiz');
+    if (!q || state.mode === 'study' || !isActiveQuestion('quiz', id || q.id, generation)) return;
     if (!state.answers[q.id]) state.answers[q.id] = { userAns: q.type === 'multi' ? [] : null, correct: null };
     const rec = state.answers[q.id];
-    const wasUnanswered = rec.correct === null;
+    const completionKey = state.subject + '/' + (q.studyGroup || q.id);
+    const wasUnanswered = !completedQuestions.has(completionKey);
 
     if (!evaluateAnswer(q, rec, 'fillInput')) return;
+    completedQuestions.add(completionKey);
 
     randomClickTimes = [];
     if (rec.correct === true) {
@@ -3352,7 +3534,7 @@ function submitAnswer() {
         }
         rec.wrongBadge = '';
     } else {
-        correctStreak = 0;
+        if (wasUnanswered) correctStreak = 0;
         rec.streakBadge = '';
         addWrongQuestion(q.id, formatUserAnswer(q, rec.userAns));
         rec.wrongBadge = getFamiliarWrongBadge(q.id);
@@ -3360,14 +3542,14 @@ function submitAnswer() {
 
     state.answers[q.id] = rec;
     state.history[q.id] = rec.correct === true ? 1 : 0;
-    saveHistoryToStorage();
+    saveHistoryToStorage(q.id);
     recordTodaySubject(state.subject);
     if (wasUnanswered) {
         sessionAnswered += 1;
         if (rec.correct === true) sessionCorrect += 1;
     }
-    trackEvent('answer', state.subject, rec.correct ? '正确' : '错误');
-    saveSubjectProgress();
+    trackEvent(wasUnanswered ? 'answer' : 'answer_retry', state.subject, rec.correct ? '正确' : '错误');
+    if (state.typeFilter === 'all') saveSubjectProgress();
     renderQuestion();
     updateNightWhisper();
 
@@ -3399,71 +3581,81 @@ function onStudyViewStep() {
     updateNightWhisper();
 }
 
-function prev(fromSwipe) {
-    if (milestoneActiveKind) exitMilestoneShow(true);
+function onQuizPositionChanged(prevQ) {
+    const q = state.viewQuestions[state.index];
+    if (!q || q === prevQ) return;
+    if (state.typeFilter === 'all') saveSubjectProgress();
+    if (state.mode === 'study') onStudyViewStep();
+}
+
+function jumpToQuestion(ctx, index) {
+    if (!subjectReady || !Number.isInteger(index)) return;
+    if (ctx === 'wb') {
+        if (!state.wbPracticing || !state.wbViewQuestions[index]) return;
+        state.wbIndex = index;
+        renderWrongBookPracticeCard();
+        return;
+    }
+    if (!state.viewQuestions[index]) return;
+    const prevQ = state.viewQuestions[state.index];
     clearBookEndNote();
-    if (state.index > 0) {
-        state.index--;
-        if (state.typeFilter === 'all') saveSubjectProgress();
-        renderQuestion();
-        if (fromSwipe === true) pulseCardFade('questionCard');
-        if (state.mode === 'study') onStudyViewStep();
-        return;
-    }
-    const availChs = getActiveChapters();
-    const chIdx = availChs.indexOf(state.chapter);
-    if (chIdx > 0) {
-        const prevCh = availChs[chIdx - 1];
-        const prevList = getFilteredPool().filter(q => q.chapter === prevCh);
-        state.chapter = prevCh;
-        applyFilter(Math.max(0, prevList.length - 1));
-        if (state.typeFilter === 'all') saveSubjectProgress();
-        if (fromSwipe === true) pulseCardFade('questionCard');
-        if (state.mode === 'study') onStudyViewStep();
-    }
+    state.index = index;
+    renderQuestion();
+    onQuizPositionChanged(prevQ);
 }
 
-function next(fromSwipe) {
+function moveQuiz(step, fromSwipe) {
+    if (!subjectReady) return;
+    const prevQ = state.viewQuestions[state.index];
+    const target = state.index + step;
+    const chapters = getActiveChapters();
+    const nextChapter = chapters[chapters.indexOf(state.chapter) + step];
+    if (!state.viewQuestions[target] && !nextChapter) {
+        if (milestoneActiveKind) exitMilestoneShow();
+        if (step > 0 && prevQ) showBookEndNote();
+        else clearBookEndNote();
+        return;
+    }
     if (milestoneActiveKind) exitMilestoneShow(true);
-    if (state.index < state.viewQuestions.length - 1) {
-        clearBookEndNote();
-        state.index++;
-        if (state.typeFilter === 'all') saveSubjectProgress();
-        renderQuestion();
-        if (fromSwipe === true) pulseCardFade('questionCard');
-        if (state.mode === 'study') onStudyViewStep();
-        return;
+    if (state.viewQuestions[target]) {
+        jumpToQuestion('quiz', target);
+    } else {
+        state.chapter = nextChapter;
+        const count = getFilteredPool().filter(q => q.chapter === nextChapter).length;
+        applyFilter(step < 0 ? count - 1 : 0);
+        onQuizPositionChanged(prevQ);
     }
-    const availChs = getActiveChapters();
-    const chIdx = availChs.indexOf(state.chapter);
-    if (chIdx >= 0 && chIdx < availChs.length - 1) {
-        state.chapter = availChs[chIdx + 1];
-        applyFilter(0);
-        if (state.typeFilter === 'all') saveSubjectProgress();
-        if (fromSwipe === true) pulseCardFade('questionCard');
-        if (state.mode === 'study') onStudyViewStep();
-        return;
-    }
-    if (state.viewQuestions.length > 0) {
-        showBookEndNote();
-    }
+    if (fromSwipe === true) pulseCardFade('questionCard');
 }
 
+function prev(fromSwipe) { moveQuiz(-1, fromSwipe); }
+function next(fromSwipe) { moveQuiz(1, fromSwipe); }
+
+// 完全相同的题在随机池中只占一个位置。原编号、顺序及每次作答历史保持可查。
+function randomCandidates(pool, current) {
+    const key=q=>q.studyGroup || q.id;
+    const seen=new Set(current?[key(current)]:[]);
+    return pool.filter(q=>{
+        const group=key(q);
+        if(seen.has(group)) return false;
+        seen.add(group);
+        return true;
+    });
+}
 function randomOne() {
-    if (milestoneActiveKind) exitMilestoneShow(true);
+    if (!subjectReady) return;
     const pool = getFilteredPool();
+    if (milestoneActiveKind) exitMilestoneShow(pool.length > 1);
     if (pool.length > 1) {
         const curQ = state.viewQuestions[state.index];
-        let target = curQ;
-        while (target === curQ) {
-            target = pool[Math.floor(Math.random() * pool.length)];
-        }
+        const choices=randomCandidates(pool,curQ);
+        if(!choices.length) return;
+        const target=choices[Math.floor(Math.random()*choices.length)];
         state.chapter = target.chapter;
         const chList = pool.filter(q => q.chapter === target.chapter);
         const localIdx = Math.max(0, chList.findIndex(q => q.id === target.id));
         applyFilter(localIdx);
-        if (state.typeFilter === 'all') saveSubjectProgress();
-        if (state.mode === 'study') onStudyViewStep();
+        onQuizPositionChanged(curQ);
 
         if (!randomEggLocked) {
             const now = Date.now();
@@ -3477,6 +3669,7 @@ function randomOne() {
 }
 
 function switchPage(page) {
+    if (page !== 'quiz' && !subjectReady) return;
     if (milestoneActiveKind) exitMilestoneShow(true);
     state.page = page;
     const isQuiz = page === 'quiz';
@@ -3488,6 +3681,8 @@ function switchPage(page) {
         renderQuestion();
     } else {
         state.wbPracticing = false;
+        wbListPage = 0;
+        setNote('wbStatus', '');
         renderWrongBook();
     }
     updateNightWhisper();
@@ -3501,14 +3696,63 @@ function getWrongQuestionsAll() {
         .map(id => state.questionMap[id]);
 }
 
-function renderWrongBook() {
+function refreshAfterSync(before, after) {
+    const code = state.subject;
+    const prevWrong = before ? (before.wrongBooks || {})[code] || {} : state.wrongBook;
+    const prevHistory = before ? (before.history || {})[code] || {} : state.history;
+    const prevPos = before ? (before.progress || {})[code] || null : lastSavedPosition;
+    const current = state.viewQuestions[state.index];
+    const review = state.wbViewQuestions[state.wbIndex];
+    const differs = (a,b) => JSON.stringify(a) !== JSON.stringify(b);
+    loadWrongBookFromStorage();
+    loadHistoryFromStorage();
+    lastSavedPosition = loadSubjectProgress(code);
+    if (!subjectReady) return;
+    if (differs(prevPos, lastSavedPosition)) showRemoteProgress(lastSavedPosition);
+    const wrongChanged = differs(prevWrong, state.wrongBook);
+    const historyChanged = differs(prevHistory, state.history);
+    if (!wrongChanged && !historyChanged) return;
+    if (wrongChanged && getWrongQuestionsAll().length) justClearedWrongBook = false;
+
+    // 远端更新只使已判分的旧尝试失效。进行中的填空和多选仍由当前页面持有。
+    for (const answers of [state.answers, state.wbAnswers]) {
+        Object.keys(answers).forEach(id => {
+            if (answers[id].correct !== null && prevHistory[id] !== state.history[id]) delete answers[id];
+        });
+    }
+    const modal = document.getElementById('sheetModal');
+    if (modal && modal.classList.contains('open') && !milestoneActiveKind) closeSheetModal();
+    if (state.page === 'wrongbook') {
+        if (wrongChanged) {
+            const removed = state.wbPracticing && review && !state.wrongBook[review.id];
+            if (removed) setNote('wbStatus', '当前题已在其他设备移出错题本。');
+            renderWrongBook(state.wbPracticing && review ? review.id : null);
+        } else if (state.wbPracticing && review && prevHistory[review.id] !== state.history[review.id] && !state.wbAnswers[review.id]) {
+            renderWrongBookPracticeCard();
+        }
+    } else if (current && !milestoneActiveKind) {
+        const record = state.answers[current.id];
+        const changed = prevHistory[current.id] !== state.history[current.id] || !!prevWrong[current.id] !== !!state.wrongBook[current.id];
+        if (changed && (!record || record.correct !== null)) renderQuestion();
+    }
+    updateNightWhisper();
+}
+
+function renderWrongBook(anchorId) {
+    if (!subjectReady) return;
     const allWrong = getWrongQuestionsAll();
+    const unavailable = Object.keys(state.wrongBook).length - allWrong.length;
+    setNote('wbUnavailable', unavailable ? '另有 ' + unavailable + ' 条旧题号已单独保留，不参与重刷或清空。' : '');
     const counts = {};
     allWrong.forEach(q => { counts[q.chapter] = (counts[q.chapter] || 0) + 1; });
     if (state.wbChapter !== 'all' && !counts[state.wbChapter]) state.wbChapter = 'all';
 
     const filtered = state.wbChapter === 'all' ? allWrong : allWrong.filter(q => q.chapter === state.wbChapter);
     state.wbViewQuestions = filtered;
+    if (anchorId) {
+        const currentIndex = filtered.findIndex(q => q.id === anchorId);
+        if (currentIndex >= 0) state.wbIndex = currentIndex;
+    }
 
     const toolbar = document.getElementById('wbToolbar');
     const toggleBtn = document.getElementById('wbPracticeToggleBtn');
@@ -3550,7 +3794,11 @@ function renderWrongBook() {
         listArea.style.display = 'none';
         if (state.wbIndex >= filtered.length) state.wbIndex = filtered.length - 1;
         if (state.wbIndex < 0) state.wbIndex = 0;
-        renderWrongBookPracticeCard();
+        if (anchorId && filtered[state.wbIndex].id === anchorId && state.wbAnswers[anchorId] && state.wbAnswers[anchorId].correct === null) {
+            if (inlineJumpCtx !== 'wb') renderNumMeta('wb');
+        } else {
+            renderWrongBookPracticeCard();
+        }
     } else {
         toggleBtn.textContent = `重刷 ${filtered.length} 题 →`;
         autoRemoveWrap.style.display = 'none';
@@ -3562,7 +3810,11 @@ function renderWrongBook() {
 
 function renderWrongBookList(list) {
     const listArea = document.getElementById('wbListArea');
-    listArea.innerHTML = list.map((q) => {
+    const pageSize = 40;
+    const lastPage = Math.max(0, Math.ceil(list.length / pageSize) - 1);
+    wbListPage = Math.min(wbListPage, lastPage);
+    const start = wbListPage * pageSize;
+    listArea.innerHTML = list.slice(start, start + pageSize).map((q) => {
         const info = state.wrongBook[q.id] || { count: 1, lastWrong: '' };
         const ansText = formatCorrectAnswer(q);
         const lastWrong = info.lastWrong || '';
@@ -3600,6 +3852,20 @@ function renderWrongBookList(list) {
             </div>
         `;
     }).join('');
+    if (!lastPage) return;
+    const nav = document.createElement('div');
+    nav.className = 'wb-page-nav';
+    nav.innerHTML = `<button class="wb-link-btn" type="button" ${wbListPage ? '' : 'disabled'}>上一页</button>
+        <span>${wbListPage + 1} / ${lastPage + 1}</span>
+        <button class="wb-link-btn" type="button" ${wbListPage === lastPage ? 'disabled' : ''}>下一页</button>`;
+    nav.querySelectorAll('button').forEach((btn, i) => {
+        btn.onclick = () => {
+            wbListPage = Math.max(0, Math.min(lastPage, wbListPage + (i ? 1 : -1)));
+            renderWrongBookList(state.wbViewQuestions);
+            listArea.scrollIntoView({block: 'start'});
+        };
+    });
+    listArea.appendChild(nav);
 }
 
 function removeWrongFromList(qId) {
@@ -3607,7 +3873,7 @@ function removeWrongFromList(qId) {
     removeWrongQuestion(qId);
     delete state.wbAnswers[qId];
     if (hadWrong && getWrongQuestionsAll().length === 0) {
-        justClearedWrongBook = true;
+        markWrongBookCleared();
     }
     renderWrongBook();
     updateNightWhisper();
@@ -3617,12 +3883,13 @@ function clearAllWrongBook() {
     const count = getWrongQuestionsAll().length;
     if (count === 0) return;
     if (!confirm(`确定要清空【${currentSubjectInfo().name}】全部 ${count} 道错题记录吗？此操作不可撤销。`)) return;
-    state.wrongBook = {};
+    const visibleIds = getWrongQuestionsAll().map(q => q.id);
+    visibleIds.forEach(id => { delete state.wrongBook[id]; });
     state.wbAnswers = {};
     state.wbPracticing = false;
     state.wbChapter = 'all';
-    justClearedWrongBook = true;
-    saveWrongBookToStorage();
+    markWrongBookCleared();
+    saveWrongBookToStorage('clear', visibleIds);
     renderWrongBook();
     updateNightWhisper();
 }
@@ -3642,6 +3909,7 @@ function renderWrongBookPracticeCard() {
     const card = document.getElementById('wbQuestionCard');
     if (!state.wbViewQuestions.length) { renderWrongBook(); return; }
     const q = state.wbViewQuestions[state.wbIndex];
+    if (!q) { renderWrongBook(); return; }
     const chEl = document.getElementById('wbChapterLabel');
     renderNumMeta('wb');
     if (chEl) chEl.textContent = shortChapterName(q.chapter);
@@ -3649,9 +3917,9 @@ function renderWrongBookPracticeCard() {
     card.innerHTML = renderQuestionBodyHtml(q, record, 'practice', 'wb');
 }
 
-function wbSelectOption(val) {
-    const q = state.wbViewQuestions[state.wbIndex];
-    if (!q) return;
+function wbSelectOption(val, id, generation = subjectLoadRequestId) {
+    const q = activeQuestion('wb');
+    if (!q || !isActiveQuestion('wb', id || q.id, generation)) return;
     if (!state.wbAnswers[q.id]) state.wbAnswers[q.id] = { userAns: q.type === 'multi' ? [] : null, correct: null };
     const rec = state.wbAnswers[q.id];
     if (q.type === 'single') {
@@ -3672,16 +3940,18 @@ function wbSelectOption(val) {
     renderWrongBookPracticeCard();
 }
 
-function wbSubmitAnswer() {
-    const q = state.wbViewQuestions[state.wbIndex];
-    if (!q) return;
+function wbSubmitAnswer(id, generation = subjectLoadRequestId) {
+    const q = activeQuestion('wb');
+    if (!q || !isActiveQuestion('wb', id || q.id, generation)) return;
     if (!state.wbAnswers[q.id]) state.wbAnswers[q.id] = { userAns: q.type === 'multi' ? [] : null, correct: null };
     const rec = state.wbAnswers[q.id];
     if (!evaluateAnswer(q, rec, 'wbFillInput')) return;
 
     state.wbAnswers[q.id] = rec;
+    if (state.answers[q.id] && state.answers[q.id].correct !== null) delete state.answers[q.id];
+    trackEvent('answer_review', state.subject, rec.correct ? '正确' : '错误');
     state.history[q.id] = rec.correct === true ? 1 : 0;
-    saveHistoryToStorage();
+    saveHistoryToStorage(q.id);
     recordTodaySubject(state.subject);
     if (rec.correct === false) {
         addWrongQuestion(q.id, formatUserAnswer(q, rec.userAns));
@@ -3695,7 +3965,7 @@ function wbSubmitAnswer() {
             removeWrongQuestion(q.id);
             delete state.wbAnswers[q.id];
             if (hadWrong && getWrongQuestionsAll().length === 0) {
-                justClearedWrongBook = true;
+                markWrongBookCleared();
             }
             renderWrongBook();
         } else {
@@ -3709,14 +3979,14 @@ function wbPrev() { if (state.wbIndex > 0) { state.wbIndex--; renderWrongBookPra
 function wbNext() { if (state.wbIndex < state.wbViewQuestions.length - 1) { state.wbIndex++; renderWrongBookPracticeCard(); } }
 function wbRandom() {
     if (state.wbViewQuestions.length > 1) {
-        let nextIdx = state.wbIndex;
-        while (nextIdx === state.wbIndex) nextIdx = Math.floor(Math.random() * state.wbViewQuestions.length);
-        state.wbIndex = nextIdx;
+        const choices=randomCandidates(state.wbViewQuestions,state.wbViewQuestions[state.wbIndex]);
+        if(!choices.length) return;
+        state.wbIndex=state.wbViewQuestions.indexOf(choices[Math.floor(Math.random()*choices.length)]);
         renderWrongBookPracticeCard();
     }
 }
 
-let currentAnnVersion = 7;
+let currentAnnVersion = 0;
 let currentAnnWx = 'starAlphaGarder';
 
 function getAnnSeenKey() {
@@ -3748,13 +4018,14 @@ function renderAnnouncement(ann) {
 }
 
 async function loadAnnouncement() {
+    if (!apiReady) return false;
     try {
-        if (window.location.protocol === 'file:') return;
-        const res = await fetch('/quiz/api/announcement');
-        if (!res.ok) return;
-        const data = await res.json();
+        const data = await cloudRequest('announcement');
+        if(!data || !Number(data.version)) return false;
         renderAnnouncement(data);
-    } catch (e) {}
+        try { localStorage.setItem('study_quiz_last_ann', JSON.stringify(data)); } catch(e) {}
+        return true;
+    } catch (e) { return false; }
 }
 
 /* ===== 反馈弹窗 ===== */
@@ -3768,7 +4039,7 @@ function openFeedbackModal() {
 function closeFeedbackModal() {
     const modal = document.getElementById('feedbackModal');
     if (modal) modal.classList.remove('open');
-    try { localStorage.setItem(getAnnSeenKey(), '1'); } catch (e) {}
+    try { if(currentAnnVersion) localStorage.setItem(getAnnSeenKey(), '1'); } catch (e) {}
 }
 
 function copyContactQq() {
@@ -3795,6 +4066,10 @@ async function submitFeedback() {
     if (status) { status.textContent = '提交中...'; status.className = 'modal-status'; }
 
     try {
+        if(!await ensureService()) {
+            if(status) { status.textContent='暂时无法提交，请保留内容，联网后在在线版重试。'; status.className='modal-status err'; }
+            return;
+        }
         const res = await fetch('/quiz/api/feedback', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -3807,7 +4082,7 @@ async function submitFeedback() {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         if (input) input.value = '';
         if (status) { status.textContent = '提交成功，感谢你的反馈！'; status.className = 'modal-status ok'; }
-        try { localStorage.setItem(getAnnSeenKey(), '1'); } catch (e) {}
+        try { if(currentAnnVersion) localStorage.setItem(getAnnSeenKey(), '1'); } catch (e) {}
         setTimeout(() => closeFeedbackModal(), 1000);
     } catch (e) {
         if (status) { status.textContent = '提交失败，请稍后重试或直接加微信：starAlphaGarder'; status.className = 'modal-status err'; }
@@ -3817,15 +4092,6 @@ async function submitFeedback() {
 }
 
 /* ===== 云备份与恢复弹窗 ===== */
-function getSavedSyncCode() {
-    try { return localStorage.getItem(SYNC_CODE_KEY) || ''; } catch (e) { return ''; }
-}
-
-function setSavedSyncCode(code) {
-    try { localStorage.setItem(SYNC_CODE_KEY, code); } catch (e) {}
-    renderSyncCodeBox();
-    try { syncV2Start(); } catch (e) {}
-}
 
 function setSyncStatus(msg, kind) {
     const el = document.getElementById('syncStatus');
@@ -3851,77 +4117,6 @@ function setSyncTab(tab) {
     }
 }
 
-let autoSyncDirty = false;
-let autoSyncTimer = null;
-let autoSyncFirstDirtyAt = 0;
-let autoSyncInFlight = false;
-let autoSyncChangeSeq = 0;
-let autoSyncRetryCount = 0;
-const AUTO_SYNC_MAX_RETRIES = 3;
-let lastSyncedPayloadStr = '';
-let lastSyncedAt = 0;
-
-const MAX_BACKUP_PAYLOAD_BYTES = 524288;
-
-function getUtf8ByteLength(text) {
-    try {
-        if (typeof TextEncoder === 'function') return new TextEncoder().encode(text).length;
-    } catch (e) {}
-    try { return unescape(encodeURIComponent(text)).length; } catch (e) { return text.length; }
-}
-
-function showBackupTooLargeStatus() {
-    const modal = document.getElementById('syncModal');
-    const saveTab = document.getElementById('syncTabSave');
-    if (modal && modal.classList.contains('open') && saveTab && saveTab.classList.contains('active')) {
-        setSyncStatus('云备份数据已超过 512 KiB，请清理部分历史记录后重试', 'err');
-    }
-}
-function hasMeaningfulBackupData(payload) {
-    const p = payload || collectAllBackupData();
-    const totalWrong = Object.values(p.wrongBooks || {}).reduce((acc, wb) => acc + Object.keys(wb).length, 0);
-    const totalHist = Object.values(p.history || {}).reduce((acc, h) => acc + (h && typeof h === 'object' ? Object.keys(h).length : 0), 0);
-    const totalProgress = Object.keys(p.progress || {}).length;
-    return totalWrong > 0 || totalHist > 0 || totalProgress > 0;
-}
-
-function formatSyncClock(ts) {
-    const d = new Date(ts);
-    return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-}
-
-function queueAutoBackup(delay) {
-    if (autoSyncTimer) clearTimeout(autoSyncTimer);
-    autoSyncTimer = setTimeout(() => {
-        autoSyncTimer = null;
-        // v2 接管自动同步，避免旧整包接口与增量接口双写。
-        try { syncV2Start(); syncV2QueueChanges(); syncV2SchedulePush(300); } catch (e) {}
-    }, Math.max(0, Number(delay) || 0));
-}
-
-function scheduleAutoBackup() {
-    if (window.location.protocol === 'file:') return;
-    autoSyncDirty = true;
-    autoSyncChangeSeq += 1;
-    autoSyncRetryCount = 0;
-    const now = Date.now();
-    if (!autoSyncFirstDirtyAt) autoSyncFirstDirtyAt = now;
-    const elapsed = now - autoSyncFirstDirtyAt;
-    queueAutoBackup(elapsed >= 20000 ? 300 : 5000);
-}
-
-async function runAutoBackup(useKeepalive) {
-    // 旧函数名保留给历史调用点，实际同步统一交给 v2 引擎。
-    try { syncV2Start(); syncV2QueueChanges(); await syncV2Push(); } catch (e) {}
-}
-
-function flushAutoBackupOnLeave() {
-    if (autoSyncTimer) {
-        clearTimeout(autoSyncTimer);
-        autoSyncTimer = null;
-    }
-    try { syncV2Start(); syncV2QueueChanges(); syncV2Push(true); } catch (e) {}
-}
 
 function renderSyncCodeBox() {
     const code = getSavedSyncCode();
@@ -3941,23 +4136,6 @@ function renderSyncCodeBox() {
     }
 }
 
-function openSyncModal() {
-    const modal = document.getElementById('syncModal');
-    setSyncTab('save');
-    renderSyncCodeBox();
-    if (modal) modal.classList.add('open');
-
-    const payload = collectAllBackupData();
-    const hasData = hasMeaningfulBackupData(payload);
-    const code = getSavedSyncCode();
-    if (hasData && (!code || autoSyncDirty)) {
-        uploadBackup(true);
-    } else if (code) {
-        setSyncStatus(lastSyncedAt ? `已自动同步 · ${formatSyncClock(lastSyncedAt)}` : '已开启自动同步，刷题后会自动更新', 'ok');
-    } else {
-        setSyncStatus('开始刷题后会自动保存到云端并生成同步码');
-    }
-}
 
 function closeSyncModal() {
     const modal = document.getElementById('syncModal');
@@ -4002,164 +4180,6 @@ function copySyncText() {
     copyTextWithFallback(code).then(ok => { if (ok) done(); });
 }
 
-function collectAllBackupData() {
-    const wrongBooks = {};
-    Object.keys(SUBJECTS).forEach(code => {
-        try {
-            const raw = localStorage.getItem(SUBJECTS[code].storageKey);
-            if (raw) {
-                const parsed = JSON.parse(raw);
-                if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) {
-                    wrongBooks[code] = parsed;
-                }
-            }
-        } catch (e) {}
-    });
-    let progress = {};
-    try {
-        const rawP = localStorage.getItem(PROGRESS_STORAGE_KEY);
-        if (rawP) progress = JSON.parse(rawP) || {};
-    } catch (e) {}
-    let history = {};
-    try {
-        const rawH = localStorage.getItem(ANSWER_HISTORY_KEY);
-        if (rawH) history = JSON.parse(rawH) || {};
-    } catch (e) {}
-    return { wrongBooks, progress, history };
-}
-
-function applyBackupData(data) {
-    if (!data || typeof data !== 'object') return 0;
-    let restoredCount = 0;
-    const wrongBooks = data.wrongBooks || {};
-    Object.keys(SUBJECTS).forEach(code => {
-        const incoming = wrongBooks[code];
-        if (!incoming || typeof incoming !== 'object') return;
-        let current = {};
-        try {
-            const raw = localStorage.getItem(SUBJECTS[code].storageKey);
-            if (raw) current = JSON.parse(raw) || {};
-        } catch (e) {}
-        Object.keys(incoming).forEach(qid => {
-            const item = incoming[qid];
-            if (!item || typeof item !== 'object') return;
-            if (!current[qid]) {
-                current[qid] = item;
-                restoredCount++;
-            } else {
-                const cCur = current[qid].count !== undefined ? Number(current[qid].count) : 1;
-                const cInc = item.count !== undefined ? Number(item.count) : 1;
-                const mergedCount = Math.max(cCur, cInc);
-                current[qid] = {
-                    count: mergedCount,
-                    manual: mergedCount === 0 && Boolean(current[qid].manual || item.manual),
-                    lastWrong: item.lastWrong || current[qid].lastWrong || '',
-                    updatedAt: Math.max(Number(current[qid].updatedAt || 0), Number(item.updatedAt || 0))
-                };
-            }
-        });
-        try { localStorage.setItem(SUBJECTS[code].storageKey, JSON.stringify(current)); } catch (e) {}
-    });
-
-    if (data.progress && typeof data.progress === 'object') {
-        let curP = {};
-        try {
-            const rawP = localStorage.getItem(PROGRESS_STORAGE_KEY);
-            if (rawP) curP = JSON.parse(rawP) || {};
-        } catch (e) {}
-        Object.keys(data.progress).forEach(code => {
-            if (data.progress[code]) curP[code] = data.progress[code];
-        });
-        try { localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(curP)); } catch (e) {}
-    }
-
-    if (data.history && typeof data.history === 'object') {
-        let curH = {};
-        try {
-            const rawH = localStorage.getItem(ANSWER_HISTORY_KEY);
-            if (rawH) curH = JSON.parse(rawH) || {};
-        } catch (e) {}
-        Object.keys(data.history).forEach(code => {
-            const incoming = data.history[code];
-            if (!incoming || typeof incoming !== 'object') return;
-            if (!curH[code] || typeof curH[code] !== 'object') curH[code] = {};
-            Object.keys(incoming).forEach(qid => {
-                if (incoming[qid] === 1 || incoming[qid] === 0) {
-                    if (curH[code][qid] === undefined) curH[code][qid] = incoming[qid];
-                }
-            });
-        });
-        try { localStorage.setItem(ANSWER_HISTORY_KEY, JSON.stringify(curH)); } catch (e) {}
-    }
-
-    loadWrongBookFromStorage();
-    loadHistoryFromStorage();
-    if (state.allQuestions.length && state.chapters.length) {
-        const pos = resolveMigratedProgress(state.subject, state.allQuestions, state.chapters);
-        state.chapter = pos.chapter;
-        applyFilter(pos.index);
-    }
-    if (state.page === 'wrongbook') renderWrongBook();
-    return restoredCount;
-}
-
-async function uploadBackup(isAuto) {
-    if (autoSyncTimer) {
-        clearTimeout(autoSyncTimer);
-        autoSyncTimer = null;
-    }
-    const btn = document.getElementById('syncUploadBtn');
-    if (btn && btn.disabled) return;
-    if (btn) btn.disabled = true;
-    try {
-        const payload = collectAllBackupData();
-        if (!hasMeaningfulBackupData(payload)) {
-            if (!isAuto) setSyncStatus('当前还没有错题或刷题进度可备份哦', 'err');
-            return;
-        }
-        syncV2Start();
-        syncV2QueueChanges();
-        const ok = await syncV2Push();
-        if (!isAuto) setSyncStatus(ok ? '已同步到云端' : '同步失败，请稍后重试', ok ? 'ok' : 'err');
-        renderSyncCodeBox();
-    } catch (e) {
-        if (!isAuto) setSyncStatus('同步失败，请稍后重试', 'err');
-    } finally {
-        if (btn) btn.disabled = false;
-    }
-}
-
-async function restoreByCode(rawCode, fromUrl) {
-    const clean = (rawCode || '').trim().toUpperCase();
-    if (clean.length < 4) {
-        setSyncStatus('请输入正确的同步码', 'err');
-        return;
-    }
-    setSyncStatus('正在从云端拉取...');
-    try {
-        const ok = await syncV2Rebind(clean);
-        if (!ok) {
-            setSyncStatus('未找到该同步码对应的备份，请检查是否输入有误', 'err');
-            return;
-        }
-        lastSyncedPayloadStr = JSON.stringify(collectAllBackupData());
-        lastSyncedAt = Date.now();
-        autoSyncDirty = false;
-        autoSyncFirstDirtyAt = 0;
-        setSyncStatus('');
-        if (fromUrl) {
-            try {
-                const u = new URL(window.location.href);
-                u.searchParams.delete('sync');
-                window.history.replaceState({}, '', u.toString());
-            } catch (e) {}
-        } else {
-            closeSyncModal();
-        }
-    } catch (e) {
-        setSyncStatus('恢复失败，请稍后重试', 'err');
-    }
-}
 
 function restoreFromInput() {
     const inp = document.getElementById('syncCodeInput');
@@ -4230,35 +4250,48 @@ window.addEventListener('resize', () => {
     updateSheetModalTitle();
 });
 
-let currentNoticeId = 0;
-
+let currentNoticeId = 0, currentNoticeRevision = 0;
+const noticePrefix = 'study_quiz_ack_';
+async function submitNoticeAck(item) {
+    const key = noticePrefix + item.id;
+    try {
+        const res=await fetch('/quiz/api/notice/ack',{method:'POST',headers:{'Content-Type':'application/json'},
+            body:JSON.stringify(item),keepalive:true});
+        if(res.status===204) localStorage.removeItem(key);
+    } catch(e) {}
+}
+async function retryNotice() {
+    if(!apiReady || !navigator.onLine) return;
+    try {
+        for(const key of Object.keys(localStorage).filter(k=>k.startsWith(noticePrefix))) {
+            const item=JSON.parse(localStorage.getItem(key));
+            if(item && item.vid===getVisitorId()) await submitNoticeAck(item);
+        }
+    } catch(e) {}
+}
 function closeNoticeModal() {
-    const modal = document.getElementById('noticeModal');
-    if (modal) modal.classList.remove('open');
-    if (currentNoticeId > 0) {
-        const nid = currentNoticeId;
-        currentNoticeId = 0;
-        try {
-            fetch('/quiz/api/notice/ack', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ id: nid, vid: getVisitorId() }),
-                keepalive: true
-            }).catch(() => {});
-        } catch (e) {}
+    document.getElementById('noticeModal').classList.remove('open');
+    if(currentNoticeId>0) {
+        const item={id:currentNoticeId,revision:currentNoticeRevision,vid:getVisitorId()};
+        currentNoticeId=0;
+        try { localStorage.setItem(noticePrefix+item.id,JSON.stringify(item)); } catch(e) {}
+        submitNoticeAck(item);
     }
 }
 
 async function checkDirectNotice() {
     try {
-        if (window.location.protocol === 'file:') return false;
+        if (!apiReady) return false;
+        await retryNotice();
         const vid = getVisitorId();
         if (!vid || vid === 'anon') return false;
         const res = await fetch('/quiz/api/notice?vid=' + encodeURIComponent(vid));
         if (res.status !== 200) return false;
         const data = await res.json();
         if (!data || !data.id || !data.content) return false;
+        try { if(localStorage.getItem(noticePrefix+data.id)) return false; } catch(e) {}
         currentNoticeId = data.id;
+        currentNoticeRevision = data.revision || data.id;
         const tEl = document.getElementById('noticeModalTitle');
         const qWrap = document.getElementById('noticeQuoteWrap');
         const qEl = document.getElementById('noticeQuoteText');
@@ -4315,6 +4348,7 @@ function attachSwipeNav(elId, onPrev, onNext) {
 }
 
 document.addEventListener('keydown', (e) => {
+    if (e.defaultPrevented || e.isComposing || e.keyCode === 229) return;
     if (e.key === 'Escape') {
         if (milestoneActiveKind) { exitMilestoneShow(); return; }
         const sm = document.getElementById('sheetModal');
@@ -4331,8 +4365,11 @@ document.addEventListener('keydown', (e) => {
     }
 
     if (e.ctrlKey || e.metaKey || e.altKey || hasOpenModal()) return;
-    const tag = (document.activeElement && document.activeElement.tagName) ? document.activeElement.tagName.toUpperCase() : '';
-    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (!subjectReady) return;
+    const origin = e.target || document.activeElement;
+    const tag = origin && origin.tagName ? origin.tagName.toUpperCase() : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || (origin && origin.isContentEditable)) return;
+    if (e.key === 'Enter' && (tag === 'BUTTON' || tag === 'A')) return;
 
     const inQuiz = state.page === 'quiz';
     const inWbPractice = state.page === 'wrongbook' && state.wbPracticing;
@@ -4364,7 +4401,7 @@ document.addEventListener('keydown', (e) => {
     const q = inQuiz ? state.viewQuestions[state.index] : state.wbViewQuestions[state.wbIndex];
     if (!q) return;
 
-    if (e.key === 'Enter' && (q.type === 'multi' || q.type === 'fill')) {
+    if (!milestoneActiveKind && !e.repeat && e.key === 'Enter' && (q.type === 'multi' || q.type === 'fill')) {
         const rec = (inQuiz ? state.answers : state.wbAnswers)[q.id];
         if (!rec || rec.correct === null) {
             e.preventDefault();
@@ -4384,7 +4421,7 @@ document.addEventListener('keydown', (e) => {
         }
         return;
     }
-    if (keyMap[lower] !== undefined) {
+    if (!e.repeat && keyMap[lower] !== undefined) {
         const idx = keyMap[lower];
         if (q.type === 'judge') {
             if (idx === 0 || idx === 1) {
@@ -4400,385 +4437,648 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
-document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') flushAutoBackupOnLeave();
-});
-window.addEventListener('pagehide', flushAutoBackupOnLeave);
-
-
-/* ===== 完整双向云同步：操作队列、版本游标、冲突合并 ===== */
-const SYNC_V2_META_KEY = 'study_quiz_sync_meta_v2';
-const SYNC_V2_OPS_KEY = 'study_quiz_sync_ops_v2';
-const SYNC_V2_POLL_MS = 15000;
-const SYNC_V2_MAX_OPS = 500;
-let syncV2Started = false;
-let syncV2Pulling = false;
-let syncV2Pushing = false;
-let syncV2PullTimer = null;
-let syncV2PushTimer = null;
-let syncV2Channel = null;
-let syncV2EventsBound = false;
-
-function syncV2ReadMeta() {
-    let meta = {};
-    try { meta = JSON.parse(localStorage.getItem(SYNC_V2_META_KEY) || '{}') || {}; } catch (e) {}
-    if (!meta.schema) meta.schema = 2;
-    if (!meta.deviceId) meta.deviceId = getVisitorId();
-    if (!Number.isFinite(Number(meta.clock))) meta.clock = 0;
-    if (!Number.isFinite(Number(meta.cursor))) meta.cursor = 0;
-    if (!Number.isFinite(Number(meta.retryCount))) meta.retryCount = 0;
-    if (!Array.isArray(meta.pending)) meta.pending = [];
-    if (!Object.prototype.hasOwnProperty.call(meta, 'shadow')) meta.shadow = null;
-    return meta;
-}
-
-function syncV2WriteMeta(meta) {
-    try { localStorage.setItem(SYNC_V2_META_KEY, JSON.stringify(meta)); } catch (e) {}
-}
-
-function syncV2SaveOps(meta, ops) {
-    meta.pending = Array.isArray(ops) ? ops : [];
-    try { localStorage.setItem(SYNC_V2_OPS_KEY, JSON.stringify(meta.pending)); } catch (e) {}
-    syncV2WriteMeta(meta);
-}
-
-function syncV2CurrentCode() {
-    return getSavedSyncCode();
-}
-
-function syncV2NextVersion(meta) {
-    meta.clock = Number(meta.clock || 0) + 1;
-    return { clock: meta.clock, device_id: meta.deviceId || getVisitorId() };
-}
-
-function syncV2Records(payload) {
-    const records = {};
-    const p = payload || {};
-    Object.keys(p.wrongBooks || {}).forEach(subject => {
-        Object.keys(p.wrongBooks[subject] || {}).forEach(itemKey => {
-            records[`wrongBook|${subject}|${itemKey}`] = {
-                type: 'wrongBook', subject, itemKey, value: p.wrongBooks[subject][itemKey]
-            };
-        });
-    });
-    Object.keys(p.progress || {}).forEach(subject => {
-        records[`progress|${subject}|current`] = {
-            type: 'progress', subject, itemKey: 'current', value: p.progress[subject]
-        };
-    });
-    Object.keys(p.history || {}).forEach(subject => {
-        Object.keys(p.history[subject] || {}).forEach(itemKey => {
-            records[`history|${subject}|${itemKey}`] = {
-                type: 'history', subject, itemKey, value: p.history[subject][itemKey]
-            };
-        });
-    });
-    return records;
-}
-
-function syncV2PayloadClone(payload) {
-    try { return JSON.parse(JSON.stringify(payload || { wrongBooks: {}, progress: {}, history: {} })); }
-    catch (e) { return { wrongBooks: {}, progress: {}, history: {} }; }
-}
-
-function syncV2SetPayloadRecord(payload, record, deleted) {
-    const section = record.type === 'wrongBook' ? 'wrongBooks' : record.type === 'progress' ? 'progress' : 'history';
-    if (!payload[section] || typeof payload[section] !== 'object') payload[section] = {};
-    if (record.type === 'progress') {
-        if (deleted) delete payload[section][record.subject];
-        else payload[section][record.subject] = record.value;
-        return;
-    }
-    if (!payload[section][record.subject] || typeof payload[section][record.subject] !== 'object') payload[section][record.subject] = {};
-    if (deleted) delete payload[section][record.subject][record.itemKey];
-    else payload[section][record.subject][record.itemKey] = record.value;
-}
-
-function syncV2BuildOps(current, shadow, meta) {
-    const now = Date.now();
-    const currentRecords = syncV2Records(current);
-    const oldRecords = syncV2Records(shadow || {});
-    const keys = new Set([...Object.keys(currentRecords), ...Object.keys(oldRecords)]);
-    const ops = [];
-    keys.forEach(key => {
-        const cur = currentRecords[key];
-        const old = oldRecords[key];
-        const version = syncV2NextVersion(meta);
-        if (!cur && old) {
-            ops.push({ opId: `${meta.deviceId}:${meta.clock}`, type: old.type === 'wrongBook' ? 'wrong_remove' : 'delete', record_type: old.type, subject: old.subject, item_key: old.itemKey, clock: version.clock, device_id: version.device_id, updated_ts: now });
-            return;
-        }
-        if (!cur) return;
-        if (cur.value === undefined) return;
-        if (JSON.stringify(cur.value) === JSON.stringify(old && old.value)) return;
-        if (cur.type === 'wrongBook' && old && old.value && cur.value && Number(cur.value.count || 0) > Number(old.value.count || 0)) {
-            const delta = Number(cur.value.count || 0) - Number(old.value.count || 0);
-            ops.push({ opId: `${meta.deviceId}:${meta.clock}`, type: 'wrong_increment', record_type: 'wrongBook', subject: cur.subject, item_key: cur.itemKey, delta, manual: Boolean(cur.value.manual), lastWrong: cur.value.lastWrong || '', clock: version.clock, device_id: version.device_id, updated_ts: now });
-            if (Boolean(cur.value.manual) !== Boolean(old.value.manual)) {
-                const v2 = syncV2NextVersion(meta);
-                ops.push({ opId: `${meta.deviceId}:${meta.clock}`, type: 'wrong_set', record_type: 'wrongBook', subject: cur.subject, item_key: cur.itemKey, value: cur.value, clock: v2.clock, device_id: v2.device_id, updated_ts: now });
+// 学习数据和出站队列采用同一笔 IndexedDB 事务。每个同步空间保留独立的队列和游标。
+const cloudSite = location.protocol !== 'file:' &&
+    ['study.b1ank.cn','127.0.0.1','localhost','[::1]'].includes(location.hostname);
+const cloneStudy = v => JSON.parse(JSON.stringify(v));
+const emptyStudy = () => ({wrongBooks:{},history:{},progress:{}});
+const ownStudy = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
+const plainStudy = o => !!o && typeof o === 'object' && !Array.isArray(o);
+const studyId = () => Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(16).padStart(8,'0')).join('');
+const studyKey = op => [op.record_type,op.subject,op.item_key].join('|');
+const studySize = data => new TextEncoder().encode(JSON.stringify(data)).length;
+const studyTypes = {wrongBook:'wrongBooks',history:'history',progress:'progress'};
+const newSpace = code => ({code, cursor:0, base:emptyStudy(), pending:[], conflicts:[], confirmed:{}, flight:null, requestId:studyId()});
+let studyDB, ledger, studyChannel, studyView = emptyStudy(), unsaved = [], diskError = false, writeTask;
+let syncTask, pushTimer, firstDirty = 0, retryAt = 0, attempts = 0, syncProblem = '', switching = false;
+let apiReady = false, serviceAbsent = !cloudSite, syncStarted = false, pendingRefresh = false;
+const activeSpace = (book=ledger) => book && book.spaces[book.active];
+function getSavedSyncCode() { return activeSpace()?.code || ''; }
+function collectAllBackupData() { return cloneStudy(studyView); }
+function checkStudy(ok) { if (!ok) throw new Error('inconsistent learning data'); }
+function checkedStudy(data) {
+    checkStudy(plainStudy(data));
+    const out = emptyStudy();
+    for (const section of Object.keys(out)) {
+        const part = data[section] === undefined ? {} : data[section];
+        checkStudy(plainStudy(part));
+        for (const [subject,items] of Object.entries(part)) {
+            checkStudy(ownStudy(SUBJECTS,subject) && plainStudy(items));
+            if (section !== 'progress') for (const [id,val] of Object.entries(items)) {
+                checkStudy(id && !id.includes('|') && !ownStudy(Object.prototype,id) &&
+                    (section === 'history' ? [0,1].includes(val) : plainStudy(val) && Number.isSafeInteger(Number(val.count || 0)) && Number(val.count || 0)>=0));
             }
-            return;
+            out[section][subject] = items;
         }
-        ops.push({ opId: `${meta.deviceId}:${meta.clock}`, type: cur.type === 'wrongBook' ? 'wrong_set' : cur.type === 'progress' ? 'progress_set' : 'history_set', record_type: cur.type, subject: cur.subject, item_key: cur.itemKey, value: cur.value, clock: version.clock, device_id: version.device_id, updated_ts: now });
-    });
-    return ops;
-}
-
-function syncV2QueueChanges() {
-    const code = syncV2CurrentCode();
-    if (!code) return;
-    const meta = syncV2ReadMeta();
-    meta.code = code;
-    const current = collectAllBackupData();
-    const fresh = syncV2BuildOps(current, meta.shadow || {}, meta);
-    if (!fresh.length) {
-        syncV2WriteMeta(meta);
-        return;
     }
-    const pending = Array.isArray(meta.pending) ? meta.pending.slice() : [];
-    fresh.forEach(op => {
-        const same = item => item.record_type === op.record_type && item.subject === op.subject && item.item_key === op.item_key;
-        if (op.type === 'wrong_increment') {
-            const existing = pending.find(item => same(item) && item.type === 'wrong_increment');
-            if (existing) existing.delta = Number(existing.delta || 0) + Number(op.delta || 0);
-            else pending.push(op);
-        } else {
-            for (let i = pending.length - 1; i >= 0; i -= 1) if (same(pending[i])) pending.splice(i, 1);
-            pending.push(op);
-        }
-    });
-    // shadow 立即推进到当前本地快照，避免下一次定时器把同一增量再次累计。
-    meta.shadow = current;
-    syncV2SaveOps(meta, pending);
+    return out;
 }
-
-function syncV2PendingKeys(meta) {
-    return new Set((meta.pending || []).map(op => `${op.record_type}|${op.subject}|${op.item_key}`));
-}
-
-function syncV2MergeRemote(remote) {
-    const meta = syncV2ReadMeta();
-    const beforeLocal = collectAllBackupData();
-    const baseShadow = syncV2PayloadClone(meta.shadow || beforeLocal);
-    let remoteState = syncV2PayloadClone(baseShadow);
-    if (remote.state === 'snapshot' && remote.data) {
-        remoteState = syncV2PayloadClone(remote.data);
-    } else if (remote.state === 'delta' && Array.isArray(remote.changes)) {
-        remote.changes.forEach(change => {
-            const record = { type: change.record_type, subject: change.subject, itemKey: change.item_key, value: change.value };
-            syncV2SetPayloadRecord(remoteState, record, Boolean(change.deleted));
-        });
+function applyStudy(data,op) {
+    const {record_type:type,subject,item_key:key}=op;
+    checkStudy(ownStudy(studyTypes,type) && ownStudy(SUBJECTS,subject) &&
+        typeof key==='string' && key && !ownStudy(Object.prototype,key));
+    const section=data[studyTypes[type]];
+    const map=type==='progress' ? section : (section[subject] ||= {});
+    const id=type==='progress' ? subject : key;
+    if (op.deleted || op.type==='wrong_remove') { delete map[id]; return; }
+    if (op.type==='wrong_increment') {
+        const old=map[id] || {};
+        map[id]={...old, count:Number(old.count || 0)+Number(op.delta || 1),manual:false,
+            lastWrong:op.lastWrong || old.lastWrong || '',updatedAt:op.updated_ts};
     } else {
-        return;
+        checkStudy(type==='history' ? [0,1].includes(op.value) : plainStudy(op.value));
+        map[id]=cloneStudy(op.value);
     }
-    const local = syncV2PayloadClone(beforeLocal);
-    const pendingKeys = syncV2PendingKeys(meta);
-    const remoteRecords = syncV2Records(remoteState);
-    const localRecords = syncV2Records(local);
-    Object.keys(remoteRecords).forEach(key => {
-        if (!pendingKeys.has(key)) {
-            const r = remoteRecords[key];
-            syncV2SetPayloadRecord(local, r, false);
+}
+function projected(space) {
+    const data=cloneStudy(space.base);
+    for(const op of space.pending) if (!op.legacyApplied) applyStudy(data,op);
+    return data;
+}
+function studyOp(type,subject,key,value,rev) {
+    const op={type,subject,item_key:key,record_type:type.split('_')[0],base_revision:rev,
+        opId:studyId(),clock:Date.now(),updated_ts:Date.now()};
+    if (op.record_type==='wrong') op.record_type='wrongBook';
+    if (type==='wrong_increment') { op.delta=1; op.lastWrong=value?.lastWrong || ''; }
+    else if (type!=='wrong_remove') op.value=cloneStudy(value);
+    return op;
+}
+// 只枚举输入中明确存在的值。缺键永远不等于删除。
+function copyStudyEntries(space,source,against,changed=false) {
+    let added=0, conflicts=0;
+    const queued=new Set(space.pending.map(studyKey));
+    for (const [type,section] of Object.entries(studyTypes)) {
+        for(const [sub,entries] of Object.entries(source[section])) {
+            const progress=type==='progress';
+            const other=against[section][sub];
+            for(const [id,value] of Object.entries(progress ? {current:entries} : entries)) {
+                const prev=progress ? other : other?.[id];
+                if (prev!==undefined) {
+                    if(JSON.stringify(prev)===JSON.stringify(value)) continue;
+                    if(!changed) { conflicts++; continue; }
+                }
+                if (queued.has([type,sub,id].join('|'))) continue;
+                const op=studyOp(type==='wrongBook'?'wrong_set':type+'_set',sub,id,value,space.cursor);
+                space.pending.push(op); added++;
+            }
         }
-    });
-    Object.keys(localRecords).forEach(key => {
-        if (!remoteRecords[key] && !pendingKeys.has(key)) {
-            const r = localRecords[key];
-            syncV2SetPayloadRecord(local, r, true);
-        }
-    });
-    syncV2WritePayload(local);
-    meta.shadow = remoteState;
-    meta.cursor = Math.max(Number(meta.cursor || 0), Number(remote.revision || 0));
-    meta.retryCount = 0;
-    syncV2WriteMeta(meta);
-    loadWrongBookFromStorage();
-    loadHistoryFromStorage();
-    if (state.page === 'wrongbook') renderWrongBook();
-    else if (state.page === 'quiz' && state.viewQuestions.length) renderQuestion();
-}
-
-function syncV2WritePayload(payload) {
-    Object.keys(SUBJECTS).forEach(code => {
-        const key = SUBJECTS[code].storageKey;
-        const value = payload.wrongBooks && payload.wrongBooks[code] ? payload.wrongBooks[code] : {};
-        try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
-    });
-    try { localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(payload.progress || {})); } catch (e) {}
-    try { localStorage.setItem(ANSWER_HISTORY_KEY, JSON.stringify(payload.history || {})); } catch (e) {}
-}
-
-async function syncV2CreateIfNeeded() {
-    if (syncV2CurrentCode()) return true;
-    if (!navigator.onLine) return false;
-    const snapshot = collectAllBackupData();
-    const meaningful = hasMeaningfulBackupData(snapshot);
-    if (!meaningful) return false;
-    try {
-        const meta = syncV2ReadMeta();
-        const res = await fetch('/quiz/api/sync/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ device_id: meta.deviceId, snapshot }) });
-        if (!res.ok) return false;
-        const result = await res.json();
-        setSavedSyncCode(result.code);
-        meta.code = result.code;
-        meta.cursor = Number(result.revision || 0);
-        meta.shadow = snapshot;
-        meta.pending = [];
-        syncV2SaveOps(meta, []);
-        return true;
-    } catch (e) { return false; }
-}
-
-async function syncV2Rebind(code) {
-    // 先验证远端同步码，成功后再覆盖本地绑定，避免输错码毁掉原绑定。
-    let remote;
-    try {
-        const res = await fetch('/quiz/api/sync/bootstrap?code=' + encodeURIComponent(code), { cache: 'no-store' });
-        if (!res.ok) return false;
-        remote = await res.json();
-    } catch (e) {
-        return false;
     }
-    const meta = syncV2ReadMeta();
-    const remoteSnapshot = syncV2PayloadClone(remote.data || { wrongBooks: {}, progress: {}, history: {} });
-    if (syncV2PullTimer) clearInterval(syncV2PullTimer);
-    syncV2PullTimer = null;
-    syncV2Started = false;
-    try { localStorage.setItem(SYNC_CODE_KEY, code); } catch (e) {}
-    meta.code = code;
-    meta.cursor = Number(remote.revision || 0);
-    meta.shadow = remoteSnapshot;
-    meta.pending = [];
-    meta.retryCount = 0;
-    syncV2SaveOps(meta, []);
+    return {added,conflicts};
+}
+function legacyStudy() {
+    const readJSON=(key,def={})=>{
+        const raw=localStorage.getItem(key);
+        return raw===null ? def : JSON.parse(raw);
+    };
+    const meta=readJSON('study_quiz_sync_meta_v2');
+    checkStudy(plainStudy(meta));
+    const code=(localStorage.getItem(SYNC_CODE_KEY)||'').trim().toUpperCase();
+    checkStudy(!code || /^[0-9A-Z]{4,12}$/.test(code));
+    const local=emptyStudy();
+    for (const sub of Object.keys(SUBJECTS)) local.wrongBooks[sub]=readJSON(SUBJECTS[sub].storageKey);
+    local.history=readJSON(ANSWER_HISTORY_KEY);
+    local.progress=readJSON(PROGRESS_STORAGE_KEY);
+    checkedStudy(local);
+    const space=newSpace(code);
+    const same=code && meta.code===code;
+    const extra=readJSON('study_quiz_sync_ops_v2',[]);
+    const queue=meta.pending===undefined ? extra : meta.pending;
+    if(Array.isArray(extra) && Array.isArray(queue) && meta.pending!==undefined) {
+        const ids=new Set(queue.map(op=>op?.opId));
+        for(const op of extra) if(!ids.has(op?.opId)) space.conflicts.push({op,reason:'旧队列副本待核对'});
+    }
+    checkStudy(Array.isArray(queue));
+    if (code) {
+        space.base=local;
+        space.bootstrap=true;
+        space.cursor=same && Number.isSafeInteger(meta.cursor) && meta.cursor>=0 ? meta.cursor : 0;
+    }
+    const seen=new Set();
+    for (const old of queue) {
+        if (!same || !old?.opId || seen.has(old.opId) ||
+            !['wrong_increment','wrong_set','progress_set','history_set'].includes(old.type)) {
+            space.conflicts.push({op:old,reason:'旧队列待核对'});
+            continue;
+        }
+        seen.add(old.opId);
+        space.pending.push({...old,legacyApplied:true,base_revision:space.cursor});
+    }
+    const shadow=same && meta.shadow ? checkedStudy(meta.shadow) : emptyStudy();
+    // 本机旧快照归属不明确时先单独保留，不把其他空间的数据当作当前空间的编辑。
+    if(code && meta.code && !same) {
+        space.conflicts.push({local,reason:'旧版同步码与队列空间不一致'});
+        space.base=emptyStudy();
+    } else if(!cloudSite && !code) space.base=local;
+    else copyStudyEntries(space,local,shadow,true);
+    return {schema:3,serial:0,deviceId:meta.deviceId || studyId(),active:'initial',epoch:studyId(),spaces:{initial:space}};
+}
+function paintSyncNote() {
+    const el=document.getElementById('saveWarning');
+    if (!el) return;
+    const n=activeSpace()?.conflicts.length || 0;
+    const msg=diskError ? '本地保存失败，云同步已暂停。请先导出记录，保留此页并重试。' :
+        syncProblem || (n ? '有 '+n+' 条记录需核对。已保留云端值，可导出本地记录。' : '');
+    if(diskError || syncProblem) setSyncStatus(msg,'err');
+    el.hidden=!msg;
+    el.querySelector('span').textContent=msg;
+    document.getElementById('dismissConflict').hidden=!!(diskError || syncProblem || !n);
+    document.getElementById('retrySave').hidden=!(diskError || syncProblem);
+}
+function displayStudy(book) {
+    if (ledger && book.serial<=ledger.serial && !pendingRefresh) return;
+    const before=studyView, old=ledger;
+    ledger=book;
+    const space=activeSpace();
+    studyView=projected(space);
+    for(const {slot,op} of unsaved) if(slot===book.active) applyStudy(studyView,op);
+    pendingRefresh=false;
+    const rebound=old && (old.epoch!==book.epoch);
+    if(rebound) {
+        syncProblem=''; attempts=retryAt=firstDirty=0;
+        clearTimeout(pushTimer);
+        if(space.pending.length && !switching) scheduleStudy();
+    }
+    if(old && old.active!==book.active) {
+        state.answers={}; state.wbAnswers={};
+        if(subjectReady) switchSubject(state.subject,true);
+    } else if(old && JSON.stringify(before)!==JSON.stringify(studyView)) {
+        refreshAfterSync(before,studyView);
+    }
     renderSyncCodeBox();
-    if (remote.data) applyBackupData(remote.data);
-    // 合并后再计算本地独有记录，它们会进入 pending 并上传。
-    syncV2QueueChanges();
-    syncV2Start();
-    syncV2SchedulePush(300);
-    return true;
+    paintSyncNote();
 }
-
-async function syncV2Bootstrap(code) {
+function studyTransaction(change,done) {
+    return new Promise((resolve,reject)=>{
+        const tx=studyDB.transaction('study',change?'readwrite':'readonly');
+        const store=tx.objectStore('study'), req=store.get('root');
+        let book,modified=false,problem;
+        req.onsuccess=()=>{
+            try {
+                book=req.result;
+                if (!book) { checkStudy(!!change && !ledger); book=legacyStudy(); modified=true; }
+                checkStudy(book.schema===3 && !!activeSpace(book) && Number.isSafeInteger(book.serial));
+                if(change && change(book)) modified=true;
+                if(modified) { book.serial++; store.put(book,'root'); }
+            } catch(e) { problem=e; tx.abort(); }
+        };
+        tx.onabort=()=>reject(problem || tx.error || new Error('storage aborted'));
+        tx.oncomplete=()=>{
+            try {
+                if(done) done();
+                displayStudy(book);
+                if(modified) {
+                    try {
+                        if(studyChannel) studyChannel.postMessage(book.serial);
+                        else localStorage.setItem('study_quiz_signal_v3',String(book.serial));
+                    } catch(e) {}
+                }
+                resolve(book);
+            } catch(e) { reject(e); }
+        };
+    }).catch(e=>{ diskError=true; paintSyncNote(); throw e; });
+}
+async function initStorage() {
     try {
-        const res = await fetch('/quiz/api/sync/bootstrap?code=' + encodeURIComponent(code), { cache: 'no-store' });
-        if (!res.ok) return false;
-        const remote = await res.json();
-        const meta = syncV2ReadMeta();
-        meta.code = code;
-        const remoteSnapshot = syncV2PayloadClone(remote.data || { wrongBooks: {}, progress: {}, history: {} });
-        if (remote.data) applyBackupData(remote.data);
-        meta.shadow = remoteSnapshot;
-        meta.cursor = Number(remote.revision || 0);
-        meta.pending = [];
-        syncV2SaveOps(meta, []);
-        syncV2QueueChanges();
-        syncV2SchedulePush(300);
+        if (!studyDB) studyDB=await new Promise((resolve,reject)=>{
+            const r=indexedDB.open('study_quiz_v3',1);
+            r.onupgradeneeded=()=>r.result.createObjectStore('study');
+            r.onsuccess=()=>resolve(r.result);
+            r.onerror=()=>reject(r.error);
+            r.onblocked=()=>reject(new Error('storage busy'));
+        });
+        await studyTransaction(()=>false);
+        if (!studyChannel && 'BroadcastChannel' in window) {
+            try {
+                studyChannel=new BroadcastChannel('study_quiz_v3');
+                studyChannel.onmessage=e=>{ if(e.data>ledger.serial && !diskError) studyTransaction().catch(()=>{}); };
+            } catch(e) {}
+        }
+        diskError=false;
         return true;
-    } catch (e) { return false; }
+    } catch(e) { diskError=true; paintSyncNote(); return false; }
 }
-
-async function syncV2Pull() {
-    const code = syncV2CurrentCode();
-    if (!code || syncV2Pulling || !navigator.onLine || document.hidden) return;
-    syncV2QueueChanges();
-    syncV2Pulling = true;
-    let pullAgain = false;
-    try {
-        const meta = syncV2ReadMeta();
-        const url = '/quiz/api/sync/pull?code=' + encodeURIComponent(code) + '&since=' + encodeURIComponent(Number(meta.cursor || 0)) + '&device_id=' + encodeURIComponent(meta.deviceId || getVisitorId());
-        const res = await fetch(url, { cache: 'no-store' });
-        if (!res.ok) return;
-        const remote = await res.json();
-        if (remote.state !== 'unchanged') syncV2MergeRemote(remote);
-        else { meta.cursor = Math.max(Number(meta.cursor || 0), Number(remote.revision || 0)); syncV2WriteMeta(meta); }
-        syncV2QueueChanges();
-        pullAgain = Boolean(remote.has_more);
-    } catch (e) {
-        const meta = syncV2ReadMeta();
-        meta.retryCount = Math.min(Number(meta.retryCount || 0) + 1, 6);
-        syncV2WriteMeta(meta);
-    } finally {
-        syncV2Pulling = false;
-        if (pullAgain && !document.hidden) setTimeout(() => syncV2Pull(), 0);
+function flushStudy() {
+    if (writeTask) return writeTask;
+    if (diskError || !ledger) return Promise.resolve(false);
+    if (!unsaved.length) return Promise.resolve(true);
+    writeTask=Promise.resolve().then(async()=>{
+        while(unsaved.length && !diskError) {
+            const pending=unsaved.slice();
+            await studyTransaction(book=>{
+                for(const {slot,op} of pending) {
+                    const space=book.spaces[slot || book.active];
+                    checkStudy(!!space);
+                    // 无云服务的静态版直接提交本地记录，不积累永久待发操作。
+                    if(serviceAbsent && !space.code && !space.pending.length) {
+                        applyStudy(space.base,op);
+                        continue;
+                    }
+                    const floor=space.confirmed[studyKey(op)] || 0;
+                    space.pending.push({...op,base_revision:Math.max(floor,op.base_revision)});
+                }
+                return true;
+            },()=>{unsaved.splice(0,pending.length);});
+        }
+        return !diskError;
+    }).catch(()=>false).finally(()=>{writeTask=null; if(unsaved.length && !diskError) flushStudy();});
+    return writeTask;
+}
+function saveStudy(type,subject,key,value) {
+    const space=activeSpace();
+    const op=studyOp(type,subject,key,value,space?.cursor || 0);
+    op.base_revision=Math.max(op.base_revision,space?.confirmed[studyKey(op)] || 0);
+    if(document.getElementById('syncStatus')?.classList.contains('ok')) setSyncStatus('有本地记录等待同步。');
+    unsaved.push({slot:ledger?.active,op});
+    applyStudy(studyView,op);
+    flushStudy();
+    scheduleStudy();
+}
+function loadWrongBookFromStorage() { state.wrongBook=cloneStudy(studyView.wrongBooks[state.subject] || {}); }
+function loadHistoryFromStorage() { state.history=cloneStudy(studyView.history[state.subject] || {}); }
+function loadSubjectProgress(code) { return cloneStudy(studyView.progress[code] || null); }
+function saveWrongBookToStorage(mode,ids) {
+    const type={increment:'wrong_increment',manual:'wrong_set',remove:'wrong_remove',clear:'wrong_remove'}[mode];
+    checkStudy(type);
+    for(const id of [].concat(ids)) saveStudy(type,state.subject,id,state.wrongBook[id]);
+}
+function saveHistoryToStorage(id) { saveStudy('history_set',state.subject,id,state.history[id]); }
+function saveSubjectProgress(code,chapter,index,silentNoSync) {
+    const sub=code || state.subject, ch=chapter || state.chapter, idx=Number.isInteger(index)?index:state.index;
+    if (!ch || silentNoSync) return;
+    const q=state.viewQuestions[idx];
+    const value={chapter:ch,index:idx,qid:q?.id,version:DATA_VERSION};
+    if(JSON.stringify(loadSubjectProgress(sub))!==JSON.stringify(value)) saveStudy('progress_set',sub,'current',value);
+    hideRemoteProgress();
+}
+function exportStudy() {
+    const legacy={};
+    if(!ledger) for(const key of [SYNC_CODE_KEY,ANSWER_HISTORY_KEY,PROGRESS_STORAGE_KEY,
+        'study_quiz_sync_meta_v2','study_quiz_sync_ops_v2',...Object.values(SUBJECTS).map(s=>s.storageKey)]) {
+        try { legacy[key]=localStorage.getItem(key); } catch(e) {}
     }
+    const blob=new Blob([JSON.stringify({version:3,data:studyView,unsaved,ledger,legacy},null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob), a=document.createElement('a');
+    a.href=url; a.download='StudyQuiz-'+new Date().toISOString().slice(0,10)+'.json';
+    a.click(); setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+async function retryStudy() {
+    if (diskError) {
+        const prior=ledger;
+        if(!await initStorage()) return;
+        if(!prior) {
+            for(const entry of unsaved) entry.slot=ledger.active;
+            pendingRefresh=true;
+            displayStudy(ledger);
+            if(subjectReady) switchSubject(state.subject,true);
+        }
+        await flushStudy();
+        paintSyncNote();
+    }
+    if(!diskError) setSyncStatus('');
+    if(!serviceAbsent && (getSavedSyncCode() || activeSpace()?.pending.length)) await syncNow(false,true);
+}
+function dismissConflicts() {
+    const slot=ledger.active, n=activeSpace().conflicts.length;
+    studyTransaction(book=>{
+        const s=book.spaces[slot];
+        (s.reviewed ||= []).push(...s.conflicts.splice(0,n));
+        return true;
+    }).catch(()=>{});
 }
 
-async function syncV2Push(useKeepalive = false) {
-    if (syncV2Pushing || !navigator.onLine) return false;
-    const code = syncV2CurrentCode();
-    if (!code) return await syncV2CreateIfNeeded();
-    syncV2QueueChanges();
-    const before = syncV2ReadMeta();
-    const batch = (before.pending || []).slice(0, SYNC_V2_MAX_OPS);
-    if (!batch.length) return true;
-    syncV2Pushing = true;
+// 一次只发送一个持久化批次，重试沿用完全相同的操作、基准和回执编号。
+function cloudError(status) { return Object.assign(new Error('sync unavailable'),{status}); }
+async function cloudRequest(path,body,leaving=false) {
+    const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),15000);
     try {
-        const mutationId = `${before.deviceId}:${Date.now()}:${Math.random().toString(36).slice(2)}`;
-        const res = await fetch('/quiz/api/sync/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, device_id: before.deviceId, mutation_id: mutationId, base_revision: Number(before.cursor || 0), ops: batch }), keepalive: Boolean(useKeepalive) });
-        if (!res.ok) return false;
-        await res.json();
-        const sent = new Set(batch.map(op => op.opId));
-        const latest = syncV2ReadMeta();
-        latest.pending = (latest.pending || []).filter(op => !sent.has(op.opId));
-        latest.retryCount = 0;
-        syncV2SaveOps(latest, latest.pending);
-        syncV2QueueChanges();
-        await syncV2Pull();
-        return true;
-    } catch (e) {
-        const latest = syncV2ReadMeta();
-        latest.retryCount = Math.min(Number(latest.retryCount || 0) + 1, 6);
-        syncV2WriteMeta(latest);
+        const response=await fetch('/quiz/api/'+path,{method:body?'POST':'GET',cache:'no-store',
+            headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,
+            keepalive:leaving,signal:controller.signal});
+        if(!response.ok) throw cloudError(response.status);
+        return await response.json();
+    } finally { clearTimeout(timer); }
+}
+let checkingService;
+async function ensureService() {
+    if(apiReady) return true;
+    if(serviceAbsent || !navigator.onLine) return false;
+    if(!checkingService) checkingService=cloudRequest('health').then(data=>{
+        apiReady=data?.ok===true && !!data.version;
+        return apiReady;
+    }).catch(e=>{
+        if([404,405].includes(e.status) && location.hostname!=='study.b1ank.cn') serviceAbsent=true;
         return false;
-    } finally {
-        syncV2Pushing = false;
-        if ((syncV2ReadMeta().pending || []).length) syncV2SchedulePush();
+    }).finally(()=>{ checkingService=null; });
+    return checkingService;
+}
+function sameBinding(book,epoch,code) {
+    return book.epoch===epoch && activeSpace(book).code===code;
+}
+function checkReply(data,code) {
+    checkStudy(data?.code===code && Number.isSafeInteger(data.revision) && data.revision>=0);
+}
+function getBatch(space,leaving) {
+    let count=0, size=512;
+    const limit=leaving?40000:256*1024;
+    for(const entry of space.pending) {
+        size+=studySize(entry)+1;
+        if(size>limit || count===500) break;
+        count++;
     }
+    if(!count && !leaving) throw cloudError(413);
+    return count && {id:studyId(),count,base:space.cursor};
 }
-
-function syncV2SchedulePush(delay) {
-    if (syncV2PushTimer) clearTimeout(syncV2PushTimer);
-    const meta = syncV2ReadMeta();
-    const fallback = Math.min(60000, 2000 * Math.pow(2, Math.max(0, Number(meta.retryCount || 0))));
-    syncV2PushTimer = setTimeout(() => { syncV2PushTimer = null; syncV2Push(); }, Number.isFinite(Number(delay)) ? delay : fallback);
-}
-
-function syncV2Start() {
-    if (syncV2Started) return;
-    const code = syncV2CurrentCode();
-    if (!code) return;
-    syncV2Started = true;
-    const meta = syncV2ReadMeta();
-    meta.code = code;
-    syncV2WriteMeta(meta);
-    if (!Number(meta.cursor)) syncV2Bootstrap(code);
-    else syncV2Pull();
-    syncV2PullTimer = setInterval(() => {
-        if (!document.hidden) { syncV2Pull(); syncV2Push(); }
-    }, SYNC_V2_POLL_MS);
-    if (!syncV2EventsBound) {
-        syncV2EventsBound = true;
-        window.addEventListener('focus', syncV2Pull);
-        window.addEventListener('online', () => { syncV2Pull(); syncV2Push(); });
-        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncV2Pull(); });
-        window.addEventListener('storage', event => {
-            if (event.key === SYNC_V2_META_KEY && event.newValue) {
-                loadWrongBookFromStorage();
-                loadHistoryFromStorage();
-                if (state.page === 'wrongbook') renderWrongBook();
+async function sendStudy(epoch,code,leaving) {
+    const s=activeSpace();
+    if(!s.flight) {
+        const batch=getBatch(s,leaving);
+        if(!batch) return false;
+        await studyTransaction(book=>{
+            if(!sameBinding(book,epoch,code)) return false;
+            const current=activeSpace(book);
+            if(current.flight || !current.pending.length || current.pending[0].opId!==s.pending[0].opId) return false;
+            current.flight=batch;
+            return true;
+        });
+    }
+    if(!sameBinding(ledger,epoch,code) || diskError || switching) return false;
+    const current=activeSpace(), batch=current.flight;
+    if(!batch) return false;
+    const ops=current.pending.slice(0,batch.count).map(({legacyApplied,...op})=>op);
+    const body={code,device_id:ledger.deviceId,mutation_id:batch.id,base_revision:batch.base,ops};
+    if(leaving && studySize(body)>42000) return false;
+    const ack=await cloudRequest('sync/push',body,leaving);
+    if(!sameBinding(ledger,epoch,code) || diskError) return false;
+    checkReply(ack,code);
+    checkStudy(Array.isArray(ack.results) && ack.results.length===ops.length);
+    ack.results.forEach((r,i)=>checkStudy(r.opId===ops[i].opId && studyKey(r)===studyKey(ops[i]) &&
+        ['applied','unchanged','duplicate','conflict'].includes(r.status) && typeof r.deleted==='boolean'
+        && Number.isSafeInteger(r.revision) && r.revision>=0 && r.revision<=ack.revision));
+    await studyTransaction(book=>{
+        const space=activeSpace(book);
+        if(!sameBinding(book,epoch,code) || space.flight?.id!==batch.id) return false;
+        checkStudy(ops.every((op,i)=>op.opId===space.pending[i].opId));
+        space.pending.splice(0,ops.length);
+        space.flight=null;
+        space.ackId=batch.id;
+        const advanced={};
+        ack.results.forEach((r,i)=>{
+            applyStudy(space.base,r);
+            if(r.status==='conflict') space.conflicts.push({op:ops[i],remote:r});
+            if(r.status==='applied' || r.status==='unchanged') {
+                const key=studyKey(r);
+                advanced[key]=space.confirmed[key]=r.revision;
             }
         });
-        if (typeof BroadcastChannel === 'function') {
-            try {
-                syncV2Channel = new BroadcastChannel('study_quiz_sync_v2');
-                syncV2Channel.onmessage = event => {
-                    if (event.data && event.data.type === 'changed' && !document.hidden) syncV2Pull();
-                };
-            } catch (e) {}
+        for(const op of space.pending) op.base_revision=Math.max(op.base_revision,advanced[studyKey(op)]||0);
+        // push 只能确认涉及的键。未拉取的其他设备版本仍须从原游标读取。
+        return true;
+    });
+    return sameBinding(ledger,epoch,code);
+}
+async function fetchStudy(epoch,code) {
+    const start=activeSpace();
+    let cursor=start.cursor, data;
+    do {
+        const url=start.bootstrap?'sync/bootstrap?code='+encodeURIComponent(code):
+            'sync/pull?code='+encodeURIComponent(code)+'&since='+cursor+'&device_id='+encodeURIComponent(ledger.deviceId);
+        const remote=await cloudRequest(url);
+        if(!sameBinding(ledger,epoch,code) || diskError || switching) return false;
+        checkReply(remote,code);
+        if(start.bootstrap || remote.state==='snapshot') {
+            checkStudy(plainStudy(remote.data) && Object.values(studyTypes).every(k=>plainStudy(remote.data[k])));
+            data=checkedStudy(remote.data);
+        } else if(remote.state==='unchanged') {
+            checkStudy(cursor===remote.revision);
+            if(cursor===start.cursor) return true;
+        } else {
+            checkStudy(remote.state==='delta' && Array.isArray(remote.changes) && remote.changes.length &&
+                remote.revision>cursor && remote.revision<=remote.server_revision);
+            if(!data) data=cloneStudy(start.base);
+            for(const change of remote.changes) {
+                checkStudy(typeof change.deleted==='boolean');
+                applyStudy(data,change);
+            }
         }
+        cursor=remote.revision;
+        if(!remote.has_more) break;
+        checkStudy(remote.state==='delta');
+    } while(true);
+    // 分页全部成功后一次提交。拉取期间产生的新事件保留在 pending 并重放。
+    await studyTransaction(book=>{
+        const space=activeSpace(book);
+        if(!sameBinding(book,epoch,code) || space.cursor!==start.cursor || space.flight ||
+            space.ackId!==start.ackId) return false;
+        space.base=data;
+        space.cursor=cursor;
+        space.confirmed={};
+        space.bootstrap=false;
+        return true;
+    });
+    return sameBinding(ledger,epoch,code);
+}
+async function syncRound(leaving,forced) {
+    if(diskError || switching || !await flushStudy()) return false;
+    await studyTransaction();
+    if(diskError || switching) return false;
+    let space=activeSpace(),epoch=ledger.epoch,code=space.code;
+    if(!code && !space.pending.length) return !forced;
+    if(!await ensureService()) throw cloudError(0);
+    if(!sameBinding(ledger,epoch,code) || switching || diskError) return false;
+    if(!code) {
+        const remote=await cloudRequest('sync/create',{device_id:ledger.deviceId,request_id:space.requestId,snapshot:emptyStudy()},leaving);
+        if(diskError || switching || !sameBinding(ledger,epoch,'')) return false;
+        checkStudy(/^[0-9A-Z]{6}$/.test(remote.code));
+        checkReply(remote,remote.code);
+        const nextEpoch=studyId();
+        await studyTransaction(book=>{
+            if(!sameBinding(book,epoch,'')) return false;
+            activeSpace(book).code=remote.code;
+            book.epoch=nextEpoch;
+            return true;
+        });
+        epoch=nextEpoch;
+        code=remote.code;
+    }
+    if(!sameBinding(ledger,epoch,code)) return false;
+    do {
+        while(activeSpace().pending.length) {
+            if(!await sendStudy(epoch,code,leaving)) return false;
+            if(leaving) return !activeSpace().pending.length;
+        }
+        if(leaving) return true;
+        if(!await fetchStudy(epoch,code) || !await flushStudy()) return false;
+    } while(!switching && sameBinding(ledger,epoch,code) && activeSpace().pending.length);
+    return sameBinding(ledger,epoch,code) && !diskError && !unsaved.length && !activeSpace().pending.length;
+}
+function scheduleStudy() {
+    if(serviceAbsent || diskError || !syncStarted || retryAt===Infinity) return;
+    if(!firstDirty) firstDirty=Date.now();
+    clearTimeout(pushTimer);
+    const wait=Math.max(0,retryAt-Date.now(),Math.min(5000,20000-(Date.now()-firstDirty)));
+    pushTimer=setTimeout(()=>syncNow(),wait);
+}
+async function syncNow(leaving=false,forced=false) {
+    if(!syncStarted || !ledger || diskError || switching || serviceAbsent || !navigator.onLine ||
+        (!forced && Date.now()<retryAt)) return false;
+    if(syncTask) {
+        if(!forced) return syncTask;
+        await syncTask;
+        if(syncTask) return syncTask;
+    }
+    const slot=ledger.active, epoch=ledger.epoch;
+    const run=()=>ledger.epoch===epoch && syncRound(leaving,forced);
+    const task=async()=>{
+        try {
+            const result=await (navigator.locks?.request ?
+                navigator.locks.request('study_quiz_send_v3',{ifAvailable:!forced},lock=>lock?run():false) : run());
+            if(slot!==ledger.active || (ledger.epoch!==epoch && !result)) return false;
+            if(result) {
+                retryAt=attempts=firstDirty=0;
+                syncProblem='';
+                clearTimeout(pushTimer);
+                if(activeSpace().pending.length || unsaved.length) scheduleStudy();
+            }
+            if(!result && !leaving && !switching && !diskError && !document.hidden && activeSpace().pending.length) {
+                clearTimeout(pushTimer);
+                pushTimer=setTimeout(()=>syncNow(),1200);
+            }
+            return result;
+        } catch(e) {
+            if(ledger?.active!==slot || diskError || serviceAbsent) return false;
+            clearTimeout(pushTimer);
+            if(e.status>=400 && e.status<500 && ![408,429].includes(e.status)) {
+                retryAt=Infinity;
+                syncProblem='云同步暂停（'+e.status+'），本地记录已保留。请核对同步码或导出记录。';
+            } else {
+                const wait=Math.min(120000,2000*Math.pow(2,Math.min(6,attempts++)));
+                retryAt=Date.now()+wait;
+                if(attempts>=2 && activeSpace().pending.length) syncProblem='暂时无法连接，学习记录已保存在本机，将自动重试。';
+                pushTimer=setTimeout(()=>syncNow(),wait+50);
+            }
+            return false;
+        } finally { paintSyncNote(); }
+    };
+    syncTask=task().finally(()=>{syncTask=null;});
+    return syncTask;
+}
+function openSyncModal() {
+    setSyncTab('save');
+    renderSyncCodeBox();
+    document.getElementById('syncModal').classList.add('open');
+    document.getElementById('mergeLocal').checked=true;
+    const msg=diskError?'请先导出记录并重试本地保存。':serviceAbsent?'当前为离线版，学习记录仅保存在本机。':
+        !navigator.onLine?'当前离线，联网后自动同步。':syncProblem || (activeSpace()?.pending.length?'有本地记录等待同步。':'已开启自动同步，刷题后会自动更新。');
+    setSyncStatus(msg);
+}
+async function uploadBackup() {
+    const btn=document.getElementById('syncUploadBtn');
+    btn.disabled=true;
+    setSyncStatus('同步中…');
+    try {
+        if(!diskError && !getSavedSyncCode() && !unsaved.length && !activeSpace()?.pending.length) {
+            setSyncStatus('还没有学习记录。先完成一道题再同步。'); return false;
+        }
+        const ok=await syncNow(false,true);
+        const conflicts=activeSpace()?.conflicts.length;
+        setSyncStatus(diskError?'本地保存失败，请先导出。':serviceAbsent?'当前版本仅支持本地学习。':
+            ok ? (conflicts?'同步完成，有记录待核对。':'已同步全部学习记录。') :
+            syncProblem || '尚未同步完成，记录保留在本机。',ok&&!conflicts?'ok':'err');
+        return ok;
+    } finally { btn.disabled=false; renderSyncCodeBox(); }
+}
+async function restoreByCode(raw,fromUrl=false) {
+    const code=String(raw || '').trim().toUpperCase();
+    const btn=document.getElementById('syncRestoreBtn');
+    if(switching) return false;
+    if(!/^[A-Z0-9]{4,12}$/.test(code)) {
+        if(fromUrl) { openSyncModal(); setSyncTab('load'); }
+        setSyncStatus('请输入有效的同步码。','err'); return false;
+    }
+    if(diskError || serviceAbsent || !navigator.onLine) { setSyncStatus('暂时无法恢复，请检查本地保存和网络。','err'); return false; }
+    if(code===getSavedSyncCode()) {
+        const ok=await syncNow(false,true);
+        if(ok) closeSyncModal(); else setSyncStatus('暂时无法同步，请稍后重试。','err');
+        return ok;
+    }
+    const merge=!fromUrl && document.getElementById('mergeLocal').checked;
+    switching=true;
+    btn.disabled=true;
+    setSyncStatus('正在读取云端记录…');
+    let success=false;
+    try {
+        if(!await flushStudy() || !await ensureService()) throw cloudError(0);
+        let summary;
+        const origin=ledger.epoch;
+        const remote=await cloudRequest('sync/bootstrap?code='+encodeURIComponent(code));
+        checkReply(remote,code);
+        const snapshot=checkedStudy(remote.data);
+        checkStudy(Object.values(studyTypes).every(k=>plainStudy(remote.data[k])));
+        if(!await flushStudy()) return false;
+        const nextEpoch=studyId();
+        await studyTransaction(book=>{
+            if(book.epoch!==origin) return false;
+            const prior=activeSpace(book);
+            let slot=Object.keys(book.spaces).find(k=>book.spaces[k].code===code);
+            if(!slot) {
+                slot=studyId();
+                const space=book.spaces[slot]=newSpace(code);
+                space.base=snapshot;
+                space.cursor=remote.revision;
+            }
+            const next=book.spaces[slot];
+            if(!next.pending.length) {
+                next.base=snapshot; next.cursor=remote.revision; next.confirmed={}; next.bootstrap=false;
+            }
+            if(merge) summary=copyStudyEntries(next,projected(prior),snapshot);
+            book.active=slot;
+            book.epoch=nextEpoch;
+            return true;
+        });
+        success=ledger.epoch===nextEpoch;
+        if(!success) throw cloudError(409);
+        closeSyncModal();
+        if(summary && (summary.added || summary.conflicts)) {
+            const msg='恢复完成，已加入 '+summary.added+' 条本机独有记录。'+
+                (summary.conflicts ? summary.conflicts+' 条同名记录沿用云端值。' : '');
+            setNote('mergeSummary',msg);
+            setTimeout(()=>{if(document.getElementById('mergeSummary').textContent===msg) setNote('mergeSummary','');},10000);
+        }
+        return true;
+    } catch(e) {
+        if(fromUrl) { openSyncModal(); setSyncTab('load'); }
+        setSyncStatus(e.status===404?'未找到同步码，原记录已保留。':'未能恢复，原记录已保留。请稍后重试。','err');
+        return false;
+    } finally {
+        switching=false; btn.disabled=false;
+        if(success && syncStarted) {
+            // 旧空间仍在等网络时，新空间的首次同步也必须得到调度。
+            const finish=()=>{ if(getSavedSyncCode()===code) syncNow(); };
+            if(syncTask) syncTask.then(finish);
+            else setTimeout(finish,0);
+        }
+    }
+}
+function beginStudySync() {
+    syncStarted=true;
+    const resume=async()=>{
+        if(document.hidden || diskError || switching || !ledger) return;
+        try { await studyTransaction(); } catch(e) { return; }
+        if(!serviceAbsent) { retryNotice(); syncNow(); }
+    };
+    const leave=()=>{ flushStudy(); if(unsaved.length || activeSpace()?.pending.length) syncNow(true); };
+    window.addEventListener('storage',e=>{ if(e.key==='study_quiz_signal_v3' && !studyChannel && !diskError) studyTransaction().catch(()=>{}); });
+    window.addEventListener('online',()=>{ if(retryAt!==Infinity) retryAt=0; resume(); });
+    window.addEventListener('focus',resume);
+    window.addEventListener('pageshow',e=>{if(e.persisted) resume();});
+    window.addEventListener('pagehide',leave);
+    document.addEventListener('visibilitychange',()=>document.hidden?leave():resume());
+    if(!serviceAbsent) {
+        setInterval(()=>{
+            if(!document.hidden && !diskError && (getSavedSyncCode() || activeSpace()?.pending.length)
+                && (!firstDirty || Date.now()-firstDirty>=20000)) syncNow();
+        },15000);
+        syncNow();
     }
 }
 
@@ -4790,23 +5090,37 @@ document.addEventListener('DOMContentLoaded', async () => {
     updateNightWhisper();
     setInterval(updateNightWhisper, 5 * 60 * 1000);
     printConsoleEasterEgg();
-    syncServerAnswerCount();
+    document.body.inert=true;
+    const init=initStorage();
+    const available=ensureService();
+    try { renderAnnouncement(JSON.parse(localStorage.getItem('study_quiz_last_ann'))); } catch(e) {}
+    const syncUrl=new URL(location.href);
+    const requested=syncUrl.searchParams.get('sync');
+    if(requested) {
+        syncUrl.searchParams.delete('sync');
+        try { history.replaceState({},'',syncUrl.toString()); } catch(e) {}
+    }
+    await init;
+    loadTotalAnswerCount();
+    if(requested && requested.toUpperCase()!==getSavedSyncCode()) {
+        if(await available && !diskError) await restoreByCode(requested,true);
+        else { openSyncModal(); setSyncTab('load'); setSyncStatus('暂时不能恢复，请联网后重试。','err'); }
+    }
+    document.body.inert=false;
     switchSubject(resolveInitialSubject(), true);
-    try { syncV2Start(); } catch (e) {}
-    try {
-        const params = new URLSearchParams(window.location.search);
-        const syncCode = params.get('sync');
-        if (syncCode) {
-            loadAnnouncement();
-            restoreByCode(syncCode, true);
-        } else {
-            const [hasNotice] = await Promise.all([checkDirectNotice(), loadAnnouncement()]);
-            if (!hasNotice && !localStorage.getItem(getAnnSeenKey())) {
-                setTimeout(openFeedbackModal, 350);
+    beginStudySync();
+    if(await available) {
+        if(state.subject) trackEvent('page_view',state.subject,'');
+        syncServerAnswerCount();
+        try {
+            const [direct,announced]=await Promise.all([checkDirectNotice(),loadAnnouncement()]);
+            if(!requested && !direct && announced && !diskError && !localStorage.getItem(getAnnSeenKey())) {
+                setTimeout(()=>{ if(!hasOpenModal()) openFeedbackModal(); },350);
             }
-        }
-    } catch (e) {}
+        } catch(e) {}
+    }
 });
+
 </script>
 </body>
 </html>

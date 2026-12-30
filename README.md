@@ -32,7 +32,11 @@ cd StudyQuiz
 python -m http.server 8000
 ```
 
-浏览器打开 `http://localhost:8000`。静态托管（GitHub Pages / Cloudflare Pages / Nginx）直接指向仓库根目录即可。
+浏览器打开 `http://localhost:8000`。静态托管时将站点根目录指向仓库即可。
+
+**离线使用**　完整解压后直接用浏览器打开 `index.html`，保留旁边的 `data/offline.js`。本地文件和纯静态部署可刷题并在浏览器保存记录，云同步等服务仅在配套服务可用时启用。不同浏览器、站点和本地文件的存储可能彼此独立，换路径、清除站点数据或退出隐私窗口前请注意备份。
+
+若看到保存失败提示，请先导出记录，保留当前页面并重试。导出文件可包含学习记录和同步码，请单独妥善保存，不要提交到仓库或分享。当前页面不支持一键导入导出的 JSON。
 
 ## 题库格式
 
@@ -57,7 +61,18 @@ python -m http.server 8000
 }
 ```
 
-`type` 支持 `single`、`multi`、`judge`、`fill`（后两者无 `options`）。增删科目修改 `index.html` 顶部的 `SUBJECTS` 即可。
+`type` 支持 `single`、`multi`、`judge`、`fill`（后两者无 `options`）。已有题目的 `id` 用于恢复进度和关联错题，请保持稳定。马原同章的精确重复题在随机抽题时只取一条，原始题号和历史保留。
+
+## 更新题库
+
+修改 `data/*.json` 后，更新 `index.html` 中的 `DATA_VERSION`，再用 Python 3.6 或更高版本生成题库清单与离线文件。只使用标准库。
+
+```bash
+python scripts/build_offline.py
+python scripts/build_offline.py --check
+```
+
+核对 `index.html` 中的 `QUESTION_BANK_MANIFEST`、`data/offline.js` 与五科 JSON 后一同发布。清单的 SHA-256 忽略 UTF-8 BOM 并将换行统一为 LF。`--check` 只检查生成文件的一致性，题目和答案仍需人工校对。增删科目时还需同步调整 `SUBJECTS`、题号校验、科目入口、生成脚本和相关测试。
 
 ## License
 
