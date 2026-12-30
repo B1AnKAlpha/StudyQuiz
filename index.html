@@ -1635,7 +1635,7 @@ footer .container {
     <div class="modal-card">
         <div class="modal-head">
             <div class="modal-title" id="noticeModalTitle">反馈已修复</div>
-            <button type="button" class="modal-close" aria-label="关闭弹窗" onclick="closeNoticeModal()">×</button>
+            <button type="button" class="modal-close" id="noticeCloseX" aria-label="关闭弹窗" onclick="closeNoticeModal()">×</button>
         </div>
         <div class="notice-quote" id="noticeQuoteWrap" style="display:none;">
             <div class="notice-quote-lbl">你之前的留言</div>
@@ -1644,7 +1644,7 @@ footer .container {
         <div class="notice-body" id="noticeBodyText"></div>
         <div class="notice-foot">
             <span class="notice-sign">仅向你展示一次</span>
-            <button type="button" class="modal-link-btn primary" onclick="closeNoticeModal()">知道了</button>
+            <button type="button" class="modal-link-btn primary" id="noticeCloseBtn" onclick="closeNoticeModal()">知道了</button>
         </div>
     </div>
 </div>
@@ -1694,12 +1694,15 @@ function getVisitorId() {
 function trackEvent(event, subject, detail) {
     try {
         if (!apiReady) return;
-        const payload = JSON.stringify({
+        const body = {
             vid: getVisitorId(),
             event: event,
             subject: subject || state.subject,
             detail: detail || ''
-        });
+        };
+        const syncCode = getSavedSyncCode();
+        if (syncCode) body.code = syncCode;
+        const payload = JSON.stringify(body);
         if (typeof fetch === 'function') {
             fetch('/quiz/api/event', {
                 method: 'POST',
@@ -4070,14 +4073,17 @@ async function submitFeedback() {
             if(status) { status.textContent='暂时无法提交，请保留内容，联网后在在线版重试。'; status.className='modal-status err'; }
             return;
         }
+        const fbBody = {
+            vid: getVisitorId(),
+            subject: state.subject,
+            content: text
+        };
+        const syncCode = getSavedSyncCode();
+        if (syncCode) fbBody.code = syncCode;
         const res = await fetch('/quiz/api/feedback', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                vid: getVisitorId(),
-                subject: state.subject,
-                content: text
-            })
+            body: JSON.stringify(fbBody)
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         if (input) input.value = '';
@@ -4251,7 +4257,38 @@ window.addEventListener('resize', () => {
 });
 
 let currentNoticeId = 0, currentNoticeRevision = 0;
+let noticeLockTimer = null, noticeUnlockAt = 0, lastNoticeCheckAt = 0, noticeChecking = false;
+const NOTICE_LOCK_SECONDS = 5;
+const NOTICE_POLL_COOLDOWN_MS = 10 * 60 * 1000;
 const noticePrefix = 'study_quiz_ack_';
+
+function clearNoticeLock() {
+    if (noticeLockTimer) { clearInterval(noticeLockTimer); noticeLockTimer = null; }
+    noticeUnlockAt = 0;
+    const btn = document.getElementById('noticeCloseBtn');
+    const xBtn = document.getElementById('noticeCloseX');
+    if (btn) { btn.disabled = false; btn.textContent = '知道了'; }
+    if (xBtn) { xBtn.disabled = false; xBtn.style.opacity = ''; xBtn.style.pointerEvents = ''; }
+}
+
+function startNoticeLock() {
+    clearNoticeLock();
+    noticeUnlockAt = Date.now() + NOTICE_LOCK_SECONDS * 1000;
+    const btn = document.getElementById('noticeCloseBtn');
+    const xBtn = document.getElementById('noticeCloseX');
+    const tick = () => {
+        const rem = Math.ceil((noticeUnlockAt - Date.now()) / 1000);
+        if (rem > 0) {
+            if (btn) { btn.disabled = true; btn.textContent = `知道了 (${rem}s)`; }
+            if (xBtn) { xBtn.disabled = true; xBtn.style.opacity = '0.28'; xBtn.style.pointerEvents = 'none'; }
+        } else {
+            clearNoticeLock();
+        }
+    };
+    tick();
+    noticeLockTimer = setInterval(tick, 250);
+}
+
 async function submitNoticeAck(item) {
     const key = noticePrefix + item.id;
     try {
@@ -4263,33 +4300,50 @@ async function submitNoticeAck(item) {
 async function retryNotice() {
     if(!apiReady || !navigator.onLine) return;
     try {
+        const curVid = getVisitorId();
+        const curCode = getSavedSyncCode() || '';
         for(const key of Object.keys(localStorage).filter(k=>k.startsWith(noticePrefix))) {
             const item=JSON.parse(localStorage.getItem(key));
-            if(item && item.vid===getVisitorId()) await submitNoticeAck(item);
+            if(item && (item.vid===curVid || (curCode && item.code===curCode))) await submitNoticeAck(item);
         }
     } catch(e) {}
 }
 function closeNoticeModal() {
+    if (currentNoticeId > 0 && Date.now() < noticeUnlockAt) return;
+    clearNoticeLock();
     document.getElementById('noticeModal').classList.remove('open');
     if(currentNoticeId>0) {
         const item={id:currentNoticeId,revision:currentNoticeRevision,vid:getVisitorId()};
+        const syncCode = getSavedSyncCode();
+        if (syncCode) item.code = syncCode;
         currentNoticeId=0;
         try { localStorage.setItem(noticePrefix+item.id,JSON.stringify(item)); } catch(e) {}
         submitNoticeAck(item);
     }
 }
 
-async function checkDirectNotice() {
+async function checkDirectNotice(force = false) {
+    if (noticeChecking) return false;
     try {
-        if (!apiReady) return false;
+        if (serviceAbsent || !navigator.onLine || document.hidden) return false;
+        if (!force && hasOpenModal()) return false;
+        const now = Date.now();
+        if (!force && lastNoticeCheckAt && now - lastNoticeCheckAt < NOTICE_POLL_COOLDOWN_MS) return false;
+        noticeChecking = true;
+        if (!await ensureService()) return false;
+        lastNoticeCheckAt = Date.now();
         await retryNotice();
         const vid = getVisitorId();
-        if (!vid || vid === 'anon') return false;
-        const res = await fetch('/quiz/api/notice?vid=' + encodeURIComponent(vid));
+        const syncCode = getSavedSyncCode() || '';
+        if ((!vid || vid === 'anon') && !syncCode) return false;
+        let url = '/quiz/api/notice?vid=' + encodeURIComponent(vid || '');
+        if (syncCode) url += '&code=' + encodeURIComponent(syncCode);
+        const res = await fetch(url, { cache: 'no-store' });
         if (res.status !== 200) return false;
         const data = await res.json();
         if (!data || !data.id || !data.content) return false;
         try { if(localStorage.getItem(noticePrefix+data.id)) return false; } catch(e) {}
+        if (hasOpenModal()) return false;
         currentNoticeId = data.id;
         currentNoticeRevision = data.revision || data.id;
         const tEl = document.getElementById('noticeModalTitle');
@@ -4303,10 +4357,15 @@ async function checkDirectNotice() {
             else { qWrap.style.display = 'none'; }
         }
         if (bEl) bEl.textContent = data.content;
-        if (modal) modal.classList.add('open');
+        if (modal) {
+            modal.classList.add('open');
+            startNoticeLock();
+        }
         return true;
     } catch (e) {
         return false;
+    } finally {
+        noticeChecking = false;
     }
 }
 
@@ -5038,6 +5097,7 @@ async function restoreByCode(raw,fromUrl=false) {
         success=ledger.epoch===nextEpoch;
         if(!success) throw cloudError(409);
         closeSyncModal();
+        if (!fromUrl) setTimeout(() => { checkDirectNotice(true); }, 250);
         if(summary && (summary.added || summary.conflicts)) {
             const msg='恢复完成，已加入 '+summary.added+' 条本机独有记录。'+
                 (summary.conflicts ? summary.conflicts+' 条同名记录沿用云端值。' : '');
@@ -5064,7 +5124,7 @@ function beginStudySync() {
     const resume=async()=>{
         if(document.hidden || diskError || switching || !ledger) return;
         try { await studyTransaction(); } catch(e) { return; }
-        if(!serviceAbsent) { retryNotice(); syncNow(); }
+        if(!serviceAbsent) { retryNotice(); syncNow(); checkDirectNotice(false); }
     };
     const leave=()=>{ flushStudy(); if(unsaved.length || activeSpace()?.pending.length) syncNow(true); };
     window.addEventListener('storage',e=>{ if(e.key==='study_quiz_signal_v3' && !studyChannel && !diskError) studyTransaction().catch(()=>{}); });
@@ -5113,7 +5173,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         if(state.subject) trackEvent('page_view',state.subject,'');
         syncServerAnswerCount();
         try {
-            const [direct,announced]=await Promise.all([checkDirectNotice(),loadAnnouncement()]);
+            const [direct,announced]=await Promise.all([checkDirectNotice(true),loadAnnouncement()]);
             if(!requested && !direct && announced && !diskError && !localStorage.getItem(getAnnSeenKey())) {
                 setTimeout(()=>{ if(!hasOpenModal()) openFeedbackModal(); },350);
             }
