@@ -1282,8 +1282,6 @@ footer .container {
 }
 
 /* 云备份弹窗内部分区 */
-#saveWarning[hidden], #saveWarning [hidden] { display:none; }
-#saveWarning:not([hidden]) { display:block; font-size:13px; line-height:1.75; padding-bottom:10px; }
 .sync-modal-card {
     max-width: 416px;
     padding: 22px 24px 20px;
@@ -1442,12 +1440,6 @@ footer .container {
         <div class="quiz-note" id="bankStatus" role="status"></div>
         <div class="quiz-note" id="remoteProgress" role="status"></div>
         <div id="mergeSummary" class="quiz-note" role="status"></div>
-        <div id="saveWarning" class="quiz-note" role="status" hidden>
-            <span></span>
-            <button type="button" class="wb-link-btn pri" onclick="exportStudy()">导出</button>
-            <button type="button" id="retrySave" class="wb-link-btn pri" onclick="retryStudy()">重试</button>
-            <button type="button" id="dismissConflict" class="wb-link-btn pri" onclick="dismissConflicts()">知道了</button>
-        </div>
         <!-- 刷题页面 -->
         <main id="quizPage" style="display:flex; flex-direction:column;">
             <div class="q-meta-bar" id="quizMetaBar">
@@ -1625,7 +1617,6 @@ footer .container {
             <label class="sync-desc"><input id="mergeLocal" type="checkbox" checked /> 同时上传本机独有的记录。同一题以云端为准。</label>
             <button type="button" class="sync-btn-pri" id="syncRestoreBtn" onclick="restoreFromInput()">恢复到本设备</button>
         </div>
-        <button type="button" class="wb-link-btn" onclick="exportStudy()">导出本机全部记录（含同步码，请妥善保管）</button>
         <div id="syncStatus" class="sync-status-line"></div>
     </div>
 </div>
@@ -4825,18 +4816,7 @@ function legacyStudy() {
     else copyStudyEntries(space,local,shadow,true);
     return {schema:3,serial:0,deviceId:meta.deviceId || studyId(),active:'initial',epoch:studyId(),spaces:{initial:space}};
 }
-function paintSyncNote() {
-    const el=document.getElementById('saveWarning');
-    if (!el) return;
-    const n=activeSpace()?.conflicts.length || 0;
-    const msg=diskError ? '本地保存失败，云同步已暂停。请先导出记录，保留此页并重试。' :
-        syncProblem || (n ? '有 '+n+' 条记录需核对。已保留云端值，可导出本地记录。' : '');
-    if(diskError || syncProblem) setSyncStatus(msg,'err');
-    el.hidden=!msg;
-    el.querySelector('span').textContent=msg;
-    document.getElementById('dismissConflict').hidden=!!(diskError || syncProblem || !n);
-    document.getElementById('retrySave').hidden=!(diskError || syncProblem);
-}
+function paintSyncNote() {}
 function displayStudy(book) {
     if (ledger && book.serial<=ledger.serial && !pendingRefresh) return;
     const before=studyView, old=ledger;
@@ -4962,41 +4942,6 @@ function saveSubjectProgress(code,chapter,index,silentNoSync) {
     const value={chapter:ch,index:idx,qid:q?.id,version:DATA_VERSION};
     if(JSON.stringify(loadSubjectProgress(sub))!==JSON.stringify(value)) saveStudy('progress_set',sub,'current',value);
     hideRemoteProgress();
-}
-function exportStudy() {
-    const legacy={};
-    if(!ledger) for(const key of [SYNC_CODE_KEY,ANSWER_HISTORY_KEY,PROGRESS_STORAGE_KEY,
-        'study_quiz_sync_meta_v2','study_quiz_sync_ops_v2',...Object.values(SUBJECTS).map(s=>s.storageKey)]) {
-        try { legacy[key]=localStorage.getItem(key); } catch(e) {}
-    }
-    const blob=new Blob([JSON.stringify({version:3,data:studyView,unsaved,ledger,legacy},null,2)],{type:'application/json'});
-    const url=URL.createObjectURL(blob), a=document.createElement('a');
-    a.href=url; a.download='StudyQuiz-'+new Date().toISOString().slice(0,10)+'.json';
-    a.click(); setTimeout(()=>URL.revokeObjectURL(url),2000);
-}
-async function retryStudy() {
-    if (diskError) {
-        const prior=ledger;
-        if(!await initStorage()) return;
-        if(!prior) {
-            for(const entry of unsaved) entry.slot=ledger.active;
-            pendingRefresh=true;
-            displayStudy(ledger);
-            if(subjectReady) switchSubject(state.subject,true);
-        }
-        await flushStudy();
-        paintSyncNote();
-    }
-    if(!diskError) setSyncStatus('');
-    if(!serviceAbsent && (getSavedSyncCode() || activeSpace()?.pending.length)) await syncNow(false,true);
-}
-function dismissConflicts() {
-    const slot=ledger.active, n=activeSpace().conflicts.length;
-    studyTransaction(book=>{
-        const s=book.spaces[slot];
-        (s.reviewed ||= []).push(...s.conflicts.splice(0,n));
-        return true;
-    }).catch(()=>{});
 }
 
 // 一次只发送一个持久化批次，重试沿用完全相同的操作、基准和回执编号。
@@ -5202,7 +5147,7 @@ async function syncNow(leaving=false,forced=false) {
             clearTimeout(pushTimer);
             if(e.status>=400 && e.status<500 && ![408,429].includes(e.status)) {
                 retryAt=Infinity;
-                syncProblem='云同步暂停（'+e.status+'），本地记录已保留。请核对同步码或导出记录。';
+                syncProblem='云同步暂停（'+e.status+'），本地记录已保留，请核对同步码。';
             } else {
                 const wait=Math.min(120000,2000*Math.pow(2,Math.min(6,attempts++)));
                 retryAt=Date.now()+wait;
@@ -5220,7 +5165,7 @@ function openSyncModal() {
     renderSyncCodeBox();
     document.getElementById('syncModal').classList.add('open');
     document.getElementById('mergeLocal').checked=true;
-    const msg=diskError?'请先导出记录并重试本地保存。':serviceAbsent?'当前为离线版，学习记录仅保存在本机。':
+    const msg=diskError?'暂时无法读取本地存储，请刷新页面重试。':serviceAbsent?'当前为离线版，学习记录仅保存在本机。':
         !navigator.onLine?'当前离线，联网后自动同步。':syncProblem || (activeSpace()?.pending.length?'有本地记录等待同步。':'已开启自动同步，刷题后会自动更新。');
     setSyncStatus(msg);
 }
@@ -5233,10 +5178,9 @@ async function uploadBackup() {
             setSyncStatus('还没有学习记录。先完成一道题再同步。'); return false;
         }
         const ok=await syncNow(false,true);
-        const conflicts=activeSpace()?.conflicts.length;
-        setSyncStatus(diskError?'本地保存失败，请先导出。':serviceAbsent?'当前版本仅支持本地学习。':
-            ok ? (conflicts?'同步完成，有记录待核对。':'已同步全部学习记录。') :
-            syncProblem || '尚未同步完成，记录保留在本机。',ok&&!conflicts?'ok':'err');
+        setSyncStatus(diskError?'暂时无法读取本地存储，请刷新页面重试。':serviceAbsent?'当前版本仅支持本地学习。':
+            ok ? '已同步全部学习记录。' :
+            syncProblem || '尚未同步完成，记录保留在本机。',ok?'ok':'err');
         return ok;
     } finally { btn.disabled=false; renderSyncCodeBox(); }
 }
