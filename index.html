@@ -2870,7 +2870,7 @@ function clearMilestoneFx() {
     }
 }
 
-function burstMilestoneConfetti(count) {
+function burstMilestoneConfetti(count, customColors) {
     const cv = document.getElementById('eggFxCanvas');
     if (!cv) return;
     const ctx = cv.getContext('2d');
@@ -2880,7 +2880,9 @@ function burstMilestoneConfetti(count) {
     cv.width = W * dpr;
     cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const colors = ['#246143', '#72cc9e', '#d97757', '#d4a373', '#a1a1aa', '#b83227'];
+    const colors = Array.isArray(customColors) && customColors.length
+        ? customColors
+        : ['#246143', '#72cc9e', '#d97757', '#d4a373', '#a1a1aa', '#b83227'];
     const parts = [];
     for (let i = 0; i < count; i++) {
         const left = i % 2 === 0;
@@ -3281,6 +3283,130 @@ function runMilestone1000ShowE(isPreview) {
     });
 }
 
+/* ----- 元旦专属：新年隐藏送分题 ----- */
+function getNewYearEggYear(now) {
+    const d = now || new Date();
+    const md = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const h = d.getHours();
+    if (md === '01-01') return d.getFullYear();
+    if (md === '12-31' && h >= 18) return d.getFullYear() + 1;
+    return 0;
+}
+
+function getNewYearSeenKey(year) {
+    return 'study_quiz_ny_seen_' + year;
+}
+
+let activeNewYearEggYear = 2027;
+
+function onNewYearEggPick() {
+    if (milestoneActiveKind !== 'ny' || !milestoneAwaitingPick) return;
+    milestoneAwaitingPick = false;
+    const year = activeNewYearEggYear || new Date().getFullYear();
+    const opts = document.querySelectorAll('#nyEggOpts .option');
+    opts.forEach(o => o.classList.add('correct'));
+    const ansSlot = document.getElementById('nyEggAnsSlot');
+    if (ansSlot) {
+        ansSlot.innerHTML =
+            `<div class="answer-box correct">` +
+                `<span class="ans-badge">✓ 新年第一题满分</span>` +
+                `<span>正确答案：<strong>ABCD（无条件成立）</strong></span>` +
+            `</div>` +
+            `<div class="egg-ans-detail">感谢陪 StudyQuiz 一起跨入 ${year} 年。愿你新的一年逢考必过，不止高分，也事事顺心。</div>` +
+            `<div class="egg-return-row">` +
+                `<button type="button" class="egg-return-btn" onclick="exitMilestoneShow()">收下祝福，继续刷题 →</button>` +
+            `</div>`;
+    }
+    burstMilestoneConfetti(96, ['#c84b31', '#e2b45a', '#d97757', '#246143', '#f3d58d', '#b83227']);
+}
+
+function runNewYearEggShow(isPreview, yearOverride) {
+    if (milestoneActiveKind || state.page !== 'quiz') return;
+    const card = document.getElementById('questionCard');
+    const numEl = document.getElementById('quizNumText');
+    if (!card) return;
+
+    const now = new Date();
+    const year = Number(yearOverride) || getNewYearEggYear(now) || now.getFullYear();
+    activeNewYearEggYear = year;
+    milestoneActiveKind = 'ny';
+    milestoneAwaitingPick = false;
+    clearBookEndNote();
+    if (!isPreview) {
+        markMilestoneSeen(getNewYearSeenKey(year));
+        trackEvent('milestone', state.subject, 'ny_' + year);
+    }
+
+    const skipBtn = document.getElementById('eggSkipBtn');
+    if (skipBtn) skipBtn.classList.add('show');
+
+    const schedule = (ms, fn) => {
+        const id = setTimeout(fn, ms);
+        milestoneTimers.push(id);
+    };
+
+    const isLateNight = now.getHours() >= 0 && now.getHours() < 5;
+    schedule(450, () => {
+        if (milestoneActiveKind !== 'ny') return;
+        if (numEl) numEl.textContent = `${year} / 01 / 01 · 新年特供`;
+        const qEl = card.querySelector('.q-text');
+        const origText = qEl ? qEl.textContent : '';
+        card.innerHTML =
+            `<div class="q-text" id="nyEggQText">${escapeHtml(origText)}</div>` +
+            `<div class="options" id="nyEggOpts"></div>` +
+            `<div id="nyEggAnsSlot"></div>`;
+
+        const liveQ = document.getElementById('nyEggQText');
+        const optsHost = document.getElementById('nyEggOpts');
+        let text = origText;
+        const eraseStep = Math.max(10, Math.min(24, Math.floor(680 / Math.max(1, text.length))));
+
+        function erase() {
+            if (milestoneActiveKind !== 'ny' || !liveQ) return;
+            if (text.length > 0) {
+                text = text.slice(0, -1);
+                liveQ.textContent = text + '▍';
+                schedule(eraseStep, erase);
+            } else {
+                const newQ = isLateNight
+                    ? `${year} 年第一天凌晨还在刷题的你，今年一定会收获哪些好运？（ ）`
+                    : `关于崭新的 ${year} 年，以下哪些判断是一定会实现的？（ ）`;
+                let pos = 0;
+                function typeIn() {
+                    if (milestoneActiveKind !== 'ny' || !liveQ) return;
+                    if (pos <= newQ.length) {
+                        liveQ.textContent = newQ.slice(0, pos) + (pos < newQ.length ? '▍' : '');
+                        pos++;
+                        schedule(38, typeIn);
+                    } else {
+                        const nyOpts = [
+                            { k: 'A', t: '期末思政课稳过，门门拿高分' },
+                            { k: 'B', t: '考场上背过的全考，蒙的全对' },
+                            { k: 'C', t: '新的一年少熬夜，平安顺遂、所愿皆得' },
+                            { k: 'D', t: '以上全部成立（新年送分题，点哪个都对）' }
+                        ];
+                        nyOpts.forEach((o, i) => {
+                            schedule(i * 150, () => {
+                                if (milestoneActiveKind !== 'ny' || !optsHost) return;
+                                const div = document.createElement('div');
+                                div.className = 'option egg-flip-in';
+                                div.innerHTML = `<div class="opt-label">${o.k}.</div><div>${o.t}</div>`;
+                                div.onclick = onNewYearEggPick;
+                                optsHost.appendChild(div);
+                                if (i === nyOpts.length - 1) {
+                                    milestoneAwaitingPick = true;
+                                }
+                            });
+                        });
+                    }
+                }
+                schedule(160, typeIn);
+            }
+        }
+        erase();
+    });
+}
+
 window.preview100 = function() {
     if (state.page !== 'quiz') switchPage('quiz');
     exitMilestoneShow(true);
@@ -3295,6 +3421,11 @@ window.preview1000 = function() {
     if (state.page !== 'quiz') switchPage('quiz');
     exitMilestoneShow(true);
     runMilestone1000ShowE(true);
+};
+window.previewNewYear = function() {
+    if (state.page !== 'quiz') switchPage('quiz');
+    exitMilestoneShow(true);
+    runNewYearEggShow(true);
 };
 
 function clearBookEndNote() {
@@ -3400,8 +3531,13 @@ function getSeasonalWhisper(now) {
     const md = `${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     const h = now.getHours();
     const solsticeMap = { 2026: '12-22', 2027: '12-22', 2028: '12-21', 2029: '12-21', 2030: '12-22' };
+    if (md === '01-01') {
+        return h < 5
+            ? `跨年还在刷题，${y} 新年快乐，今年必拿高分`
+            : `${y} 新年快乐，今年也门门高分`;
+    }
+    if (md === '12-31' && h >= 18) return `跨年快乐，${y + 1} 年也门门高分`;
     if (md === (solsticeMap[y] || '12-22')) return '冬至记得吃饺子，刷完这章就歇会儿';
-    if (md === '01-01' || (md === '12-31' && h >= 18)) return '新年快乐，今年也门门高分';
     return '';
 }
 
@@ -3430,20 +3566,21 @@ function updateNightWhisper() {
     const day = now.getDay();
     const visit = recordVisitStats();
     let msg = '';
+    const nyYear = getNewYearEggYear(now);
 
-    // 1. 深夜时段
-    if (h >= 0 && h < 2) {
+    // 1. 跨年 / 元旦 / 节气（最高优先级，元旦凌晨也优先显示）
+    const seasonal = getSeasonalWhisper(now);
+    if (seasonal) {
+        msg = seasonal;
+    }
+    // 2. 深夜时段
+    else if (h >= 0 && h < 2) {
         msg = '夜深了，再刷几道就早点睡吧';
     } else if (h >= 2 && h < 5) {
         msg = '熬夜选手注意身体，这科稳了';
     } else {
-        // 2. 节气 / 跨年
-        const seasonal = getSeasonalWhisper(now);
-        if (seasonal) {
-            msg = seasonal;
-        }
         // 3. 实时刷题状态联动
-        else if (justClearedWrongBook && getWrongQuestionsAll().length === 0) {
+        if (justClearedWrongBook && getWrongQuestionsAll().length === 0) {
             msg = '错题本清零了，这科底气拉满';
         } else if (state.page === 'quiz' && state.mode === 'study' && studyViewSessionCount >= 20) {
             msg = '速览过一遍重点，回头进练习自测更牢';
@@ -3484,9 +3621,26 @@ function updateNightWhisper() {
     if (msg) {
         el.textContent = `「 ${msg} 」`;
         el.style.display = 'block';
+        if (nyYear) {
+            el.style.cursor = 'pointer';
+            el.title = '点一下拆开新年彩蛋';
+            el.onclick = () => {
+                if (hasOpenModal()) return;
+                if (state.page !== 'quiz') switchPage('quiz');
+                exitMilestoneShow(true);
+                runNewYearEggShow(true, nyYear);
+            };
+        } else {
+            el.style.cursor = '';
+            el.title = '';
+            el.onclick = null;
+        }
     } else {
         el.style.display = 'none';
         el.textContent = '';
+        el.style.cursor = '';
+        el.title = '';
+        el.onclick = null;
     }
 }
 
@@ -3558,12 +3712,15 @@ function submitAnswer(id, generation = subjectLoadRequestId) {
 
     if (wasUnanswered) {
         saveTotalAnswerCount(totalAnswerCount + 1);
+        const nyYear = getNewYearEggYear(new Date());
         if (totalAnswerCount >= 1000 && !hasSeenMilestone(MILESTONE_1000_KEY)) {
             runMilestone1000ShowE(false);
         } else if (totalAnswerCount >= 500 && !hasSeenMilestone(MILESTONE_500_KEY)) {
             runMilestone500ShowQ4(false);
         } else if (totalAnswerCount >= 100 && !hasSeenMilestone(MILESTONE_100_KEY)) {
             runMilestone100ShowQ1(false);
+        } else if (nyYear && !hasSeenMilestone(getNewYearSeenKey(nyYear))) {
+            runNewYearEggShow(false, nyYear);
         }
     }
 }
@@ -4511,6 +4668,9 @@ document.addEventListener('keydown', (e) => {
         } else if (milestoneActiveKind === 1000 && milestoneAwaitingPick && keyMap[lower] !== undefined && keyMap[lower] <= 3) {
             e.preventDefault();
             onMilestone1000Pick();
+        } else if (milestoneActiveKind === 'ny' && milestoneAwaitingPick && keyMap[lower] !== undefined && keyMap[lower] <= 3) {
+            e.preventDefault();
+            onNewYearEggPick();
         }
         return;
     }
