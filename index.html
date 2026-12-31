@@ -1585,7 +1585,7 @@ footer .container {
     <div class="modal-card">
         <div class="modal-head">
             <div class="modal-title" id="feedbackModalTitle">问题反馈与资料征集</div>
-            <button type="button" class="modal-close" aria-label="关闭弹窗" onclick="closeFeedbackModal()">×</button>
+            <button type="button" class="modal-close" id="feedbackCloseX" aria-label="关闭弹窗" onclick="closeFeedbackModal()">×</button>
         </div>
         <div class="modal-desc" id="feedbackModalDesc">
             <div>网站上线以来，已有超 400 位同学访问，累计刷题超 10000 道。如果觉得好用，欢迎多多推荐给身边的同学～</div>
@@ -1595,7 +1595,7 @@ footer .container {
         <textarea id="feedbackInput" class="modal-textarea" maxlength="1000" placeholder="写下你的问题、错题编号或功能需求..."></textarea>
         <div id="feedbackStatus" class="modal-status"></div>
         <div class="modal-actions">
-            <button type="button" class="modal-link-btn" onclick="closeFeedbackModal()">关闭</button>
+            <button type="button" class="modal-link-btn" id="feedbackCloseBtn" onclick="closeFeedbackModal()">关闭</button>
             <button type="button" class="modal-link-btn primary" id="feedbackSubmitBtn" onclick="submitFeedback()">提交反馈</button>
         </div>
     </div>
@@ -4032,14 +4032,48 @@ async function loadAnnouncement() {
 }
 
 /* ===== 反馈弹窗 ===== */
-function openFeedbackModal() {
+let feedbackLockTimer = null, feedbackUnlockAt = 0;
+const FEEDBACK_LOCK_SECONDS = 5;
+
+function clearFeedbackLock() {
+    if (feedbackLockTimer) { clearInterval(feedbackLockTimer); feedbackLockTimer = null; }
+    feedbackUnlockAt = 0;
+    const btn = document.getElementById('feedbackCloseBtn');
+    const xBtn = document.getElementById('feedbackCloseX');
+    if (btn) { btn.disabled = false; btn.textContent = '关闭'; }
+    if (xBtn) { xBtn.disabled = false; xBtn.style.opacity = ''; xBtn.style.pointerEvents = ''; }
+}
+
+function startFeedbackLock() {
+    clearFeedbackLock();
+    feedbackUnlockAt = Date.now() + FEEDBACK_LOCK_SECONDS * 1000;
+    const btn = document.getElementById('feedbackCloseBtn');
+    const xBtn = document.getElementById('feedbackCloseX');
+    const tick = () => {
+        const rem = Math.ceil((feedbackUnlockAt - Date.now()) / 1000);
+        if (rem > 0) {
+            if (btn) { btn.disabled = true; btn.textContent = `关闭 (${rem}s)`; }
+            if (xBtn) { xBtn.disabled = true; xBtn.style.opacity = '0.28'; xBtn.style.pointerEvents = 'none'; }
+        } else {
+            clearFeedbackLock();
+        }
+    };
+    tick();
+    feedbackLockTimer = setInterval(tick, 250);
+}
+
+function openFeedbackModal(withLock = false) {
     const modal = document.getElementById('feedbackModal');
     const status = document.getElementById('feedbackStatus');
     if (status) { status.textContent = ''; status.className = 'modal-status'; }
     if (modal) modal.classList.add('open');
+    if (withLock) startFeedbackLock();
+    else clearFeedbackLock();
 }
 
-function closeFeedbackModal() {
+function closeFeedbackModal(force = false) {
+    if (!force && feedbackUnlockAt && Date.now() < feedbackUnlockAt) return;
+    clearFeedbackLock();
     const modal = document.getElementById('feedbackModal');
     if (modal) modal.classList.remove('open');
     try { if(currentAnnVersion) localStorage.setItem(getAnnSeenKey(), '1'); } catch (e) {}
@@ -4089,7 +4123,7 @@ async function submitFeedback() {
         if (input) input.value = '';
         if (status) { status.textContent = '提交成功，感谢你的反馈！'; status.className = 'modal-status ok'; }
         try { if(currentAnnVersion) localStorage.setItem(getAnnSeenKey(), '1'); } catch (e) {}
-        setTimeout(() => closeFeedbackModal(), 1000);
+        setTimeout(() => closeFeedbackModal(true), 1000);
     } catch (e) {
         if (status) { status.textContent = '提交失败，请稍后重试或直接加微信：starAlphaGarder'; status.className = 'modal-status err'; }
     } finally {
@@ -5175,7 +5209,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         try {
             const [direct,announced]=await Promise.all([checkDirectNotice(true),loadAnnouncement()]);
             if(!requested && !direct && announced && !diskError && !localStorage.getItem(getAnnSeenKey())) {
-                setTimeout(()=>{ if(!hasOpenModal()) openFeedbackModal(); },350);
+                setTimeout(()=>{ if(!hasOpenModal()) openFeedbackModal(true); },350);
             }
         } catch(e) {}
     }
