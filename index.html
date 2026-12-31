@@ -4508,7 +4508,7 @@ async function checkDirectNotice(force = false) {
     if (noticeChecking) return false;
     try {
         if (serviceAbsent || !navigator.onLine || document.hidden) return false;
-        if (!force && hasOpenModal()) return false;
+        if (!force && (hasOpenModal() || milestoneActiveKind)) return false;
         const now = Date.now();
         if (!force && lastNoticeCheckAt && now - lastNoticeCheckAt < NOTICE_POLL_COOLDOWN_MS) return false;
         noticeChecking = true;
@@ -4525,7 +4525,7 @@ async function checkDirectNotice(force = false) {
         const data = await res.json();
         if (!data || !data.id || !data.content) return false;
         try { if(localStorage.getItem(noticePrefix+data.id)) return false; } catch(e) {}
-        if (hasOpenModal()) return false;
+        if (hasOpenModal() || milestoneActiveKind) return false;
         currentNoticeId = data.id;
         currentNoticeRevision = data.revision || data.id;
         const tEl = document.getElementById('noticeModalTitle');
@@ -5312,8 +5312,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         syncServerAnswerCount();
         try {
             const [direct,announced]=await Promise.all([checkDirectNotice(true),loadAnnouncement()]);
-            if(!requested && !direct && announced && !diskError && !localStorage.getItem(getAnnSeenKey())) {
-                setTimeout(()=>{ if(!hasOpenModal()) openFeedbackModal(true); },350);
+            if(!requested && !direct && announced && !diskError && !localStorage.getItem(getAnnSeenKey())
+                && !hasOpenModal() && !milestoneActiveKind && sessionAnswered === 0) {
+                openFeedbackModal(true);
             }
         } catch(e) {}
     }
