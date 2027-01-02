@@ -1042,6 +1042,62 @@ footer .container {
     font-size: 12px;
     color: var(--muted);
 }
+.xi-done-card {
+    max-width: 430px;
+    gap: 16px;
+}
+.xi-done-grid {
+    display: flex;
+    gap: 18px;
+    align-items: stretch;
+}
+.xi-done-cal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-right: 18px;
+    border-right: 1px solid var(--border);
+    min-width: 82px;
+    flex-shrink: 0;
+}
+.xi-done-day {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--text);
+}
+.xi-done-ym {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-top: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.xi-done-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+.xi-done-body {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--text-2);
+}
+.xi-done-foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+}
+@media (max-width: 480px) {
+    .xi-done-grid { gap: 14px; }
+    .xi-done-cal { min-width: 72px; padding-right: 14px; }
+    .xi-done-day { font-size: 34px; }
+}
 
 /* 5-1 纯净单列全高目录页（无弹窗框、无双列妥协，与正文同宽对齐） */
 .picker-overlay {
@@ -1636,6 +1692,25 @@ footer .container {
         <div class="notice-foot">
             <span class="notice-sign">仅向你展示一次</span>
             <button type="button" class="modal-link-btn primary" id="noticeCloseBtn" onclick="closeNoticeModal()">知道了</button>
+        </div>
+    </div>
+</div>
+
+<!-- 考后结课纪念弹窗（V8 衬线日历撕页卡：毛概 / 习概 / 马原） -->
+<div id="examDoneModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="examDoneModalTitle" onclick="if(event.target===this) closeExamDoneModal()">
+    <div class="modal-card xi-done-card">
+        <div class="xi-done-grid">
+            <div class="xi-done-cal" aria-hidden="true">
+                <div class="xi-done-day" id="examDoneDay">08</div>
+                <div class="xi-done-ym" id="examDoneYm">JAN 2027</div>
+            </div>
+            <div class="xi-done-copy">
+                <div class="modal-title" id="examDoneModalTitle">习概结课纪念</div>
+                <div class="xi-done-body" id="examDoneBody">考前你在这里完成了 <strong>0</strong> 道习概题。11 点交卷之后，剩下的交给好运。祝期末全过，寒假开心。</div>
+            </div>
+        </div>
+        <div class="xi-done-foot">
+            <button type="button" class="modal-link-btn primary" onclick="closeExamDoneModal()">知道了</button>
         </div>
     </div>
 </div>
@@ -4552,12 +4627,120 @@ async function checkDirectNotice(force = false) {
 }
 
 function hasOpenModal() {
-    const ids = ['sheetModal', 'pickerModal', 'noticeModal', 'feedbackModal', 'syncModal'];
+    const ids = ['sheetModal', 'pickerModal', 'noticeModal', 'feedbackModal', 'syncModal', 'examDoneModal'];
     return ids.some(id => {
         const el = document.getElementById(id);
         return el && el.classList.contains('open');
     });
 }
+
+const EXAM_DONE_CONFIGS = [
+    {
+        code: 'Mao',
+        name: '毛概',
+        day: '04',
+        ym: 'JAN 2027',
+        endHourText: '16 点',
+        startMs: Date.parse('2027-01-04T16:00:00+08:00'),
+        endMs: Date.parse('2027-01-07T23:59:59+08:00'),
+        seenKey: 'study_quiz_exam_done_2027_Mao'
+    },
+    {
+        code: 'Xi',
+        name: '习概',
+        day: '08',
+        ym: 'JAN 2027',
+        endHourText: '11 点',
+        startMs: Date.parse('2027-01-08T11:00:00+08:00'),
+        endMs: Date.parse('2027-01-11T23:59:59+08:00'),
+        seenKey: 'study_quiz_exam_done_2027_Xi'
+    },
+    {
+        code: 'Ma',
+        name: '马原',
+        day: '08',
+        ym: 'JAN 2027',
+        endHourText: '16 点',
+        startMs: Date.parse('2027-01-08T16:00:00+08:00'),
+        endMs: Date.parse('2027-01-11T23:59:59+08:00'),
+        seenKey: 'study_quiz_exam_done_2027_Ma'
+    }
+];
+let activeExamDoneCfg = null;
+let examDonePreviewMode = false;
+
+function findEligibleExamDone(now = new Date(), ignoreSeen = false) {
+    const ts = now.getTime();
+    const hist = (studyView && studyView.history) || {};
+    let allDone = 0;
+    for (const code of Object.keys(SUBJECTS)) {
+        if (hist[code]) allDone += Object.keys(hist[code]).length;
+    }
+    if (allDone <= 0) return null;
+    const matches = [];
+    for (const cfg of EXAM_DONE_CONFIGS) {
+        if (ts < cfg.startMs || ts > cfg.endMs) continue;
+        if (!ignoreSeen) {
+            try { if (localStorage.getItem(cfg.seenKey)) continue; } catch (e) {}
+        }
+        const count = hist[cfg.code] ? Object.keys(hist[cfg.code]).length : 0;
+        if (count >= 100 && (count / allDone) >= 0.5) {
+            matches.push({ cfg, count, allDone });
+        }
+    }
+    if (!matches.length) return null;
+    matches.sort((a, b) => (b.count - a.count) || (b.cfg.startMs - a.cfg.startMs));
+    return matches[0];
+}
+
+function openExamDoneModal(cfg, count, isPreview = false) {
+    if (!cfg) return;
+    activeExamDoneCfg = cfg;
+    examDonePreviewMode = !!isPreview;
+    const dayEl = document.getElementById('examDoneDay');
+    const ymEl = document.getElementById('examDoneYm');
+    const titleEl = document.getElementById('examDoneModalTitle');
+    const bodyEl = document.getElementById('examDoneBody');
+    const modal = document.getElementById('examDoneModal');
+    const n = Math.max(0, Number(count) || 0);
+    if (dayEl) dayEl.textContent = cfg.day;
+    if (ymEl) ymEl.textContent = cfg.ym;
+    if (titleEl) titleEl.textContent = cfg.name + '结课纪念';
+    if (bodyEl) {
+        bodyEl.innerHTML = `考前你在这里完成了 <strong>${n}</strong> 道${escapeHtml(cfg.name)}题。${escapeHtml(cfg.endHourText)}交卷之后，剩下的交给好运。祝期末全过，寒假开心。`;
+    }
+    if (modal) modal.classList.add('open');
+}
+
+function closeExamDoneModal() {
+    const modal = document.getElementById('examDoneModal');
+    if (modal) modal.classList.remove('open');
+    if (!examDonePreviewMode && activeExamDoneCfg) {
+        try { localStorage.setItem(activeExamDoneCfg.seenKey, '1'); } catch (e) {}
+    }
+    activeExamDoneCfg = null;
+    examDonePreviewMode = false;
+}
+
+function checkExamDoneModal(now = new Date()) {
+    try {
+        if (hasOpenModal() || milestoneActiveKind || sessionAnswered > 0) return false;
+        const hit = findEligibleExamDone(now, false);
+        if (!hit) return false;
+        openExamDoneModal(hit.cfg, hit.count, false);
+        return true;
+    } catch (e) {
+        return false;
+    }
+}
+
+window.previewExamDone = function(code, sampleCount) {
+    const targetCode = code || state.subject || 'Xi';
+    const cfg = EXAM_DONE_CONFIGS.find(c => c.code === targetCode) || EXAM_DONE_CONFIGS[1];
+    const realCnt = (studyView && studyView.history && studyView.history[cfg.code])
+        ? Object.keys(studyView.history[cfg.code]).length : 0;
+    openExamDoneModal(cfg, Number(sampleCount) || realCnt || 428, true);
+};
 
 function attachSwipeNav(elId, onPrev, onNext) {
     const el = document.getElementById(elId);
@@ -4598,6 +4781,8 @@ document.addEventListener('keydown', (e) => {
         if (pk && pk.classList.contains('open')) { closePicker(); return; }
         const nm = document.getElementById('noticeModal');
         if (nm && nm.classList.contains('open')) { closeNoticeModal(); return; }
+        const xdModal = document.getElementById('examDoneModal');
+        if (xdModal && xdModal.classList.contains('open')) { closeExamDoneModal(); return; }
         const fbModal = document.getElementById('feedbackModal');
         if (fbModal && fbModal.classList.contains('open')) closeFeedbackModal();
         const syModal = document.getElementById('syncModal');
@@ -5318,6 +5503,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         } catch(e) {}
     }
+    if(!requested && !diskError) checkExamDoneModal();
 });
 
 </script>
